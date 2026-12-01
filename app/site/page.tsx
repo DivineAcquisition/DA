@@ -1,7 +1,7 @@
 import Image from 'next/image';
+import { BarChart3, Bell, Handshake, Inbox, KanbanSquare, Repeat, ScrollText, Zap, type LucideIcon } from 'lucide-react';
 
 import { BlurFade } from '@/components/ui/blur-fade';
-import { Marquee } from '@/components/ui/marquee';
 import {
   APPROACH,
   ABOUT,
@@ -15,12 +15,13 @@ import {
   SALES_OPS,
   SITE,
   SOCIALS,
-  TOOL_STRIP,
+  BUILD_STRIP,
   WHO,
   WORK,
+  type BuildIcon,
 } from '@/lib/site/content';
 
-import { ArrowLink, ButtonLink, Eyebrow, Section, SectionHeading, shell, ToolLogo } from './components/primitives';
+import { ArrowLink, ButtonLink, Eyebrow, Section, SectionHeading, shell } from './components/primitives';
 import { SiteNav } from './components/site-nav';
 import { SystemMap } from './components/system-map';
 import { ApproachRun, FitCheck, HandoffTrace } from './components/visuals';
@@ -74,21 +75,36 @@ function Hero() {
   );
 }
 
-function ToolStrip() {
+const STRIP_ICONS: Record<BuildIcon, LucideIcon> = {
+  inbox: Inbox,
+  zap: Zap,
+  repeat: Repeat,
+  bell: Bell,
+  kanban: KanbanSquare,
+  script: ScrollText,
+  handshake: Handshake,
+  chart: BarChart3,
+};
+
+/** What every system includes, by job. No vendor logos: the stack is chosen per business. */
+function BuildStrip() {
   return (
-    <section aria-label="Platforms we build with" className="relative border-y border-[#9a88fc]/15 bg-[#0e0c15] py-8">
-      <p className="da-mono mb-5 text-center text-[10px] tracking-[0.2em] text-white/40 uppercase">
-        Systems designed around the platforms service businesses already run on
-      </p>
-      <div className="relative [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]">
-        <Marquee pauseOnHover repeat={3} className="[--duration:55s] [--gap:2.75rem]">
-          {TOOL_STRIP.map((tool) => (
-            <span key={tool.id} className="flex items-center gap-3 rounded-full border border-[#9a88fc]/15 bg-[#16131f] py-1.5 pr-4 pl-1.5 transition-colors duration-300 hover:border-[#9a88fc]/30 hover:bg-[#211c30]">
-              <ToolLogo tool={tool} size={18} className="rounded-full" />
-              <span className="text-sm font-medium whitespace-nowrap text-white/75">{tool.name}</span>
-            </span>
-          ))}
-        </Marquee>
+    <section aria-label="What every system includes" className="relative border-y border-[#9a88fc]/15 bg-[#0e0c15] py-10">
+      <div className={shell}>
+        <p className="da-mono text-center text-[10px] tracking-[0.2em] text-white/45 uppercase">{BUILD_STRIP.label}</p>
+        <ul className="mt-7 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-[#9a88fc]/15 bg-[#9a88fc]/15 sm:grid-cols-4">
+          {BUILD_STRIP.items.map((item) => {
+            const Icon = STRIP_ICONS[item.icon];
+            return (
+              <li key={item.label} className="flex items-center gap-3 bg-[#110f19] px-4 py-4 sm:px-5">
+                <span className="flex size-9 shrink-0 items-center justify-center rounded-xl border border-[#9a88fc]/20 bg-[#1b1728]">
+                  <Icon className="size-4 text-[#c3b6fe]" aria-hidden />
+                </span>
+                <span className="text-sm leading-snug font-medium text-white/85">{item.label}</span>
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </section>
   );
@@ -376,7 +392,7 @@ export default function DivineAcquisitionHome() {
       <SiteNav />
       <main>
         <Hero />
-        <ToolStrip />
+        <BuildStrip />
         <Problem />
         <ServicesTeaser />
         <Approach />

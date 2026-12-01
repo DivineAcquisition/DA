@@ -4,42 +4,49 @@ import { useRef, type ReactNode } from 'react';
 import {
   AlertTriangle,
   ArrowRight,
+  ArrowRightLeft,
+  Bell,
   Blocks,
   Cable,
   Check,
   CircleDashed,
+  ClipboardList,
   Eye,
+  Inbox,
   LineChart,
   Loader2,
+  MessagesSquare,
+  PenLine,
   ScanSearch,
   RotateCw,
+  Send,
   ShieldCheck,
   XCircle,
+  type LucideIcon,
 } from 'lucide-react';
 
-import { APPROACH, TOOLS, WHO, type Tool } from '@/lib/site/content';
+import { APPROACH, WHO } from '@/lib/site/content';
 import { cn } from '@/lib/utils';
 
 import { useCycle, useInViewOnce, useSequence } from './motion';
-import { ToolLogo } from './primitives';
 
 /* ------------------------------------------------------------------------ */
 /* 02 · The handoff trace                                                    */
 /* ------------------------------------------------------------------------ */
 
-type TraceRow = { label: string; note: string; state: 'ok' | 'warn' | 'bad'; tool?: Tool };
+type TraceRow = { label: string; note: string; state: 'ok' | 'warn' | 'bad'; icon?: LucideIcon };
 
 const TRACE_BEFORE: TraceRow[] = [
-  { label: 'Opportunity enters the pipeline', note: 'Logged', state: 'ok', tool: TOOLS.meta },
-  { label: 'Sales conversation', note: 'Held', state: 'ok', tool: TOOLS.calendly },
-  { label: 'Proposal sent', note: 'Sent', state: 'ok', tool: TOOLS.gmail },
-  { label: 'Customer signs', note: 'Signed', state: 'ok', tool: TOOLS.stripe },
+  { label: 'Opportunity enters the pipeline', note: 'Logged', state: 'ok', icon: Inbox },
+  { label: 'Sales conversation', note: 'Held', state: 'ok', icon: MessagesSquare },
+  { label: 'Proposal sent', note: 'Sent', state: 'ok', icon: Send },
+  { label: 'Customer signs', note: 'Signed', state: 'ok', icon: PenLine },
 ];
 
 const TRACE_AFTER: TraceRow[] = [
-  { label: 'Handoff to delivery', note: 'Owner unclear', state: 'warn', tool: TOOLS.slack },
-  { label: 'Client onboarding', note: 'Steps vary by person', state: 'warn', tool: TOOLS.sheets },
-  { label: 'Follow-up', note: 'Missed', state: 'bad', tool: TOOLS.calendar },
+  { label: 'Handoff to delivery', note: 'Owner unclear', state: 'warn', icon: ArrowRightLeft },
+  { label: 'Client onboarding', note: 'Steps vary by person', state: 'warn', icon: ClipboardList },
+  { label: 'Follow-up', note: 'Missed', state: 'bad', icon: Bell },
   { label: 'Leadership visibility', note: '“Can someone update me?”', state: 'bad' },
 ];
 
@@ -75,7 +82,7 @@ function TraceLine({ row, shown }: { row: TraceRow; shown: boolean }) {
         <StateMark state={row.state} />
       </span>
       <span className="min-w-0 flex-1 text-sm text-white/85">{row.label}</span>
-      {row.tool ? <ToolLogo tool={row.tool} size={13} /> : null}
+      {row.icon ? <row.icon className="size-3.5 shrink-0 text-white/40" aria-hidden /> : null}
       <span
         className={cn(
           'da-mono shrink-0 rounded-md px-2 py-1 text-[10px] tracking-[0.08em] uppercase',
@@ -156,11 +163,7 @@ export function PipelineBoard() {
     <div ref={ref} className="relative rounded-xl border border-[#9a88fc]/15 bg-[#12101a] p-3" aria-hidden>
       <div className="mb-3 flex items-center justify-between px-1">
         <span className="da-mono text-[10px] tracking-[0.16em] text-white/40 uppercase">Pipeline</span>
-        <span className="flex items-center gap-1.5">
-          <ToolLogo tool={TOOLS.gohighlevel} size={12} />
-          <ToolLogo tool={TOOLS.hubspot} size={12} />
-          <ToolLogo tool={TOOLS.salesforce} size={12} />
-        </span>
+        <span className="da-mono text-[10px] tracking-[0.14em] text-white/35 uppercase">Your CRM</span>
       </div>
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
         {STAGES.map((name, column) => (
@@ -175,7 +178,7 @@ export function PipelineBoard() {
                   <p className="truncate text-[10px] font-medium text-white">Kitchen remodel</p>
                   <p className="mt-1 truncate text-[9px] text-[#c3b6fe]">{NEXT_STEP[column]}</p>
                   <div className="mt-1.5 flex items-center justify-between">
-                    <ToolLogo tool={column === 0 ? TOOLS.googleAds : column === 3 ? TOOLS.stripe : TOOLS.calendly} size={9} />
+                    <span className="da-mono text-[8px] tracking-[0.1em] text-white/40 uppercase">{['New lead', 'Call', 'Proposal', 'Won'][column]}</span>
                     <span className="flex size-4 items-center justify-center rounded-full bg-[#9a88fc] text-[8px] font-semibold text-black">JR</span>
                   </div>
                 </div>

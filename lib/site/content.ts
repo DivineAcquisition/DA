@@ -413,47 +413,42 @@ export const TOOLS = {
   tiktok: tool('tiktok', 'TikTok'),
 } as const;
 
-export const TOOL_STRIP: Tool[] = [
-  TOOLS.meta,
-  TOOLS.googleAds,
-  TOOLS.linkedin,
-  TOOLS.gohighlevel,
-  TOOLS.hubspot,
-  TOOLS.salesforce,
-  TOOLS.calendly,
-  TOOLS.slack,
-  TOOLS.gmail,
-  TOOLS.stripe,
-  TOOLS.quickbooks,
-  TOOLS.airtable,
-  TOOLS.notion,
-  TOOLS.zapier,
-  TOOLS.make,
-  TOOLS.n8n,
-  TOOLS.claude,
-  TOOLS.openai,
-  TOOLS.gemini,
-  TOOLS.perplexity,
-];
+/** What every system includes. Named by what it does, not by vendor: the stack is chosen per business. */
+export const BUILD_STRIP = {
+  label: 'Built on the systems we choose for each business. You own every piece.',
+  items: [
+    { label: 'Lead capture', icon: 'inbox' },
+    { label: 'Speed to lead', icon: 'zap' },
+    { label: 'Follow-up sequences', icon: 'repeat' },
+    { label: 'Show-rate reminders', icon: 'bell' },
+    { label: 'Pipeline ownership', icon: 'kanban' },
+    { label: 'Call prep & scripts', icon: 'script' },
+    { label: 'Sales-to-service handoff', icon: 'handshake' },
+    { label: 'Reporting leadership reads', icon: 'chart' },
+  ],
+} as const;
+
+export type BuildIcon = (typeof BUILD_STRIP.items)[number]['icon'];
 
 /** Left of the hub: where opportunities come from. */
 export const SYSTEM_SOURCES = [
-  { label: 'Paid social', detail: 'Lead forms', tools: [TOOLS.meta] },
-  { label: 'Search', detail: 'Call & form leads', tools: [TOOLS.googleAds] },
-  { label: 'Outbound & referral', detail: 'Profiles & intros', tools: [TOOLS.linkedin, TOOLS.gmail] },
-  { label: 'Website', detail: 'Inquiries & bookings', tools: [TOOLS.analytics, TOOLS.calendly] },
+  { label: 'Paid social', detail: 'Lead forms', icon: 'megaphone' },
+  { label: 'Search', detail: 'Call & form leads', icon: 'search' },
+  { label: 'Outbound & referral', detail: 'Profiles & intros', icon: 'users' },
+  { label: 'Website', detail: 'Inquiries & bookings', icon: 'globe' },
 ];
 
 /** Right of the hub: where the work lands inside the business. */
 export const SYSTEM_OUTPUTS = [
-  { label: 'Pipeline & ownership', detail: 'Every opportunity has an owner', tools: [TOOLS.gohighlevel, TOOLS.hubspot, TOOLS.salesforce] },
-  { label: 'Follow-up & scheduling', detail: 'Nothing waits on memory', tools: [TOOLS.calendar, TOOLS.calendly, TOOLS.whatsapp] },
-  { label: 'Sales-to-service handoff', detail: 'Context travels with the client', tools: [TOOLS.slack, TOOLS.notion, TOOLS.airtable] },
-  { label: 'Billing & reporting', detail: 'Leadership sees it without asking', tools: [TOOLS.stripe, TOOLS.quickbooks, TOOLS.sheets] },
+  { label: 'Pipeline & ownership', detail: 'Every opportunity has an owner', icon: 'kanban' },
+  { label: 'Follow-up & scheduling', detail: 'Nothing waits on memory', icon: 'calendar' },
+  { label: 'Sales-to-service handoff', detail: 'Context travels with the client', icon: 'handshake' },
+  { label: 'Billing & reporting', detail: 'Leadership sees it without asking', icon: 'chart' },
 ];
 
-export const SYSTEM_AI = [TOOLS.claude, TOOLS.openai, TOOLS.gemini, TOOLS.perplexity];
-export const SYSTEM_AUTOMATION = [TOOLS.zapier, TOOLS.make, TOOLS.n8n];
+/** What the hub does, named by job rather than vendor. */
+export const SYSTEM_AI = ['Drafting', 'Lead scoring', 'Call summaries'];
+export const SYSTEM_AUTOMATION = ['Routing', 'Reminders', 'Handoffs'];
 
 export const SYSTEM_STATUSES = [
   'New inquiry captured · routed to its owner',

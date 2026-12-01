@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useLayoutEffect, useRef, useState, type RefObject } from 'react';
-import { Activity } from 'lucide-react';
+import { Activity, BarChart3, CalendarClock, Globe, Handshake, KanbanSquare, Megaphone, Search, Users, type LucideIcon } from 'lucide-react';
 
 import {
   SYSTEM_AI,
@@ -9,12 +9,10 @@ import {
   SYSTEM_OUTPUTS,
   SYSTEM_SOURCES,
   SYSTEM_STATUSES,
-  type Tool,
 } from '@/lib/site/content';
 import { cn } from '@/lib/utils';
 
 import { useCycle, useInViewOnce } from './motion';
-import { ToolLogo } from './primitives';
 
 /** Which source and destination each status line lights up. */
 const ROUTES: Array<{ source: number; output: number }> = [
@@ -72,12 +70,23 @@ function useBeams(ref: RefObject<HTMLDivElement | null>) {
   return beams;
 }
 
-function LogoStack({ tools }: { tools: Tool[] }) {
+/** What each node does, drawn as a function, not a vendor: the stack is chosen per business. */
+const NODE_ICONS: Record<string, LucideIcon> = {
+  megaphone: Megaphone,
+  search: Search,
+  users: Users,
+  globe: Globe,
+  kanban: KanbanSquare,
+  calendar: CalendarClock,
+  handshake: Handshake,
+  chart: BarChart3,
+};
+
+function NodeIcon({ icon }: { icon: string }) {
+  const Icon = NODE_ICONS[icon] ?? Activity;
   return (
-    <span className="flex -space-x-1.5">
-      {tools.map((tool) => (
-        <ToolLogo key={tool.id} tool={tool} size={14} className="ring-2 ring-[#14121d]" />
-      ))}
+    <span className="flex size-8 shrink-0 items-center justify-center rounded-lg border border-[#9a88fc]/20 bg-[#1b1728]">
+      <Icon className="size-4 text-[#c3b6fe]" aria-hidden />
     </span>
   );
 }
@@ -86,13 +95,13 @@ function NodeCard({
   kind,
   label,
   detail,
-  tools,
+  icon,
   active,
 }: {
   kind: 'source' | 'output';
   label: string;
   detail: string;
-  tools: Tool[];
+  icon: string;
   active: boolean;
 }) {
   return (
@@ -106,7 +115,7 @@ function NodeCard({
         kind === 'source' ? 'lg:flex-row-reverse lg:text-right' : '',
       )}
     >
-      <LogoStack tools={tools} />
+      <NodeIcon icon={icon} />
       <span className="min-w-0 flex-1">
         <span className="block truncate text-[13px] font-medium text-white">{label}</span>
         <span className="block truncate text-[11px] text-white/45">{detail}</span>
@@ -151,19 +160,19 @@ function Hub({ status, step }: { status: string; step: number }) {
       <div className="relative mt-4 grid w-full grid-cols-2 gap-2 text-left">
         <div className="rounded-xl border border-[#9a88fc]/15 bg-[#16131f] p-2.5">
           <p className="da-mono text-[9px] tracking-[0.16em] text-white/40 uppercase">AI assist</p>
-          <div className="mt-2 flex flex-wrap gap-1.5">
-            {SYSTEM_AI.map((tool) => (
-              <ToolLogo key={tool.id} tool={tool} size={13} />
+          <ul className="mt-1.5 space-y-0.5">
+            {SYSTEM_AI.map((job) => (
+              <li key={job} className="truncate text-[11px] text-white/75">{job}</li>
             ))}
-          </div>
+          </ul>
         </div>
         <div className="rounded-xl border border-[#9a88fc]/15 bg-[#16131f] p-2.5">
           <p className="da-mono text-[9px] tracking-[0.16em] text-white/40 uppercase">Automation</p>
-          <div className="mt-2 flex flex-wrap gap-1.5">
-            {SYSTEM_AUTOMATION.map((tool) => (
-              <ToolLogo key={tool.id} tool={tool} size={13} />
+          <ul className="mt-1.5 space-y-0.5">
+            {SYSTEM_AUTOMATION.map((job) => (
+              <li key={job} className="truncate text-[11px] text-white/75">{job}</li>
             ))}
-          </div>
+          </ul>
         </div>
       </div>
     </div>
@@ -183,7 +192,7 @@ export function SystemMap() {
       ref={frameRef}
       className="da-panel-violet relative overflow-hidden rounded-[22px] p-1.5"
       role="img"
-      aria-label="Illustration: leads from Meta, Google Ads, referrals, and the website flow through one systems layer into the CRM pipeline, follow-up, the sales-to-service handoff, and reporting."
+      aria-label="Illustration: leads from paid social, search, referrals, and the website flow through one systems layer into the pipeline, follow-up, the sales-to-service handoff, and reporting."
     >
       <div className="flex items-center justify-between px-4 pt-2.5 pb-2">
         <div className="flex items-center gap-1.5" aria-hidden>
