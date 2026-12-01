@@ -7,6 +7,9 @@ describe('cleaning funnel copy', () => {
       .join(' ')
       .toLowerCase();
     expect(text).toContain('cleaning');
+    expect(HEADLINE_BEFORE).toBe(
+      "We'll Help You Book 10 New Cleans, Then Turn Them Into Recurring Clients Within 30-90 Days.",
+    );
     expect(text).toContain('recurring clients');
     expect(text).not.toContain('coach');
     expect(TESTIMONIALS.map((item) => item.role).join(' ')).toMatch(/Clean/i);

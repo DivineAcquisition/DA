@@ -2,8 +2,9 @@
 
 export const PILL_BANNER = 'ATTENTION: RESIDENTIAL CLEANING OWNERS WITH TEAMS';
 
-export const HEADLINE_BEFORE =
-  "We'll Book 10 First Cleans From Homeowners Who Only Talked To You, Then Turn Them Into Recurring Clients. Done For You, Ads Live In 7 Days.";
+export const HEADLINE_MAIN =
+  "We'll Help You Book 10 New Cleans, Then Turn Them Into Recurring Clients Within 30-90 Days.";
+export const HEADLINE_BEFORE = HEADLINE_MAIN;
 export const HEADLINE_ACCENT = '';
 export const HEADLINE_AFTER = '';
 
