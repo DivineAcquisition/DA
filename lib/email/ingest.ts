@@ -1,5 +1,6 @@
-import { applyStatus, interpretResendEvent } from './events';
+import { interpretResendEvent, settleStatus, type InterpretedEvent } from './events';
 import type { EmailStatus } from './policy';
+import type { UntypedClient } from '@/lib/workspace/db';
 
 export async function ingestResendEvent(svixId: string, event: { type?: string; data?: unknown }): Promise<{ ok: boolean; duplicate?: boolean; error?: string }> {
   const { serviceRoleClient } = await import('@/lib/workspace/db');
@@ -15,21 +16,39 @@ export async function ingestResendEvent(svixId: string, event: { type?: string; 
     return { ok: true };
   }
 
+  const logId = await recordEmailEvent(client, interpreted);
+
+  await client.from('email_webhook_event').insert({
+    id: svixId,
+    type: interpreted.type,
+    resend_id: interpreted.resendId,
+    log_id: logId,
+  });
+  return { ok: true };
+}
+
+/**
+ * Applies what Resend reported about one email (from the webhook or from a
+ * status poll) to its log row, suppresses hard bounces and complaints, and
+ * raises the alerts. Returns the log row's id, or null if it is not logged.
+ */
+export async function recordEmailEvent(client: UntypedClient, interpreted: InterpretedEvent): Promise<string | null> {
   const { data: existing } = await client.from('email_log').select('id, status, purpose, report_id').eq('resend_id', interpreted.resendId).maybeSingle();
   const log = existing as { id: string; status: EmailStatus; purpose: string; report_id: string | null } | null;
 
   if (log && interpreted.status) {
-    const status = applyStatus(log.status, interpreted.status);
+    const status = settleStatus(log.status, interpreted.status);
+    const now = new Date().toISOString();
     await client
       .from('email_log')
       .update({
         status,
-        error: interpreted.error,
-        updated_at: new Date().toISOString(),
-        ...(status === 'delivered' ? { delivered_at: new Date().toISOString() } : {}),
-        ...(status === 'bounced' ? { bounced_at: new Date().toISOString() } : {}),
-        ...(status === 'complained' ? { complained_at: new Date().toISOString() } : {}),
-        ...(status === 'failed' ? { failed_at: new Date().toISOString() } : {}),
+        ...(status !== log.status || interpreted.error ? { error: interpreted.error } : {}),
+        updated_at: now,
+        ...(status === 'delivered' ? { delivered_at: now } : {}),
+        ...(status === 'bounced' ? { bounced_at: now } : {}),
+        ...(status === 'complained' ? { complained_at: now } : {}),
+        ...(status === 'failed' ? { failed_at: now } : {}),
       })
       .eq('id', log.id);
     if (status === 'delivered' || status === 'bounced' || status === 'complained') {
@@ -64,11 +83,5 @@ export async function ingestResendEvent(svixId: string, event: { type?: string; 
     }
   }
 
-  await client.from('email_webhook_event').insert({
-    id: svixId,
-    type: interpreted.type,
-    resend_id: interpreted.resendId,
-    log_id: log?.id ?? null,
-  });
-  return { ok: true };
+  return log?.id ?? null;
 }
