@@ -80,12 +80,12 @@ describe('headline variants', () => {
 });
 
 describe('roofing copy rules', () => {
-  it('keeps the supplied claims and leaves quotes and the delivery promise off', () => {
+  it('keeps the supplied claims, shows the VSL, and leaves quotes and the delivery promise off', () => {
     expect(ROOFING.published).toBe(true);
     expect(ROOFING.quotes.enabled).toBe(false);
     expect(ROOFING.quotes.items).toEqual([]);
-    expect(ROOFING.video.enabled).toBe(false);
-    expect(ROOFING.video.url).toBe('');
+    expect(ROOFING.video).toEqual({ enabled: true, url: '', wistiaId: 'yupkdnlhly' });
+    expect(REMODELING_DRAFT.video.enabled).toBe(false);
     expect(ROOFING.deliveryCommitment.enabled).toBe(false);
     expect(ROOFING.qualificationCutoff).toBe(2000);
     expect(ROOFING.stats.map((stat) => stat.value)).toEqual(['$107', '$228', '74%', '$17,631']);

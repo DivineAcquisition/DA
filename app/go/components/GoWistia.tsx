@@ -6,6 +6,8 @@ import Script from 'next/script';
 type WistiaProps = {
   mediaId: string;
   aspect?: string;
+  /** Name on the Meta ViewContent event sent on first play. */
+  contentName?: string;
 };
 
 const WistiaPlayer = 'wistia-player' as unknown as ComponentType<{
@@ -14,7 +16,7 @@ const WistiaPlayer = 'wistia-player' as unknown as ComponentType<{
   style?: CSSProperties;
 }>;
 
-export function GoWistia({ mediaId, aspect = '1.7777777777777777' }: WistiaProps) {
+export function GoWistia({ mediaId, aspect = '1.7777777777777777', contentName = 'Cleaning funnel video' }: WistiaProps) {
   const ratio = Number(aspect);
   const pad = Number.isFinite(ratio) && ratio > 0 ? `${(100 / ratio).toFixed(2)}%` : '56.25%';
   const tracked = useRef(false);
@@ -25,7 +27,7 @@ export function GoWistia({ mediaId, aspect = '1.7777777777777777' }: WistiaProps
       tracked.current = true;
       const fbq = (window as Window & { fbq?: (...args: unknown[]) => void }).fbq;
       if (typeof fbq === 'function') {
-        fbq('track', 'ViewContent', { content_name: 'Cleaning funnel video', content_ids: [mediaId] });
+        fbq('track', 'ViewContent', { content_name: contentName, content_ids: [mediaId] });
       }
     };
 
@@ -45,7 +47,7 @@ export function GoWistia({ mediaId, aspect = '1.7777777777777777' }: WistiaProps
       observer.disconnect();
       bound?.removeEventListener('play', markPlay);
     };
-  }, [mediaId]);
+  }, [contentName, mediaId]);
 
   return (
     <>

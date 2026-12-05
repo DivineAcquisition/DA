@@ -2,6 +2,7 @@ import { CalendarCheck, Check, FileText, PhoneMissed, Plus } from 'lucide-react'
 
 import { embedSrc } from '@/app/acq/components/niche/blocks';
 import { VisitCapture } from '@/app/acq/components/niche/NicheExperience';
+import { GoWistia } from '@/app/go/components/GoWistia';
 import { ButtonLink, Eyebrow, Section, SectionHeading, shell } from '@/app/site/components/primitives';
 import { BlurFade } from '@/components/ui/blur-fade';
 import { BorderBeam } from '@/components/ui/border-beam';
@@ -41,13 +42,16 @@ function Cta({ href, label }: { href: string; label: string }) {
 
 function Video({ video }: { video: NicheContent['video'] }) {
   const url = video.url.trim();
-  if (!video.enabled || !url) return null;
-  const embed = embedSrc(url);
+  const wistiaId = video.wistiaId?.trim();
+  if (!video.enabled || (!wistiaId && !url)) return null;
+  const embed = url ? embedSrc(url) : null;
   return (
     <div className="da-panel relative mt-10 w-full overflow-hidden rounded-[28px] p-1.5 sm:p-2">
       <BorderBeam size={120} duration={10} colorFrom="#9a88fc" colorTo="#c3b6fe" borderWidth={1} />
       <div className="aspect-video overflow-hidden rounded-[22px] bg-black">
-        {embed ? (
+        {wistiaId ? (
+          <GoWistia mediaId={wistiaId} contentName="Roofing VSL" />
+        ) : embed ? (
           <iframe src={embed} title="Short video" loading="lazy" allow="fullscreen; picture-in-picture" allowFullScreen className="size-full" />
         ) : (
           <video controls preload="none" playsInline src={url} className="size-full" />

@@ -44,7 +44,8 @@ export type NicheContent = {
   button: string;
   chips: string[];
   quietLine: string;
-  video: { enabled: boolean; url: string };
+  /** Wistia media id wins over url when both are set. */
+  video: { enabled: boolean; url: string; wistiaId?: string };
   statsHeading: string;
   stats: StatCard[];
   statsFoot: string;
@@ -165,7 +166,7 @@ export const ROOFING: NicheContent = {
   button: 'Book my free Lead Leak Audit',
   chips: ['Free audit', 'Done for you', 'You keep the findings'],
   quietLine: '30 minutes. No obligation.',
-  video: { enabled: false, url: '' },
+  video: { enabled: true, url: '', wistiaId: 'yupkdnlhly' },
   statsHeading: 'What roofing leads cost right now',
   stats: [
     {
@@ -506,6 +507,7 @@ export const REMODELING_DRAFT: NicheContent = (() => {
     description: 'Tell us about your remodeling company, then pick a time for your free 30-minute Lead Leak Audit.',
   };
   draft.pill = 'For remodeling companies running ads';
+  draft.video = { enabled: false, url: '' };
   const headline =
     "We'll Find The Leads And Quotes That Went Quiet, Then Install The Follow-Up System That Brings Them Back Inside Your CRM, Completely Done For You In 14 Days, Without Hiring A Salesperson";
   draft.headlines = { default: headline, c1: headline, c2: headline, c3: headline };
