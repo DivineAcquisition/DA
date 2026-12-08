@@ -353,7 +353,7 @@ export function AiProjectApplication({
         <p className="mx-auto mt-3 max-w-lg text-[15px] leading-relaxed text-white/65">
           {outcome.bookable
             ? "We’ll review your project and reply by email to arrange your consultation."
-            : "Our projects start at $3,000, so a custom build may not be the right fit yet. We’ll review what you shared and reply by email with the most practical next step."}{" "}
+            : "We’ll review what you shared and reply by email with the most practical next step for your project."}{" "}
           If anything is time-sensitive, write to{" "}
           <a
             href={`mailto:${CONTACT_EMAIL}`}

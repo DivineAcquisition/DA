@@ -429,7 +429,7 @@ function Concepts() {
   );
 }
 
-/* 08 · Investment ---------------------------------------------------------- */
+/* 08 · Engagements -------------------------------------------------------- */
 
 function Investment() {
   return (
@@ -464,10 +464,10 @@ function Investment() {
                 />
               ) : null}
               <p className="da-mono text-[11px] tracking-[0.18em] text-[#c3b6fe]/80 uppercase">
-                {tier.name}
+                0{AI_INVESTMENT.tiers.indexOf(tier) + 1}
               </p>
-              <p className="da-display da-gradient-text mt-4 text-[2rem] leading-none font-semibold sm:text-[2.4rem]">
-                {tier.range}
+              <p className="da-display da-gradient-text mt-4 text-[1.7rem] leading-tight font-semibold sm:text-[2rem]">
+                {tier.name}
               </p>
               <p className="mt-5 flex-1 text-[15px] leading-relaxed text-[#aaa4c4]">
                 {tier.body}
@@ -477,7 +477,9 @@ function Investment() {
         })}
       </ul>
       <div className="mt-10 flex flex-col items-center gap-5 text-center">
-        <p className="text-sm text-white/60">{AI_INVESTMENT.milestones}</p>
+        <p className="max-w-2xl text-sm leading-relaxed text-white/60">
+          {AI_INVESTMENT.milestones}
+        </p>
         <ButtonLink href={APPLY_ANCHOR}>{AI_INVESTMENT.cta}</ButtonLink>
       </div>
     </Section>
@@ -501,7 +503,7 @@ const NEXT_STEPS = [
   },
   {
     title: "Proposal & agreement",
-    body: "Architecture, price and milestones, in writing.",
+    body: "Architecture, scope, milestones and investment, in writing.",
   },
   {
     title: "Development begins",
@@ -711,12 +713,6 @@ export function AiEngineeringView({
       "@type": "Organization",
       name: SITE.legalName,
       url: `${SITE.origin}/`,
-    },
-    offers: {
-      "@type": "AggregateOffer",
-      priceCurrency: "USD",
-      lowPrice: 3000,
-      highPrice: 10000,
     },
   };
   return (

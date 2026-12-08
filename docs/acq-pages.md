@@ -16,13 +16,13 @@ there.
 | Files | `app/acq/page.tsx`, `app/site/ai-engineering/page.tsx`, shared view in `app/site/components/ai-engineering/` |
 | Copy | `lib/site/ai-engineering.ts` |
 | Design | The company site (`app/site/site.css`): Inter Display, Geist Mono, dark violet |
-| Offer | Custom AI engineering & implementation for established businesses. Projects $3,000–$10,000+ |
+| Offer | Custom AI engineering & implementation for established businesses. No prices on the page: every project is individually scoped and the investment is set in the written proposal |
 | Primary CTA | Discuss Your AI Project (scrolls to the application at `#apply`) |
 | Form | Two-step project application, `POST /api/site/ai-project`, parsed by `parseAiProjectRequest` (`lib/site/forms.ts`) |
-| Where leads go | Pipeline (`site_capture_inquiry`, kind `ai_project`), GoHighLevel contact with tags `source - ai project consultation` and `project - ai inquiry` (plus `project - below minimum` under $3,000), and a team alert email |
-| Booking | After a bookable application the calendar shows inline. `SITE_AI_PROJECT_CALENDAR_URL`, else the diagnostic calendar. Under $3,000 is recorded but not offered the calendar |
+| Where leads go | Pipeline (`site_capture_inquiry`, kind `ai_project`), GoHighLevel contact with tags `source - ai project consultation` and `project - ai inquiry` (plus `project - below minimum` when the applicant's stated budget is under $3,000), and a team alert email |
+| Booking | After a bookable application the calendar shows inline. `SITE_AI_PROJECT_CALENDAR_URL`, else the diagnostic calendar. An applicant whose stated budget is under $3,000 is recorded but not offered the calendar |
 | Presentation | Set `AI_ENGINEERING_VSL_URL` to an embeddable player URL. Until then the frame shows the chapters and says the recording is coming |
-| Sections | Hero and presentation, the opportunity, engineering capabilities, business functions (interactive), Applied Intelligence Framework™, custom vs generic, project concepts (interactive, synthetic data), investment, application, FAQ, close |
+| Sections | Hero and presentation, the opportunity, engineering capabilities, business functions (interactive), Applied Intelligence Framework™, custom vs generic, project concepts (interactive, synthetic data), how we engage (three engagement types, no prices), application, FAQ, close |
 
 Every interface on the page runs on synthetic data and is labelled as an
 illustration. Nothing on it is a client result.

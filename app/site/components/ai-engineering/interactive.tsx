@@ -532,16 +532,6 @@ export function ConceptExplorer() {
                 <span className="da-mono text-[10px] tracking-[0.18em] text-[#9a88fc] uppercase">
                   Project concept {concept.index}
                 </span>
-                <span className="da-mono text-[11px] text-white/55">
-                  <span className="text-white/35">Indicative </span>
-                  <span
-                    className={cn(
-                      i === index ? "text-[#d9d0ff]" : "text-white/70",
-                    )}
-                  >
-                    {concept.investment}
-                  </span>
-                </span>
               </div>
               <p
                 className={cn(
