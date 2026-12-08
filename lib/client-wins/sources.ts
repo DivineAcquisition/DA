@@ -11,7 +11,7 @@ export type WinSource = {
   slug: string;
   /** client_win.source */
   source: string;
-  /** Env var with the HMAC secret shared with the client's system. */
+  /** Env var (or Supabase Vault secret of the same name) with the HMAC secret shared with the client's system. */
   secretEnv: string;
   /** The only events accepted from this client. */
   events: readonly string[];

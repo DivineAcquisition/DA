@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { parseClientWin } from '@/lib/client-wins/payload';
 import { recordClientWin } from '@/lib/client-wins/record';
+import { winSecret } from '@/lib/client-wins/secret';
 import { verifyWinSignature } from '@/lib/client-wins/signature';
 import { winSource } from '@/lib/client-wins/sources';
 
@@ -28,7 +29,7 @@ export async function POST(request: Request) {
 
   // The slug only picks which secret to check; nothing is trusted until it verifies.
   const source = winSource((body as { client?: unknown } | null)?.client);
-  const secret = source ? process.env[source.secretEnv]?.trim() ?? '' : '';
+  const secret = source ? await winSecret(source.secretEnv) : '';
   if (
     !source ||
     !verifyWinSignature({ secret, header: request.headers.get('x-da-signature'), body: raw })
