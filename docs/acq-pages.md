@@ -1,0 +1,80 @@
+# acq.divineacquisition.io: page register
+
+What lives on the acq host, what each page was built for, and where it is now.
+Keep this file current when a page is added, moved or retired.
+
+The host is served from `app/acq/*`. The proxy (`proxy.ts`, the `ACQ_HOSTS`
+surface) rewrites a bare path such as `/roofing` to `/acq/roofing`, and answers
+404 for any path not on its allow list. A new top-level path needs an entry
+there.
+
+## The homepage: Custom AI Engineering (since December 2026)
+
+| | |
+|---|---|
+| URL | `acq.divineacquisition.io/` and `divineacquisition.io/ai-engineering` |
+| Files | `app/acq/page.tsx`, `app/site/ai-engineering/page.tsx`, shared view in `app/site/components/ai-engineering/` |
+| Copy | `lib/site/ai-engineering.ts` |
+| Design | The company site (`app/site/site.css`): Inter Display, Geist Mono, dark violet |
+| Offer | Custom AI engineering & implementation for established businesses. Projects $3,000–$10,000+ |
+| Primary CTA | Discuss Your AI Project (scrolls to the application at `#apply`) |
+| Form | Two-step project application, `POST /api/site/ai-project`, parsed by `parseAiProjectRequest` (`lib/site/forms.ts`) |
+| Where leads go | Pipeline (`site_capture_inquiry`, kind `ai_project`), GoHighLevel contact with tags `source - ai project consultation` and `project - ai inquiry` (plus `project - below minimum` under $3,000), and a team alert email |
+| Booking | After a bookable application the calendar shows inline. `SITE_AI_PROJECT_CALENDAR_URL`, else the diagnostic calendar. Under $3,000 is recorded but not offered the calendar |
+| Presentation | Set `AI_ENGINEERING_VSL_URL` to an embeddable player URL. Until then the frame shows the chapters and says the recording is coming |
+| Sections | Hero and presentation, the opportunity, engineering capabilities, business functions (interactive), Applied Intelligence Framework™, custom vs generic, project concepts (interactive, synthetic data), investment, application, FAQ, close |
+
+Every interface on the page runs on synthetic data and is labelled as an
+illustration. Nothing on it is a client result.
+
+## The former homepage: Founding Install (coaches offer)
+
+Moved, not removed. It now answers at **`acq.divineacquisition.io/coaching`**.
+
+| | |
+|---|---|
+| File | `app/acq/coaching/page.tsx` (was `app/acq/page.tsx`) |
+| Copy | `lib/acq/copy.ts` |
+| Audience | Coaches, consultants and course teams spending $5K+/month on ads |
+| Banner | "FOR COACHES, CONSULTANTS & COURSE TEAMS SPENDING $5K+/MO ON ADS" |
+| Headline | "We'll Install The System That Raises Your Show Rate And Sales From The Same Ad Spend. Done For You, Live In 14 Days (Or You Get 75% Back)" |
+| Subheadline | "We rebuild the part between the click and the call: intake, scoring, follow-up, and call prep. Your team carries more leads without another hire." |
+| Qualifier | "You need to be spending at least $5K/month on ads." |
+| CTA | "See if you qualify", which scrolls to the booking calendar (`#calendar`) |
+| Booking | iClosed event (`ACQ_ICLOSED_EVENT_URL`), with ad tracking and the `_fbp`/`_fbc` cookies passed through |
+| Sections | Nav, hero with Wistia video, offer, leak, steps, fit, questions, booking, footer with the Facebook disclaimer |
+| Tracking | Meta Pixel from `app/acq/layout.tsx` (still loads on every acq page) |
+| Metadata | Title "Founding Install \| Divine Acquisition", canonical now `/coaching` |
+
+Email footers that offer "Book a free audit" (`lib/email/layout.ts`,
+`auditUrl`) now link to `/coaching`, so they still reach this offer.
+
+To make it the homepage again: move `app/acq/coaching/page.tsx` back to
+`app/acq/page.tsx`, change its `../components/` imports to `./components/`,
+remove its metadata block, and move the AI engineering page to another path.
+
+## Every other page on the host (unchanged)
+
+| Path | File | What it is |
+|---|---|---|
+| `/coaching` | `app/acq/coaching/page.tsx` | Founding Install, the coaches offer (above) |
+| `/book` | `app/acq/book/page.tsx` | "Free Sales Audit": the iClosed booking calendar for the coaching offer |
+| `/precall` | `app/acq/precall/page.tsx` | "Your audit is confirmed": pre-call briefing with its Wistia video |
+| `/schedule/[token]` | `app/acq/schedule/[token]/page.tsx` | "Book your audit": pick a date and time from an application token |
+| `/thank-you` | `app/acq/thank-you/page.tsx` | "Application received": older submits land here; a token continues to scheduling |
+| `/ai` | `app/acq/ai/page.tsx` | AI Front Office (`lib/acq/front-office-content.ts`): AI receptionist, speed-to-lead, quote follow-up for local service businesses. Ads page, noindex |
+| `/ai/not-yet` | `app/acq/ai/not-yet/page.tsx` | AI Front Office: not a fit yet |
+| `/leak` | `app/acq/leak/page.tsx` | Free AI Revenue Leak Audit (`lib/acq/revenue-leak-content.ts`): "You don't have a lead problem. You have a gap problem." Noindex while `REVENUE_LEAK_NOINDEX` |
+| `/leak/not-yet` | `app/acq/leak/not-yet/page.tsx` | Revenue Leak: not a fit yet. Noindex |
+| `/roofing` | `app/acq/roofing/page.tsx` | Roofing Lead Leak Audit (`lib/acq/niche-content.ts`), with the Wistia VSL. Ads page, noindex |
+| `/roofing/apply` | `app/acq/roofing/apply/page.tsx` | Roofing audit application form |
+| `/roofing/not-yet` | `app/acq/roofing/not-yet/page.tsx` | Roofing: not a fit yet |
+| `/practices` | `app/acq/practices/page.tsx` | "We'll Run Your Meta Ads" for practices (`PRACTICES` in `lib/acq/copy.ts`) |
+| `/operations` | `app/acq/operations/page.tsx` | Sales Operations Review (`lib/acq/sales-review.ts`): "Revenue doesn't only leak at the point of sale." Form posts to `/api/acq/sales-review` |
+| `/privacy` | `app/acq/privacy/page.tsx` | Privacy policy (also the company site's privacy link) |
+| `/terms` | `app/acq/terms/page.tsx` | Terms |
+| `/disclaimer` | `app/acq/disclaimer/page.tsx` | Disclaimer |
+
+APIs the acq pages post to: `/api/acq/*` (applications, sales review),
+`/api/submit-lead`, `/api/meta/capi`, `/api/meta/acq-capi`, and now
+`/api/site/ai-project`.

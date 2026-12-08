@@ -29,7 +29,7 @@ import { REVENUE_LEAK_NOINDEX } from './lib/acq/revenue-leak-content';
  *                                       reachable there too, for staff View As.
  *   ops. and vistrial. hosts        -> redirect to team. (VA paths) or admin. (staff)
  *   talent.divineacquisition.io     -> /assessment
- *   acq.divineacquisition.io        -> /acq  (coaches offer, /ai, /leak, and /operations)
+ *   acq.divineacquisition.io        -> /acq  (AI engineering at /, coaches offer at /coaching, /ai, /leak, /operations; see docs/acq-pages.md)
  *   go.divineacquisition.io         -> /go   (cleaning-company funnel, coaches layout)
  *   calls.divineacquisition.io      -> /calls
  *   onboard.divineacquisition.io    -> /onboard
@@ -92,7 +92,7 @@ const OPS_PREFIX = '/vistrial';
 const HIRING_PREFIX = '/hiring';
 const SITE_PREFIX = '/site';
 /** Homepage pages served at the root of the site host, e.g. /diagnostic -> /site/diagnostic. */
-const SITE_PAGES = ['/diagnostic', '/discovery', '/sales-operations', '/philosophy', '/founder', '/biv'];
+const SITE_PAGES = ['/diagnostic', '/discovery', '/sales-operations', '/philosophy', '/founder', '/biv', '/ai-engineering'];
 const isSitePage = (pathname: string) =>
   SITE_PAGES.some((page) => pathname === page || pathname.startsWith(`${page}/`));
 const ASSESSMENT_PREFIX = '/assessment';
@@ -249,6 +249,8 @@ const SURFACES: Surface[] = [
       pathname.startsWith('/precall') ||
       pathname === '/practices' ||
       pathname.startsWith('/practices') ||
+      pathname === '/coaching' ||
+      pathname.startsWith('/coaching/') ||
       pathname === '/roofing' ||
       pathname.startsWith('/roofing/') ||
       pathname === '/ai' ||

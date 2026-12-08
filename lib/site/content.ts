@@ -79,6 +79,13 @@ export const NAV: NavGroup[] = [
         href: '/sales-operations#local-services',
         icon: 'local',
       },
+      {
+        label: 'Custom AI Engineering',
+        description: 'AI applications, agents and infrastructure built around your business.',
+        href: '/ai-engineering',
+        icon: 'more',
+        badge: 'New',
+      },
     ],
   },
   {

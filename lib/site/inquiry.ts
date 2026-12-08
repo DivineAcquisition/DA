@@ -13,10 +13,13 @@ import { captureInquiry, type InquiryCapture } from '@/lib/pipeline/capture';
 import { SOURCE_TAGS, TAGS } from '@/lib/ghl/tags';
 
 import {
+  aiProjectBookable,
+  aiProjectSummary,
   diagnosticSummary,
   discoverySummary,
   podcastSummary,
   summaryText,
+  type AiProjectRequest,
   type DiagnosticRequest,
   type DiscoveryAnswers,
   type PodcastRequest,
@@ -125,6 +128,67 @@ export function diagnosticBookingConfigured(): boolean {
 /** The podcast 1-on-1 calendar: SITE_PODCAST_CALENDAR_URL, else the diagnostic calendar. */
 export function podcastCalendarUrl(): string | null {
   return process.env.SITE_PODCAST_CALENDAR_URL?.trim() || diagnosticCalendarUrl();
+}
+
+/**
+ * The AI project consultation calendar: SITE_AI_PROJECT_CALENDAR_URL, else
+ * the diagnostic calendar.
+ */
+export function aiProjectCalendarUrl(): string | null {
+  return process.env.SITE_AI_PROJECT_CALENDAR_URL?.trim() || diagnosticCalendarUrl();
+}
+
+/**
+ * A project application from the AI engineering page (acq.divineacquisition.io
+ * and divineacquisition.io/ai-engineering). Under $3,000 is recorded and
+ * tagged, but not offered the calendar.
+ */
+export async function recordAiProjectRequest(
+  request: AiProjectRequest,
+  destinations: Destinations = LIVE_DESTINATIONS,
+): Promise<Recorded & { inquiryId: string; bookable: boolean }> {
+  const inquiryId = randomUUID();
+  const rows = aiProjectSummary(request, inquiryId);
+  const bookable = aiProjectBookable(request);
+  const tags = [
+    SOURCE_TAGS.aiProject,
+    TAGS.aiProjectInquiry,
+    ...(bookable ? [] : [TAGS.aiProjectBelowMinimum]),
+    ...(request.marketingConsent ? [TAGS.marketingOptIn] : []),
+  ];
+  const result = await deliver(
+    destinations,
+    request.email,
+    {
+      kind: 'ai_project',
+      email: request.email,
+      fullName: request.fullName,
+      company: request.company,
+      phone: request.phone || null,
+      answers: rows,
+      inquiryId,
+    },
+    {
+      email: request.email,
+      fullName: request.fullName,
+      phone: request.phone || undefined,
+      company: request.company,
+      source: 'ai project consultation',
+      note: summaryText('AI project consultation application', rows),
+      tags,
+    },
+    {
+      subject: `AI project application: ${request.company} (${request.budget})`,
+      title: request.fullName,
+      intro: `${request.fullName} at ${request.company} applied for an AI project consultation (${request.area}, ${request.budget}).`,
+      rows,
+      replyTo: request.email,
+      key: inquiryId,
+      event: 'site.ai-project-request',
+      eyebrow: 'AI Project Consultation',
+    },
+  );
+  return { ...result, inquiryId, bookable };
 }
 
 /** A listener's 1-on-1 request from divineacquisition.io/biv/pod. */

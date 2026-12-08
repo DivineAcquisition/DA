@@ -14,7 +14,8 @@ export const EMAIL_BRAND = {
   motto: 'Devotion. Value. Exclusivity.',
   siteUrl: SITE_URL,
   siteLabel: 'divineacquisition.io',
-  auditUrl: ACQ_ORIGIN,
+  // The coaching offer (the free audit) moved off the acq homepage to /coaching.
+  auditUrl: `${ACQ_ORIGIN}/coaching`,
   privacyUrl: `${ACQ_ORIGIN}/privacy`,
   termsUrl: `${ACQ_ORIGIN}/terms`,
   /** Raster of the auth-page lockup (`app/components/Logo.tsx`), 788×116. */

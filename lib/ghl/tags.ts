@@ -49,6 +49,7 @@ export const SOURCE_TAGS = {
   podcast: 'source - podcast',
   talent: 'source - talent assessment',
   aiFrontOffice: 'source - ai front office',
+  aiProject: 'source - ai project consultation',
 } as const;
 
 /** Stored on the lead and in DA - Offer. Not a tag. */
@@ -73,6 +74,8 @@ export const TAGS = {
   diagnosticInquiry: 'diagnostic - new inquiry',
   diagnosticContext: 'diagnostic - context received',
   podcastCallRequest: 'podcast - call request',
+  aiProjectInquiry: 'project - ai inquiry',
+  aiProjectBelowMinimum: 'project - below minimum',
   marketingOptIn: 'consent - marketing opt in',
 } as const;
 

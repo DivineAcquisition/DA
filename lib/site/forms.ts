@@ -529,3 +529,105 @@ export function podcastSummary(request: PodcastRequest, inquiryId: string): Arra
     ['Marketing updates', request.marketingConsent ? 'Opted in' : 'Not opted in'],
   ];
 }
+
+/* ------------------------------------------------------------------------ */
+/* 4. AI project consultation (acq.divineacquisition.io, /ai-engineering)    */
+/* ------------------------------------------------------------------------ */
+
+export const AI_AREAS = [
+  'Sales & revenue',
+  'Operations',
+  'Workforce & recruitment',
+  'Customer experience',
+  'Business intelligence',
+  'Other / custom application',
+] as const;
+
+export const AI_BUDGETS = ['Under $3,000', '$3,000–$5,000', '$5,000–$7,500', '$7,500–$10,000', '$10,000+', 'Require guidance'] as const;
+
+/** Budgets we book a consultation for. Under $3,000 is below our smallest project. */
+export const AI_BOOKABLE_BUDGETS: ReadonlyArray<(typeof AI_BUDGETS)[number]> = AI_BUDGETS.filter((budget) => budget !== 'Under $3,000');
+
+export const COMPANY_SIZES = ['1–10 employees', '11–50 employees', '51–200 employees', '201–500 employees', 'More than 500 employees'] as const;
+
+export const AI_TIMELINES = ['As soon as possible', 'Within 30 days', 'Within 1–3 months', 'More than 3 months', 'Exploring options'] as const;
+
+export const DECISION_ROLES = [
+  'I make the final decision',
+  'I share the decision with others',
+  'I recommend; someone else approves',
+  'Researching on behalf of my team',
+] as const;
+
+/** Fields on the first step of the application, in the order the form shows them. */
+export const AI_PROJECT_STEP_ONE = ['company', 'area', 'problem', 'budget'] as const;
+
+export type AiProjectRequest = {
+  company: string;
+  area: (typeof AI_AREAS)[number];
+  problem: string;
+  budget: (typeof AI_BUDGETS)[number];
+  fullName: string;
+  email: string;
+  phone: string;
+  role: string;
+  companySize: (typeof COMPANY_SIZES)[number];
+  software: string;
+  timeline: (typeof AI_TIMELINES)[number];
+  decision: (typeof DECISION_ROLES)[number];
+  privacyConsent: true;
+  marketingConsent: boolean;
+};
+
+export function parseAiProjectRequest(body: unknown): { ok: true; value: AiProjectRequest } | FormError {
+  return run(body, (b, check) => {
+    // Checked in the order the form shows them, so the first error is the first field.
+    const value = {
+      company: check(() => text(b, 'company', 'your company name or website', { max: 200, required: true, min: 2 })),
+      area: check(() => choice(b, 'area', AI_AREAS, 'the area you want to enhance')),
+      problem: check(() => text(b, 'problem', 'the problem or solution you have in mind', { max: 4000, required: true, min: 20 })),
+      budget: check(() => choice(b, 'budget', AI_BUDGETS, 'an anticipated investment')),
+      fullName: check(() => text(b, 'fullName', 'your full name', { max: 120, required: true, min: 2 })),
+      email: check(() => email(b, 'email')),
+      phone: check(() => phone(b, 'phone')),
+      role: check(() => text(b, 'role', 'your role', { max: 120, required: true, min: 2 })),
+      companySize: check(() => choice(b, 'companySize', COMPANY_SIZES, 'your company size')),
+      software: check(() => text(b, 'software', 'the software you use today', { max: 2000 })),
+      timeline: check(() => choice(b, 'timeline', AI_TIMELINES, 'a project timeline')),
+      decision: check(() => choice(b, 'decision', DECISION_ROLES, 'your part in the decision')),
+      privacyConsent: true as const,
+      marketingConsent: b.marketingConsent === true,
+    };
+    check(() => {
+      if (b.privacyConsent !== true) {
+        throw new FieldError('privacyConsent', 'Please acknowledge how we use your information so we can respond.');
+      }
+    });
+    return value;
+  });
+}
+
+/** True when the anticipated investment is one we book a consultation for. */
+export function aiProjectBookable(request: Pick<AiProjectRequest, 'budget'>): boolean {
+  return AI_BOOKABLE_BUDGETS.includes(request.budget);
+}
+
+export function aiProjectSummary(request: AiProjectRequest, inquiryId: string): Array<[string, string]> {
+  return [
+    ['Inquiry', `AI project consultation · ${inquiryId}`],
+    ['Company', request.company],
+    ['Area to enhance', request.area],
+    ['Problem or envisioned solution', request.problem],
+    ['Anticipated investment', request.budget],
+    ['Name', request.fullName],
+    ['Email', request.email],
+    ['Phone', request.phone || 'Not given'],
+    ['Role', request.role],
+    ['Company size', request.companySize],
+    ['Software in use', request.software || 'Not given'],
+    ['Timeline', request.timeline],
+    ['Decision authority', request.decision],
+    ['Privacy acknowledgement', 'Yes'],
+    ['Marketing updates', request.marketingConsent ? 'Opted in' : 'Not opted in'],
+  ];
+}
