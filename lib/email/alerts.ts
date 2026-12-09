@@ -93,6 +93,75 @@ export async function notifySuppression(info: { email: string; logId: string; re
   }
 }
 
+/**
+ * Resend dropped an email because an address on it is on Resend's own
+ * suppression list. Resend's API still answered "sent", so without this alert
+ * the email log looks fine while nothing arrives. One alert per address set a
+ * day, so a daily letter does not repeat it all day.
+ */
+export async function notifyResendDrop(info: { addresses: string[]; subject: string | null; logId: string }): Promise<void> {
+  const addresses = uniqueEmails(info.addresses);
+  if (!addresses.length) return;
+  const identity = await loadEmailIdentity('alerts');
+  const people = await admins().catch(() => [] as Admin[]);
+  const href = await deliveriesUrl();
+  const list = addresses.join(', ');
+  const subject = `Not delivered: ${list}`;
+  const paragraphs = [
+    `Resend did not deliver ${info.subject ? `"${info.subject}"` : 'an email'} to ${list}. One of these addresses is on the Resend suppression list, usually after a bounce.`,
+    'Every later email to that address is dropped the same way. Check the address, then remove it from the suppression list in Resend if it is correct.',
+  ];
+  const mail = branded({
+    subject,
+    title: 'An email was not delivered',
+    paragraphs,
+    href,
+    label: 'Open the email log',
+    reason: 'You received this because you are a DA Admin.',
+  });
+  const day = new Date().toISOString().slice(0, 10);
+  const setKey = [...addresses].sort().join(',');
+  const targets = uniqueEmails([identity.replyTo, ...people.map((person) => person.email)]).filter((email) => !addresses.includes(email));
+  for (const to of targets) {
+    await sendAppEmail(
+      {
+        purpose: 'alerts',
+        to,
+        replyTo: identity.replyTo,
+        subject,
+        html: mail.html,
+        text: mail.text,
+        template: 'resend-suppressed-alert',
+        idempotencyKey: idempotencyKey(['resend-suppressed', setKey, day, to]),
+        event: 'resend.suppressed.alert',
+        payload: { addresses, logId: info.logId },
+      },
+      quiet,
+    );
+  }
+  if (people.length) {
+    const client = await database();
+    const { data: already } = await client
+      .from('staff_notification')
+      .select('id')
+      .eq('kind', 'email.suppressed')
+      .eq('title', subject)
+      .gte('created_at', `${day}T00:00:00Z`)
+      .limit(1);
+    if (!already?.length) {
+      await client.from('staff_notification').insert(
+        people.map((person) => ({
+          recipient_profile_id: person.id,
+          kind: 'email.suppressed',
+          severity: 'important',
+          title: subject,
+          body: paragraphs.join(' '),
+        })),
+      );
+    }
+  }
+}
+
 export async function notifyReportBounce(info: { email: string; reportId: string; logId: string }): Promise<void> {
   const client = await database();
   const { data: report } = await client.from('sales_report').select('id, placement_id').eq('id', info.reportId).maybeSingle();

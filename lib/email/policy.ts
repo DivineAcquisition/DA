@@ -135,6 +135,8 @@ export function nextStatus(current: EmailStatus, incoming: EmailStatus): EmailSt
     return current;
   }
   if (current === 'delivered' && (incoming === 'sent' || incoming === 'delayed' || incoming === 'queued')) return current;
+  // Resend reports a dropped send after its API said "sent". That outcome is final.
+  if (incoming === 'suppressed' && current !== 'delivered') return incoming;
   if (RANK[incoming] < RANK[current] && incoming !== 'bounced' && incoming !== 'complained') return current;
   return incoming;
 }

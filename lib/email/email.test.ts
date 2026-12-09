@@ -109,6 +109,22 @@ describe('resend events', () => {
     expect(applyStatus('sent', 'delivered')).toBe('delivered');
     expect(applyStatus('delivered', 'sent')).toBe('delivered');
   });
+
+  it('records a Resend suppression drop over the earlier "sent", without adding to our list', () => {
+    const dropped = interpretResendEvent({
+      type: 'email.suppressed',
+      data: { email_id: 'em_4', to: ['client@example.com'], suppressed: { message: 'Recipient is suppressed', type: 'OnAccountSuppressionList' } },
+    });
+    expect(dropped?.status).toBe('suppressed');
+    expect(dropped?.error).toBe('Recipient is suppressed');
+    expect(dropped?.suppress).toEqual([]);
+    expect(applyStatus('sent', 'suppressed')).toBe('suppressed');
+    expect(applyStatus('delayed', 'suppressed')).toBe('suppressed');
+    expect(applyStatus('delivered', 'suppressed')).toBe('delivered');
+    expect(applyStatus('bounced', 'suppressed')).toBe('bounced');
+    const plain = interpretResendEvent({ type: 'email.suppressed', data: { email_id: 'em_5', to: 'a@example.com' } });
+    expect(plain?.error).toMatch(/suppression list/);
+  });
 });
 
 describe('sendAppEmail', () => {

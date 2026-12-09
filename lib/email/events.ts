@@ -59,6 +59,18 @@ export function interpretResendEvent(event: { type?: string; data?: unknown }): 
       error: bounce.message || (hard ? 'The address bounced.' : 'Delivery was delayed.'),
     };
   }
+  // Resend accepted the send but dropped it: an address on it (To or CC) is on
+  // Resend's suppression list. Nothing reaches anyone, and only this event says so.
+  if (type === 'email.suppressed') {
+    const detail = data.suppressed && typeof data.suppressed === 'object' ? (data.suppressed as Record<string, unknown>) : {};
+    const message = typeof detail.message === 'string' ? detail.message.trim() : '';
+    return {
+      ...base,
+      status: 'suppressed',
+      suppress: [],
+      error: message || 'Resend did not send this email: an address on it is on the Resend suppression list.',
+    };
+  }
   if (type === 'email.failed') {
     return { ...base, status: 'failed', suppress: [], error: 'Resend could not send this email.' };
   }

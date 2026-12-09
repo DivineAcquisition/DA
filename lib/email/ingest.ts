@@ -15,8 +15,20 @@ export async function ingestResendEvent(svixId: string, event: { type?: string; 
     return { ok: true };
   }
 
-  const { data: existing } = await client.from('email_log').select('id, status, purpose, report_id').eq('resend_id', interpreted.resendId).maybeSingle();
-  const log = existing as { id: string; status: EmailStatus; purpose: string; report_id: string | null } | null;
+  const { data: existing } = await client
+    .from('email_log')
+    .select('id, status, purpose, report_id, recipients, cc, subject')
+    .eq('resend_id', interpreted.resendId)
+    .maybeSingle();
+  const log = existing as {
+    id: string;
+    status: EmailStatus;
+    purpose: string;
+    report_id: string | null;
+    recipients: string[] | null;
+    cc: string[] | null;
+    subject: string | null;
+  } | null;
 
   if (log && interpreted.status) {
     const status = applyStatus(log.status, interpreted.status);
@@ -62,6 +74,15 @@ export async function ingestResendEvent(svixId: string, event: { type?: string; 
         await notifyReportBounce({ email: address, reportId: log.report_id, logId: log.id });
       }
     }
+  }
+
+  if (interpreted.type === 'email.suppressed') {
+    const { notifyResendDrop } = await import('./alerts');
+    await notifyResendDrop({
+      addresses: [...(log?.recipients ?? interpreted.recipients), ...(log?.cc ?? [])],
+      subject: log?.subject ?? null,
+      logId: log?.id ?? interpreted.resendId,
+    }).catch(() => undefined);
   }
 
   await client.from('email_webhook_event').insert({
