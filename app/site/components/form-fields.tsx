@@ -192,7 +192,7 @@ export function Dropdown(props: DropdownProps) {
         <Select.Portal>
           <Select.Positioner sideOffset={6} alignItemWithTrigger={false} className="z-[60] outline-none">
             <Select.Popup
-              className="max-h-[min(360px,var(--available-height))] min-w-[var(--anchor-width)] origin-[var(--transform-origin)] overflow-y-auto rounded-xl border border-[#9a88fc]/30 bg-[#16131f] p-1.5 text-white shadow-[0_24px_60px_-20px_rgba(0,0,0,0.9),0_0_50px_-24px_rgba(154,136,252,0.7)] outline-none transition-[scale,opacity] duration-150 data-[ending-style]:scale-[0.98] data-[ending-style]:opacity-0 data-[starting-style]:scale-[0.98] data-[starting-style]:opacity-0"
+              className="max-h-[min(360px,var(--available-height))] w-[var(--anchor-width)] max-w-[calc(100vw-1.5rem)] origin-[var(--transform-origin)] overflow-y-auto rounded-xl border border-[#9a88fc]/30 bg-[#16131f] p-1.5 text-white shadow-[0_24px_60px_-20px_rgba(0,0,0,0.9),0_0_50px_-24px_rgba(154,136,252,0.7)] outline-none transition-[scale,opacity] duration-150 data-[ending-style]:scale-[0.98] data-[ending-style]:opacity-0 data-[starting-style]:scale-[0.98] data-[starting-style]:opacity-0"
             >
               <Select.List>
                 {options.map((option) => (
@@ -212,7 +212,7 @@ export function Dropdown(props: DropdownProps) {
                         <Check className="size-4 text-[#c3b6fe]" aria-hidden />
                       </Select.ItemIndicator>
                     )}
-                    <Select.ItemText className="col-start-2">{option}</Select.ItemText>
+                    <Select.ItemText className="col-start-2 min-w-0 text-pretty whitespace-normal">{option}</Select.ItemText>
                   </Select.Item>
                 ))}
               </Select.List>

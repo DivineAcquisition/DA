@@ -36,17 +36,21 @@ describe('company homepage host', () => {
     expect(careers.headers.get('x-middleware-rewrite') ?? '').not.toContain('/site');
   });
 
-  it.each(['/diagnostic', '/diagnostic/book', '/discovery', '/biv/pod', '/biv/pod/book'])('serves %s on the homepage host', async (path) => {
+  it.each(['/diagnostic', '/diagnostic/book', '/discovery', '/biv/pod', '/biv/pod/book', '/AI-Engineer', '/ai-engineer', '/AI-Engineer/book'])(
+    'serves %s on the homepage host',
+    async (path) => {
     const proxy = await loadProxy();
     const page = await proxy(get(`https://www.divineacquisition.io${path}`));
     expect(page.status).not.toBe(404);
-    expect(page.headers.get('x-middleware-rewrite') ?? '').toContain(`/site${path}`);
+    expect((page.headers.get('x-middleware-rewrite') ?? '').toLowerCase()).toContain(`/site${path.toLowerCase()}`);
   });
 
   it('serves the form pages at the same paths on previews', async () => {
     const proxy = await loadProxy();
     const page = await proxy(get('https://da-git-branch.vercel.app/diagnostic'));
     expect(page.headers.get('x-middleware-rewrite') ?? '').toContain('/site/diagnostic');
+    const offer = await proxy(get('https://da-git-branch.vercel.app/AI-Engineer/book'));
+    expect(offer.headers.get('x-middleware-rewrite') ?? '').toContain('/site/ai-engineer/book');
   });
 
   it('lets the form APIs through without a surface rewrite', async () => {

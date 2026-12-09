@@ -7,7 +7,12 @@ import { createClient } from '@supabase/supabase-js';
  * return it to a client.
  */
 export function envGhlPit(): string {
-  return process.env.GHL_PIT_TOKEN?.trim() || process.env.GHL_PIT_KEY?.trim() || '';
+  return (
+    process.env.GHL_PRIVATE_INTEGRATION_TOKEN?.trim() ||
+    process.env.GHL_PIT_TOKEN?.trim() ||
+    process.env.GHL_PIT_KEY?.trim() ||
+    ''
+  );
 }
 
 const TTL_MS = 5 * 60 * 1000;

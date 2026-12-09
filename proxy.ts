@@ -92,9 +92,25 @@ const OPS_PREFIX = '/vistrial';
 const HIRING_PREFIX = '/hiring';
 const SITE_PREFIX = '/site';
 /** Homepage pages served at the root of the site host, e.g. /diagnostic -> /site/diagnostic. */
-const SITE_PAGES = ['/diagnostic', '/discovery', '/sales-operations', '/philosophy', '/founder', '/biv', '/ai-engineering'];
+const SITE_PAGES = ['/diagnostic', '/discovery', '/sales-operations', '/philosophy', '/founder', '/biv', '/ai-engineering', '/ai-engineer'];
 const isSitePage = (pathname: string) =>
   SITE_PAGES.some((page) => pathname === page || pathname.startsWith(`${page}/`));
+
+/**
+ * /AI-Engineer and /ai-engineer are one offer. The App Router folder is
+ * lowercase, so every casing is rewritten onto /ai-engineer before the site
+ * host prefixes /site.
+ */
+export function normalizeAiEngineerPath(pathname: string): string {
+  const lower = pathname.toLowerCase();
+  if (lower === '/ai-engineer' || lower.startsWith('/ai-engineer/')) {
+    return `/ai-engineer${pathname.slice('/ai-engineer'.length)}`;
+  }
+  if (lower === '/site/ai-engineer' || lower.startsWith('/site/ai-engineer/')) {
+    return `/site/ai-engineer${pathname.slice('/site/ai-engineer'.length)}`;
+  }
+  return pathname;
+}
 const ASSESSMENT_PREFIX = '/assessment';
 const ASSESSMENT_ADMIN_PREFIX = '/admin';
 const WORKSPACE_PREFIX = '/workspace';
@@ -332,7 +348,8 @@ function rewriteAcademyNotFound(request: NextRequest, host: string) {
 
 export async function proxy(request: NextRequest) {
   const host = (request.headers.get('host') ?? '').toLowerCase().split(':')[0];
-  const { pathname } = request.nextUrl;
+  const originalPath = request.nextUrl.pathname;
+  const pathname = normalizeAiEngineerPath(originalPath);
 
   // Machine doors, cron workers, and the acq lead APIs are not surfaces.
   // They must not be rewritten into a host surface prefix. /api/acq/apply is
@@ -544,7 +561,10 @@ export async function proxy(request: NextRequest) {
   // Dedicated hosts rewrite bare paths into their surface. Careers keeps `/`
   // as the board and `/hiring/*` as role pages — no rewrite needed for `/`.
   // Public token routes (/p, /c) stay unprefixed on the workspace host.
-  if (prefix && prefix !== HIRING_PREFIX && !pathname.startsWith(prefix) && !skipRewrite) {
+  // A case-only change (/AI-Engineer, /site/AI-Engineer) still has to rewrite
+  // onto the lowercase app route, or Linux serves a 404.
+  const prefixRewrite = Boolean(prefix && prefix !== HIRING_PREFIX && !pathname.startsWith(prefix) && !skipRewrite);
+  if (prefixRewrite || pathname !== originalPath) {
     const url = request.nextUrl.clone();
     url.pathname = stampedPath;
     response = NextResponse.rewrite(url, { request: { headers: requestHeaders } });
