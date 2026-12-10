@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { parseClientLead } from './payload';
+import { leadLetter, questionLabel } from './mail';
 import { parseClientWin } from '@/lib/client-wins/payload';
 import { winLetter } from '@/lib/client-wins/mail';
 import { winSource } from '@/lib/client-wins/sources';
@@ -87,5 +88,31 @@ describe('client lead payload', () => {
     expect(winLetter({ clientName: 'Bay Area Cleaning Pros', win: parsed.win }).text).toContain(
       'Source: Facebook lead form',
     );
+  });
+});
+
+describe('new lead email', () => {
+  const parsed = parseClientLead(lead, ['lead.created']);
+  if (!parsed.ok) throw new Error(parsed.error);
+
+  it('names the operator who owns the lead, with a call button and the form answers', () => {
+    const mail = leadLetter({ clientName: 'Bay Area Cleaning Pros', lead: parsed.lead, assignee: { name: 'Matthew Locsin' } });
+    expect(mail.subject).toBe('New lead: Jane Q Doe — assigned to Matthew · Bay Area Cleaning Pros');
+    expect(mail.text).toContain('Assigned to: Matthew Locsin');
+    expect(mail.text).toContain('Matthew Locsin owns this lead');
+    expect(mail.text).toContain('Phone: +15105551234');
+    expect(mail.text).toContain('What size is your home: 1,401 – 1,800 sq ft');
+    expect(mail.text).toContain('Campaign: BACP Leads Dec');
+    expect(mail.html).toContain('tel:+15105551234');
+  });
+
+  it('says so when nobody is placed on the account', () => {
+    const mail = leadLetter({ clientName: 'Bay Area Cleaning Pros', lead: parsed.lead, assignee: null });
+    expect(mail.subject).toBe('New lead: Jane Q Doe · Bay Area Cleaning Pros');
+    expect(mail.text).toContain('Assigned to: Unassigned');
+  });
+
+  it('turns form keys into questions', () => {
+    expect(questionLabel('when_do_you_want_the_clean')).toBe('When do you want the clean');
   });
 });

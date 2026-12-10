@@ -34,7 +34,7 @@ export async function placedOperators(db: UntypedClient, caseFileId: string, tod
   return out;
 }
 
-function todayInChicago(now = new Date()): string {
+export function todayInChicago(now = new Date()): string {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago' }).format(now);
 }
 
