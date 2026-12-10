@@ -1,10 +1,12 @@
 /**
- * Client accounts allowed to report wins into DA.
+ * Client accounts allowed to report into DA.
  *
  * Only Bay Area Cleaning Pros reports today. Each entry names the env var
  * holding its signing secret, so a client can never sign as another one.
- * A win is a paid booking — nothing else (leads, quotes, abandoned checkouts)
- * is accepted.
+ * Two kinds of report, each on its own endpoint:
+ *  - wins (/api/webhooks/client-wins): a paid booking, emailed to the operators;
+ *  - leads (/api/webhooks/client-leads): a Facebook Lead Ads lead, stored only.
+ * Nothing else (quotes, abandoned checkouts) is accepted.
  */
 export type WinSource = {
   /** client_case_file.slug */
@@ -13,8 +15,10 @@ export type WinSource = {
   source: string;
   /** Env var (or Supabase Vault secret of the same name) with the HMAC secret shared with the client's system. */
   secretEnv: string;
-  /** The only events accepted from this client. */
+  /** The only win events accepted from this client. */
   events: readonly string[];
+  /** client_lead.source and the only lead events accepted; absent = no leads. */
+  leads?: { source: string; events: readonly string[] };
 };
 
 export const WIN_SOURCES: Record<string, WinSource> = {
@@ -23,6 +27,7 @@ export const WIN_SOURCES: Record<string, WinSource> = {
     source: 'bacp_booking',
     secretEnv: 'BACP_WINS_WEBHOOK_SECRET',
     events: ['booking.paid'],
+    leads: { source: 'bacp_facebook_lead_ads', events: ['lead.created'] },
   },
 };
 

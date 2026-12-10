@@ -49,7 +49,17 @@ function isoTime(value: unknown): string {
   return Number.isFinite(parsed) ? new Date(parsed).toISOString() : new Date().toISOString();
 }
 
-const ATTRIBUTION_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'landing_page', 'referrer'];
+const ATTRIBUTION_KEYS = [
+  'utm_source',
+  'utm_medium',
+  'utm_campaign',
+  'utm_content',
+  'utm_term',
+  'landing_page',
+  'referrer',
+  // Set when the buyer first came in through a Facebook Lead Ads form (client_lead.external_id).
+  'facebook_lead_id',
+];
 
 export function parseClientWin(
   body: unknown,
