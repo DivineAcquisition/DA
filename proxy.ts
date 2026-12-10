@@ -164,6 +164,8 @@ const isPublicTokenPath = (pathname: string) =>
   pathname.startsWith('/s/') ||
   pathname.startsWith('/o/') ||
   pathname.startsWith('/r/') ||
+  // Speed-to-lead buttons in the new-lead email (app/l/[token]).
+  pathname.startsWith('/l/') ||
   pathname.startsWith('/eod/');
 
 const SURFACES: Surface[] = [

@@ -3,6 +3,7 @@ import { sendAppEmail } from '@/lib/email/service';
 import { serviceRoleClient } from '@/lib/workspace/db';
 import { placedOperators, todayInChicago } from '@/lib/client-wins/record';
 import type { WinSource } from '@/lib/client-wins/sources';
+import { ensureLeadLink, leadLinks, type LeadLinks } from './links';
 import { leadLetter } from './mail';
 import type { ClientLead } from './payload';
 
@@ -28,7 +29,8 @@ type StoredLead = {
  * Operator placed on the account (rotation, see assign_client_lead), and email
  * the placed team: the assignee in To, everyone else in Cc. Facebook test
  * leads are stored but neither assigned nor emailed. A redelivery of a lead
- * already emailed is a no-op; one whose email failed is retried.
+ * already emailed is a no-op; one whose email failed is retried. The
+ * assignee's buttons are speed-to-lead links (see ./links and app/l).
  */
 export async function recordClientLead(source: WinSource, lead: ClientLead, raw: unknown): Promise<RecordLeadResult> {
   if (!source.leads) return { ok: false, status: 404, error: 'leads are not collected for this client' };
@@ -119,7 +121,17 @@ export async function recordClientLead(source: WinSource, lead: ClientLead, raw:
     const assignee = operators.find((o) => o.id === assigneeId) ?? null;
     const to = assignee ? [assignee.email] : operators.map((o) => o.email);
     const cc = assignee ? operators.filter((o) => o.id !== assignee.id).map((o) => o.email) : [];
-    const letter = leadLetter({ clientName: client.name, lead, assignee });
+    // The assignee's Call / Text / Email buttons time their speed-to-lead.
+    let links: LeadLinks | null = null;
+    if (assignee) {
+      try {
+        links = leadLinks(await ensureLeadLink(db, stored.id, assignee.id), lead);
+      } catch (error) {
+        // Never hold the lead email for this: it goes out with plain tel: / mailto: links.
+        console.error('[client-leads] lead link:', error instanceof Error ? error.message : error);
+      }
+    }
+    const letter = leadLetter({ clientName: client.name, lead, assignee, links });
     const sent = await sendAppEmail({
       purpose: 'team',
       to,
