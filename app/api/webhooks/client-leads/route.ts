@@ -9,13 +9,13 @@ export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
 
 /**
- * Leads from a client's own systems, for data collection.
+ * Leads from a client's own systems.
  *
  * Bay Area Cleaning Pros posts every Facebook Lead Ads lead here from its
  * `facebook-lead` edge function (Zapier delivers the lead there). Signed with
  * the same per-client secret as wins (`x-da-signature: t=<unix>,v1=<hmac>`),
- * stored once per lead in client_lead. No email goes out. A 5xx makes the
- * client retry.
+ * stored once per lead in client_lead, assigned to one placed Sales Operator
+ * in rotation, and emailed to the placed team. A 5xx makes the client retry.
  */
 export async function POST(request: Request) {
   const raw = await request.text();
@@ -49,5 +49,11 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, error: result.error }, { status: result.status });
   }
 
-  return NextResponse.json({ ok: true, lead_id: result.leadId, duplicate: result.duplicate });
+  return NextResponse.json({
+    ok: true,
+    lead_id: result.leadId,
+    duplicate: result.duplicate,
+    assigned_operator_id: result.assignedOperatorId,
+    notified: result.notified,
+  });
 }

@@ -5,7 +5,8 @@
  * holding its signing secret, so a client can never sign as another one.
  * Two kinds of report, each on its own endpoint:
  *  - wins (/api/webhooks/client-wins): a paid booking, emailed to the operators;
- *  - leads (/api/webhooks/client-leads): a Facebook Lead Ads lead, stored only.
+ *  - leads (/api/webhooks/client-leads): a Facebook Lead Ads lead, assigned to
+ *    one placed operator in rotation and emailed to the placed team.
  * Nothing else (quotes, abandoned checkouts) is accepted.
  */
 export type WinSource = {
