@@ -20,6 +20,7 @@ function source(win: ClientWin): string {
   const a = win.attribution;
   const parts = [a.utm_source, a.utm_medium, a.utm_campaign].filter((p): p is string => typeof p === 'string' && !!p);
   if (parts.length) return parts.join(' / ');
+  if (a.facebook_lead_id) return 'Facebook lead form';
   if (a.meta_click === true) return 'Meta ad click';
   if (win.channel === 'internal') return 'Booked by the team';
   return win.channel === 'web' ? 'Website (no campaign tag)' : titleCase(win.channel) ?? 'Unknown';
