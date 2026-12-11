@@ -1,230 +1,398 @@
-'use client';
-
-import { useParams } from 'next/navigation';
+import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowLeft, ArrowRight, Check, X } from 'lucide-react';
+import { notFound } from 'next/navigation';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { aboutContent, getRole, type RoleDetail } from '../../data/roles';
+import { CAREERS_ORIGIN } from '@/lib/careers/content';
+import { jobPostingJsonLd, serializeJsonLd } from '@/lib/careers/jobposting';
+import { LEGACY_ROLES, findLegacyRole, type LegacyRole } from '@/lib/careers/legacy';
+import {
+  POSITIONS,
+  STATUS_META,
+  findPosition,
+  formatCompensation,
+  listedPositions,
+  resolvePositions,
+  type Position,
+} from '@/lib/careers/positions';
+import { PRIVACY_URL } from '@/lib/site/content';
 import ApplicationForm from '../components/ApplicationForm';
-import { ApplicantPath, HiringNow } from '../components/agentic';
+import { PositionCard, SelectionSteps, submitLabel } from '../components/sections';
 import {
   CareersFooter,
   CareersHeader,
   CareersShell,
   GlowFrame,
+  StatusBadge,
   btnPrimary,
   btnSecondary,
-  btnSm,
   eyebrow,
   gutter,
   heroTitle,
-  panel,
-  sectionTitle,
   shell,
-  subhead,
 } from '../components/careers-ui';
 
-function ApplyPanel({ detail, title, slug }: { detail: RoleDetail; title: string; slug: string }) {
-  return (
-    <GlowFrame className="!p-0">
-      <div className="flex items-center gap-3 border-b border-c-line px-5 py-4 sm:px-7">
-        <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-gradient-to-b from-[#c3b6fe] to-[#7e67f2] text-sm font-semibold text-[color:#0b0a11]">2</span>
-        <div className="min-w-0">
-          <h2 className="truncate text-base font-medium tracking-tight text-c-ink sm:text-lg">Apply for {title}</h2>
-          <p className="text-xs text-c-muted">Complete the form below to submit your application</p>
-        </div>
-      </div>
+/*
+ * A position's page. The three current positions render in full from
+ * lib/careers/positions.ts. Slugs the site used to advertise still resolve, so
+ * old links and records keep working, and say plainly that the role is closed.
+ * (/hiring/sdr-placement is its own route and never reaches this one.)
+ */
 
-      {detail.apply.kind === 'airtable' ? (
-        <div>
-          <div className="bg-c-soft p-3 sm:p-4">
-            <iframe title={`Application form for ${title}`} className="h-[720px] w-full rounded-xl border border-c-line bg-c-card sm:h-[860px]" src={detail.apply.src} />
-          </div>
-          <p className="border-t border-c-line px-5 py-4 text-center text-xs text-c-muted sm:px-7">
-            Form not loading?{' '}
-            <a href={detail.apply.src.replace('/embed/', '/')} target="_blank" rel="noopener noreferrer" className="font-medium text-c-violet underline underline-offset-2">
-              Open it in a new tab
-            </a>
-            .
-          </p>
-        </div>
-      ) : detail.apply.kind === 'external' ? (
-        <div className="px-6 py-12 text-center">
-          <a href={detail.apply.href} target="_blank" rel="noopener noreferrer" className={btnPrimary}>
-            Open application form
-          </a>
-        </div>
-      ) : (
-        <ApplicationForm roleSlug={slug} jobTitle={title} />
-      )}
-    </GlowFrame>
+type Props = { params: Promise<{ slug: string }> };
+
+function current(slug: string): Position | undefined {
+  const position = findPosition(resolvePositions(process.env), slug);
+  return position && STATUS_META[position.status].listed ? position : undefined;
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const position = current(slug);
+  if (position) {
+    const url = `${CAREERS_ORIGIN}/hiring/${position.slug}`;
+    const title = `${position.seo.title} · ${STATUS_META[position.status].label}`;
+    return {
+      title,
+      description: position.seo.description,
+      alternates: { canonical: url },
+      openGraph: {
+        title: `${position.title} at Divine Acquisition`,
+        description: position.seo.description,
+        url,
+        type: 'website',
+        images: [{ url: '/careers/og.png', width: 1200, height: 630, alt: `${position.title} at Divine Acquisition` }],
+      },
+      twitter: {
+        card: 'summary_large_image',
+        title: `${position.title} at Divine Acquisition`,
+        description: position.seo.description,
+        images: ['/careers/og.png'],
+      },
+      // Paused and closed positions stay readable but stop being indexed.
+      robots: STATUS_META[position.status].accepts ? undefined : { index: false, follow: true },
+    };
+  }
+  const legacy = findLegacyRole(slug);
+  if (legacy) {
+    return {
+      title: `${legacy.title} · Closed`,
+      description: `The ${legacy.title} position is closed. See the positions Divine Acquisition recruits for today.`,
+      robots: { index: false, follow: true },
+    };
+  }
+  return { title: 'Position not found', robots: { index: false, follow: true } };
+}
+
+export default async function RolePage({ params }: Props) {
+  const { slug } = await params;
+  const position = current(slug);
+  if (position) return <PositionPage position={position} />;
+  const legacy = findLegacyRole(slug);
+  if (legacy) return <ClosedRolePage role={legacy} />;
+  notFound();
+}
+
+/* ---------------------------------------------------------------------------
+ * The position page
+ * ------------------------------------------------------------------------- */
+
+function Block({ id, label, title, children }: { id: string; label: string; title: string; children: React.ReactNode }) {
+  return (
+    <section aria-labelledby={`${id}-title`} className="scroll-mt-24 border-t border-c-line pt-10">
+      <p className={eyebrow}>{label}</p>
+      <h2 id={`${id}-title`} className="mt-3 text-2xl font-medium tracking-tight text-c-ink sm:text-[1.75rem]">
+        {title}
+      </h2>
+      <div className="mt-6">{children}</div>
+    </section>
   );
 }
 
-export default function RolePage() {
-  const params = useParams();
-  const slug = params.slug as string;
-  const role = getRole(slug);
-  const detail = role?.detail;
+function NumberedList({ items }: { items: string[] }) {
+  return (
+    <ol className="grid gap-px overflow-hidden rounded-xl border border-c-line bg-c-line">
+      {items.map((item, index) => (
+        <li key={item} className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-3 bg-c-card px-4 py-3.5 sm:px-5">
+          <span className="c-mono pt-0.5 text-[12px] text-c-violet">{String(index + 1).padStart(2, '0')}</span>
+          <span className="text-[15px] leading-relaxed text-c-ink/90">{item}</span>
+        </li>
+      ))}
+    </ol>
+  );
+}
 
-  if (!role || !detail) {
-    return (
-      <CareersShell>
-        <CareersHeader />
-        <div className={cn(gutter, 'flex min-h-[60vh] items-center justify-center')}>
-          <div className="text-center">
-            <h1 className="text-2xl font-medium tracking-tight text-c-ink">Position not found</h1>
-            <p className="mt-2 text-sm text-c-muted">This role may have been filled or moved.</p>
-            <Link href="/hiring" className={cn(btnPrimary, 'mt-7')}>
-              Back to all positions
-            </Link>
-          </div>
-        </div>
-        <CareersFooter />
-      </CareersShell>
-    );
-  }
+function MarkedList({ items }: { items: string[] }) {
+  return (
+    <ul className="grid gap-3">
+      {items.map((item) => (
+        <li key={item} className="flex gap-3 text-[15px] leading-relaxed text-c-muted">
+          <span aria-hidden className="mt-[0.6rem] size-1.5 shrink-0 rotate-45 bg-[#9a88fc]" />
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function PositionPage({ position }: { position: Position }) {
+  const meta = STATUS_META[position.status];
+  const action = submitLabel(position);
+  const jsonLd = jobPostingJsonLd(position);
+  const others = listedPositions(resolvePositions(process.env)).filter((item) => item.slug !== position.slug);
+  const compensation = position.compensation;
 
   const facts = [
-    { label: 'Department', value: role.departmentLabel },
-    { label: 'Location', value: role.tags[0] },
-    { label: 'Type', value: detail.type },
-    { label: 'Compensation', value: detail.compensation, accent: true },
+    { label: 'Department', value: position.department },
+    { label: 'Specialization', value: position.specialization },
+    { label: 'Seniority', value: position.seniority },
+    { label: 'Location', value: position.engagement.location },
+    { label: 'Arrangement', value: position.engagement.arrangement },
+    { label: 'Compensation', value: formatCompensation(compensation) },
   ];
 
   return (
     <CareersShell>
-      <CareersHeader action={{ href: '#apply', label: 'Apply for this role' }} />
-
-      {/* Hero */}
-      <section className={cn(gutter, 'relative pb-14 pt-12 sm:pb-20 sm:pt-16')}>
-        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[460px] bg-[radial-gradient(60%_60%_at_30%_0%,rgba(154,136,252,0.24),transparent_70%)]" />
-        <div className={cn(shell, 'relative')}>
-          <Link href="/hiring#positions" className="inline-flex items-center gap-1.5 text-sm font-medium text-c-muted hover:text-c-ink">
-            <ArrowLeft className="size-4" aria-hidden />
-            All roles
-          </Link>
-          <div className="mt-6 flex flex-wrap items-center gap-3">
-            <p className={eyebrow}>{role.departmentLabel}</p>
-            <HiringNow />
+      {jsonLd ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }} /> : null}
+      <CareersHeader action={action ? { href: '#apply', label: action } : undefined} />
+      <main id="main">
+        {/* Header */}
+        <section aria-labelledby="role-title" className={cn(gutter, 'relative overflow-hidden pb-14 pt-10 sm:pb-20 sm:pt-14')}>
+          <div aria-hidden className="pointer-events-none absolute inset-0">
+            <div className="c-grid absolute inset-0" />
+            <div className="c-glow absolute inset-x-0 top-0 h-[700px] opacity-80" />
           </div>
-          <h1 className={cn(heroTitle, 'mt-3 max-w-3xl')}>{role.title}</h1>
-          <p className={cn(subhead, 'mt-5 max-w-2xl')}>{role.description}</p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <a href="#apply" className={btnPrimary}>
-              Apply for this role
-              <ArrowRight className="size-4" aria-hidden />
-            </a>
-            <a href="#after" className={btnSecondary}>
-              What happens after you apply
-            </a>
-          </div>
-          <dl className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-c-line bg-c-line md:grid-cols-4">
-            {facts.map((item) => (
-              <div key={item.label} className="bg-c-card px-5 py-4">
-                <dt className="text-[11px] font-semibold uppercase tracking-[0.14em] text-c-muted">{item.label}</dt>
-                <dd className={cn('mt-1.5 text-sm font-medium', item.accent ? 'text-c-violet' : 'text-c-ink')}>{item.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
-
-      {/* Details beside a sticky summary */}
-      <section className={cn(gutter, 'border-t border-c-line py-16 sm:py-20')}>
-        <div className={cn(shell, 'grid gap-10 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-14')}>
-          <div className="min-w-0 space-y-12">
-            <div>
-              <p className={cn(eyebrow, 'mb-3')}>The mission</p>
-              <p className="text-lg leading-relaxed tracking-tight text-c-ink sm:text-xl">{detail.mission}</p>
-            </div>
-
-            {detail.techStack ? (
-              <div>
-                <p className={cn(eyebrow, 'mb-3')}>Tech stack</p>
-                <div className="flex flex-wrap gap-2">
-                  {detail.techStack.map((tech) => (
-                    <span key={tech} className="rounded-lg border border-c-tint-line bg-c-tint px-3 py-1.5 text-[13px] font-medium text-c-violet">
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            ) : null}
-
-            {detail.sections.map((section) => {
-              const exclusion = section.title.includes('NOT');
-              return (
-                <div key={section.title}>
-                  <h2 className="mb-4 text-xl font-medium tracking-tight text-c-ink">{section.title}</h2>
-                  <ul className={cn(panel, 'divide-y divide-c-line')}>
-                    {section.items.map((item) => (
-                      <li key={item} className="flex items-start gap-3.5 px-5 py-3.5">
-                        <span
-                          className={cn(
-                            'mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-md border',
-                            exclusion ? 'border-c-line bg-c-soft text-c-muted' : 'border-c-tint-line bg-c-tint text-[#7e67f2]',
-                          )}
-                        >
-                          {exclusion ? <X className="size-3" aria-hidden /> : <Check className="size-3" aria-hidden />}
-                        </span>
-                        <span className={cn('text-[length:15px] leading-relaxed', exclusion ? 'text-c-muted' : 'text-c-ink')}>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              );
-            })}
-
-            <div className="rounded-xl border border-c-line bg-c-soft p-6 sm:p-7">
-              <p className={cn(eyebrow, 'mb-3')}>About Divine Acquisition</p>
-              <p className="whitespace-pre-line text-sm leading-relaxed text-c-muted">{aboutContent}</p>
-            </div>
-          </div>
-
-          <aside className="lg:sticky lg:top-24 lg:self-start">
-            <GlowFrame>
-              <p className={eyebrow}>{role.subtitle}</p>
-              <p className="mt-1 text-xl font-medium tracking-tight text-c-ink">{role.title}</p>
-              <dl className="mt-5 grid gap-3 text-sm">
-                {facts.map((item) => (
-                  <div key={item.label} className="flex items-start justify-between gap-4 border-t border-c-line pt-3">
-                    <dt className="text-c-muted">{item.label}</dt>
-                    <dd className={cn('text-right font-medium', item.accent ? 'text-c-violet' : 'text-c-ink')}>{item.value}</dd>
-                  </div>
-                ))}
-              </dl>
-              <a href="#apply" className={cn(btnPrimary, 'mt-6 w-full')}>
-                Apply now
-              </a>
-              <p className="mt-3 text-center text-xs text-c-muted">A person reads every application.</p>
-            </GlowFrame>
-          </aside>
-        </div>
-      </section>
-
-      {/* After you apply */}
-      <section id="after" className={cn(gutter, 'scroll-mt-24 border-t border-c-line py-16 sm:py-20')}>
-        <div className={shell}>
-          <p className={cn(eyebrow, 'mb-3')}>After you apply</p>
-          <h2 className={sectionTitle}>What happens next.</h2>
-          <ApplicantPath roleSlug={role.slug} className="mt-10" />
-        </div>
-      </section>
-
-      {/* Apply */}
-      <section id="apply" className={cn(gutter, 'scroll-mt-24 border-t border-c-line py-16 sm:py-20')}>
-        <div className="mx-auto max-w-3xl">
-          <ApplyPanel detail={detail} title={role.title} slug={role.slug} />
-          <div className="mt-6 text-center">
-            <Link href="/hiring#positions" className={cn(btnSecondary, btnSm)}>
-              See all open roles
+          <div className={cn(shell, 'relative')}>
+            <Link href="/hiring#opportunities" className="inline-flex items-center gap-2 text-sm text-c-muted transition-colors hover:text-c-ink">
+              <ArrowLeft className="size-4" aria-hidden />
+              All positions
             </Link>
+            <div className="mt-10 flex flex-wrap items-center gap-3">
+              <span className="c-mono text-[13px] text-c-violet">Position {position.number}</span>
+              <span aria-hidden className="h-px w-6 bg-c-tint-line" />
+              <StatusBadge status={position.status} />
+            </div>
+            <h1 id="role-title" className={cn(heroTitle, 'mt-5 max-w-4xl text-balance')}>
+              <span className="c-gradient-text">{position.title}</span>
+            </h1>
+            <p className="c-mono mt-4 text-[12px] uppercase tracking-[0.18em] text-c-muted">
+              {position.department} · {position.specialization} · {position.seniority}
+            </p>
+            <p className="mt-7 max-w-3xl text-lg leading-relaxed text-white/80 sm:text-xl">{position.mission}</p>
+            <p className="mt-5 max-w-3xl rounded-lg border border-c-tint-line bg-c-tint/60 px-4 py-3 text-[14px] leading-relaxed text-c-ink/90">
+              <span className="font-medium text-c-violet">{meta.label}.</span> {meta.description}
+            </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              {action ? (
+                <a href="#apply" className={btnPrimary}>
+                  {action}
+                  <ArrowRight className="size-4" aria-hidden />
+                </a>
+              ) : null}
+              <a href="#process" className={btnSecondary}>
+                Selection process
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <div className={cn(gutter, 'pb-20')}>
+          <div className={cn(shell, 'grid gap-12 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-16')}>
+            <div className="grid gap-14">
+              <Block id="responsibilities" label="The work" title="Responsibilities">
+                <NumberedList items={position.responsibilities} />
+              </Block>
+
+              <Block id="competencies" label="What you bring" title="Required competencies">
+                <MarkedList items={position.competencies} />
+                {position.competencyNote ? (
+                  <p className="mt-5 rounded-lg border border-c-line bg-c-soft px-4 py-3 text-[14px] leading-relaxed text-c-muted">{position.competencyNote}</p>
+                ) : null}
+              </Block>
+
+              <Block id="preferred" label="Also valuable" title="Preferred experience">
+                <MarkedList items={position.preferred} />
+              </Block>
+
+              <Block id="performance" label="Measured by" title="Performance expectations">
+                <MarkedList items={position.performance} />
+              </Block>
+
+              {position.authority?.length ? (
+                <Block id="authority" label="Boundaries" title="Scope of authority">
+                  <MarkedList items={position.authority} />
+                </Block>
+              ) : null}
+
+              <Block id="engagement" label="Arrangement" title="Engagement and compensation">
+                <dl className="grid gap-px overflow-hidden rounded-xl border border-c-line bg-c-line sm:grid-cols-2">
+                  <div className="bg-c-card p-5">
+                    <dt className="c-mono text-[10px] uppercase tracking-[0.18em] text-c-muted">Location</dt>
+                    <dd className="mt-1.5 text-[15px] text-c-ink">{position.engagement.location}</dd>
+                  </div>
+                  <div className="bg-c-card p-5">
+                    <dt className="c-mono text-[10px] uppercase tracking-[0.18em] text-c-muted">Arrangement</dt>
+                    <dd className="mt-1.5 text-[15px] text-c-ink">{position.engagement.arrangement}</dd>
+                  </div>
+                </dl>
+                <div className="mt-6">
+                  <MarkedList items={position.engagement.details} />
+                </div>
+                <div className="mt-8 rounded-xl border border-c-line bg-c-card p-5 sm:p-6">
+                  <p className="c-mono text-[10px] uppercase tracking-[0.18em] text-c-violet">Compensation disclosure</p>
+                  {compensation.kind === 'range' ? (
+                    <>
+                      <p className="mt-2 text-xl font-medium tracking-tight text-c-ink">
+                        {formatCompensation(compensation)} <span className="text-base font-normal text-c-muted">· {compensation.basis}</span>
+                      </p>
+                      <p className="mt-2 text-[14px] leading-relaxed text-c-muted">
+                        This is the good-faith range we expect to pay for this position. The figure offered depends on experience and the agreed arrangement.
+                        {compensation.note ? ` ${compensation.note}` : ''}
+                      </p>
+                    </>
+                  ) : (
+                    <>
+                      <p className="mt-2 text-lg font-medium tracking-tight text-c-ink">{formatCompensation(compensation)}</p>
+                      <p className="mt-2 text-[14px] leading-relaxed text-c-muted">{compensation.note}</p>
+                    </>
+                  )}
+                </div>
+              </Block>
+
+              <section id="process" aria-labelledby="process-title" className="scroll-mt-24 border-t border-c-line pt-10">
+                <p className={eyebrow}>How we decide</p>
+                <h2 id="process-title" className="mt-3 text-2xl font-medium tracking-tight text-c-ink sm:text-[1.75rem]">
+                  Selection process
+                </h2>
+                <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-c-muted">
+                  The same six steps for every position, with an evaluation designed for this one. We do not promise a fixed timeline; we tell you where you stand.
+                </p>
+                <SelectionSteps position={position} className="mt-8" />
+              </section>
+            </div>
+
+            {/* Summary */}
+            <aside aria-label="Position summary" className="lg:pt-10">
+              <div className="lg:sticky lg:top-24">
+                <div className="rounded-xl border border-c-line bg-c-card p-5">
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="c-mono text-[12px] text-c-violet">{position.number}</span>
+                    <StatusBadge status={position.status} />
+                  </div>
+                  <p className="mt-4 text-lg font-medium tracking-tight text-c-ink">{position.title}</p>
+                  <dl className="mt-4 grid gap-3 border-t border-c-line pt-4 text-[13px]">
+                    {facts.map((fact) => (
+                      <div key={fact.label}>
+                        <dt className="c-mono text-[10px] uppercase tracking-[0.18em] text-c-muted">{fact.label}</dt>
+                        <dd className="mt-0.5 leading-snug text-c-ink">{fact.value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                  {action ? (
+                    <a href="#apply" className={cn(btnPrimary, 'mt-5 w-full')}>
+                      {action}
+                    </a>
+                  ) : null}
+                </div>
+              </div>
+            </aside>
           </div>
         </div>
-      </section>
 
+        {/* Apply */}
+        <section id="apply" aria-labelledby="apply-title" className={cn(gutter, 'scroll-mt-20 border-t border-c-line py-20 sm:py-24')}>
+          <div className={cn(shell, 'max-w-4xl')}>
+            <p className={eyebrow}>{meta.accepts === 'expression_of_interest' ? 'Talent Network' : meta.accepts === 'application' ? 'Application' : 'Submissions'}</p>
+            <h2 id="apply-title" className="mt-3 text-[1.85rem] font-medium leading-tight tracking-tight text-c-ink sm:text-[2.25rem]">
+              {meta.accepts === 'expression_of_interest'
+                ? `Register your interest in the ${position.title} position`
+                : meta.accepts === 'application'
+                  ? `Apply for the ${position.title} position`
+                  : 'This position is not accepting submissions'}
+            </h2>
+            <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-c-muted">
+              {meta.accepts === 'expression_of_interest'
+                ? 'We are not actively hiring for this position today. Your expression of interest is recorded against it and read by a person, and we contact people in the network first if the position is authorized for recruitment.'
+                : meta.accepts === 'application'
+                  ? 'Four questions written for this position, and the links that show your work. A person reads every application.'
+                  : meta.description}
+            </p>
+            {meta.accepts ? (
+              <GlowFrame className="mt-10 !p-0">
+                <ApplicationForm
+                  position={{ slug: position.slug, title: position.title, fields: position.fields, questions: position.questions, status: position.status }}
+                  kind={meta.accepts}
+                  privacyUrl={PRIVACY_URL}
+                />
+              </GlowFrame>
+            ) : (
+              <Link href="/hiring#opportunities" className={cn(btnSecondary, 'mt-8')}>
+                See the other positions
+              </Link>
+            )}
+          </div>
+        </section>
+
+        {others.length > 0 ? (
+          <section aria-labelledby="others-title" className={cn(gutter, 'border-t border-c-line py-20')}>
+            <div className={shell}>
+              <h2 id="others-title" className="text-2xl font-medium tracking-tight text-c-ink">
+                Other positions
+              </h2>
+              <ul className="mt-8 grid gap-5 md:grid-cols-2">
+                {others.map((other) => (
+                  <li key={other.slug}>
+                    <PositionCard position={other} />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        ) : null}
+      </main>
       <CareersFooter />
     </CareersShell>
   );
+}
+
+/* ---------------------------------------------------------------------------
+ * A role the site no longer advertises
+ * ------------------------------------------------------------------------- */
+
+function ClosedRolePage({ role }: { role: LegacyRole }) {
+  const positions = listedPositions(resolvePositions(process.env));
+  return (
+    <CareersShell>
+      <CareersHeader />
+      <main id="main" className={cn(gutter, 'relative overflow-hidden py-20 sm:py-28')}>
+        <div aria-hidden className="c-grid pointer-events-none absolute inset-0" />
+        <div className={cn(shell, 'relative max-w-4xl')}>
+          <StatusBadge status="closed" />
+          <h1 className={cn(heroTitle, 'mt-6')}>{role.title}</h1>
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-c-muted">
+            This position is closed and is no longer accepting applications. If you applied for it, your application remains on record with our team.
+          </p>
+          <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-c-muted">
+            Divine Acquisition now recruits for {positions.length === 3 ? 'three' : positions.length} positions in AI engineering and consultative commercial
+            development. You are welcome to read them and submit for the one that fits.
+          </p>
+          <ul className="mt-12 grid gap-5 md:grid-cols-3">
+            {positions.map((position) => (
+              <li key={position.slug}>
+                <PositionCard position={position} headingLevel="h2" />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </main>
+      <CareersFooter />
+    </CareersShell>
+  );
+}
+
+/** Every slug this route answers: the current positions and the retired ones (sdr-placement has its own route). */
+export function generateStaticParams() {
+  return [...POSITIONS.map((position) => position.slug), ...LEGACY_ROLES.map((role) => role.slug).filter((slug) => slug !== 'sdr-placement')].map((slug) => ({
+    slug,
+  }));
 }

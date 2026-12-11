@@ -19,6 +19,8 @@ describe('managerPathAllowed', () => {
   it('blocks the client file, invites, and the GoHighLevel token', () => {
     for (const path of [
       '/workspace/operators/applicants',
+      '/workspace/talent',
+      '/workspace/talent/abc',
       '/workspace/operators-elsewhere',
       '/workspace/clients',
       '/workspace/clients/abc',

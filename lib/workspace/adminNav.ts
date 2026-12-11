@@ -10,6 +10,7 @@ import {
   Plug,
   Plus,
   Receipt,
+  Sparkles,
   UserPlus,
   Users,
 } from 'lucide-react';
@@ -76,6 +77,8 @@ export type NavCounts = {
   holds?: number;
   /** Sales-operator applications waiting for a decision. Shown on Account. */
   applicants?: number;
+  /** Careers submissions not yet read. Shown on Account. */
+  talent?: number;
 };
 
 const withBadge = (item: NavLeaf, count: number | undefined): NavLeaf =>
@@ -148,6 +151,7 @@ function accountDesk(role: 'admin' | 'manager', counts?: NavCounts): NavSection 
   if (role === 'admin') {
     items.push(
       withBadge({ href: '/workspace/operators/applicants', label: 'Applicants', icon: UserPlus }, counts?.applicants),
+      withBadge({ href: '/workspace/talent', label: 'Talent', icon: Sparkles }, counts?.talent),
       { href: '/workspace/control/invites', label: 'Invites', icon: Plus, aliases: ['/ad/invites', '/ad/invite'] },
       { href: '/workspace/team/ghl', label: 'GoHighLevel', icon: Link },
       { href: '/workspace/team/stripe', label: 'Stripe', icon: CreditCard },

@@ -11,11 +11,11 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: {
-    default: 'Careers at Divine Acquisition | Join Our Team',
+    default: 'Careers · Divine Acquisition',
     template: '%s | Divine Acquisition Careers',
   },
-  description: 'Join Divine Acquisition and help build Acquisition, Retention & AI Growth Infrastructure for service-based businesses. We\'re hiring SDRs, Systems Architects, Media Buyers, Closers, and Client Success Managers.',
-  keywords: ['careers', 'jobs', 'hiring', 'Divine Acquisition', 'SDR placement', 'growth infrastructure', 'B2B', 'remote jobs', 'sales jobs', 'marketing jobs'],
+  description: 'Careers at Divine Acquisition, a custom AI engineering and implementation firm. We seek thinkers who build: AI Solutions Consultant, Applied AI Engineer and Full-Stack Software Engineer.',
+  keywords: ['careers', 'Divine Acquisition', 'AI engineering', 'applied AI engineer', 'full-stack software engineer', 'AI solutions consultant', 'agentic systems', 'remote'],
   authors: [{ name: 'Divine Acquisition' }],
   creator: 'Divine Acquisition',
   publisher: 'Divine Acquisition',
@@ -25,23 +25,23 @@ export const metadata: Metadata = {
     locale: 'en_US',
     url: 'https://hiring.divineacquisition.io',
     siteName: 'Divine Acquisition Careers',
-    title: 'Careers at Divine Acquisition | Build Systems That Compound',
-    description: 'Join our team of builders, architects, and operators. We build Acquisition, Retention & AI Growth Infrastructure for service-based businesses.',
+    title: 'Careers at Divine Acquisition',
+    description: 'The pursuit of intelligence requires exceptional minds. Join a new generation of thinkers, engineers and strategists devoted to advancing enterprise through artificial intelligence.',
     images: [
       {
-        url: '/icon-512.png',
-        width: 512,
-        height: 512,
-        alt: 'Divine Acquisition',
+        url: '/careers/og.png',
+        width: 1200,
+        height: 630,
+        alt: 'Divine Acquisition Careers',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Careers at Divine Acquisition',
-    description: 'Join our team and help build systems that compound. Remote positions available.',
+    description: 'The pursuit of intelligence requires exceptional minds. We seek thinkers who build.',
     creator: '@maliksannie',
-    images: ['/icon-512.png'],
+    images: ['/careers/og.png'],
   },
   robots: {
     index: true,

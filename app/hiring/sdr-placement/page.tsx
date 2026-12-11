@@ -5,14 +5,14 @@ import Link from 'next/link';
 import Script from 'next/script';
 import { ArrowRight, BadgeCheck, GraduationCap, Play, Store } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { SDR_MONTHLY_BASE } from '../../data/roles';
-import ApplicationForm from '../components/ApplicationForm';
+import { SDR_MONTHLY_BASE } from '@/lib/careers/legacy';
+import OperatorApplicationForm from '../components/OperatorApplicationForm';
+import { FaqList, type Faq } from '../components/faq';
 import { ApplicantPath, BeamRow, HiringNow } from '../components/agentic';
 import {
   CareersFooter,
   CareersHeader,
   CareersShell,
-  FaqList,
   GlowFrame,
   Section,
   btnPrimary,
@@ -25,7 +25,6 @@ import {
   sectionTitle,
   shell,
   subhead,
-  type Faq,
 } from '../components/careers-ui';
 
 const WISTIA_MEDIA_ID = 'lrplfrikyd';
@@ -204,7 +203,7 @@ export default function SdrPlacementPage() {
                 <p className="text-xs text-c-muted">Complete the form below to submit your application</p>
               </div>
             </div>
-            <ApplicationForm roleSlug="sdr-placement" jobTitle="SDR Placement Role" />
+            <OperatorApplicationForm roleSlug="sdr-placement" jobTitle="SDR Placement Role" />
           </GlowFrame>
           <div className="mt-6 text-center">
             <Link href="/hiring#positions" className="text-sm font-medium text-c-muted underline-offset-4 hover:text-c-ink hover:underline">

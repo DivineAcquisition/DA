@@ -1,5 +1,4 @@
-/* The careers site: the Vistrial layout in the homepage's dark lavender
-   palette (app/site/site.css). */
+/* The careers site, in the company site's dark palette (app/site/site.css). */
 html:has(.careers),
 body:has(.careers) {
   background: #0b0a11;
@@ -8,7 +7,8 @@ body:has(.careers) {
 
 .careers {
   font-family: var(--font-careers);
-  font-feature-settings: 'cv11', 'ss01';
+  font-feature-settings: 'liga' 1, 'calt' 1;
+  scroll-behavior: smooth;
 }
 
 .careers ::selection {
@@ -21,4 +21,98 @@ body:has(.careers) {
    back to the utilities on each link. */
 .careers a {
   color: revert-layer;
+}
+
+/* Geist Mono for technical labels, figure numbers and indices. */
+.careers .c-mono {
+  font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-feature-settings: normal;
+}
+
+/* Headline fill: white that cools into lavender. */
+.careers .c-gradient-text {
+  background: linear-gradient(180deg, #ffffff 0%, #ffffff 42%, #c3b6fe 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.careers .c-accent-text {
+  background: linear-gradient(100deg, #e9e4ff 0%, #c3b6fe 45%, #9a88fc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* A faint technical grid that fades toward the edges. */
+.careers .c-grid {
+  background-image:
+    linear-gradient(rgba(154, 136, 252, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(154, 136, 252, 0.07) 1px, transparent 1px);
+  background-size: 56px 56px;
+  background-position: center top;
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 30%, #000 20%, transparent 80%);
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 30%, #000 20%, transparent 80%);
+}
+
+/* A restrained violet glow, from the company site's hero. */
+.careers .c-glow {
+  background:
+    radial-gradient(40% 50% at 70% 35%, rgba(90, 35, 252, 0.32) 0%, rgba(90, 35, 252, 0.06) 50%, transparent 75%),
+    radial-gradient(50% 40% at 25% 10%, rgba(154, 136, 252, 0.18) 0%, transparent 70%);
+}
+
+/* Line-art plates fade into the page at their lower edge. */
+.careers .c-plate-fade {
+  -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 70%, transparent 100%);
+}
+
+/* Construction lines drawn over the hero plate. */
+.careers .c-draw {
+  stroke-dasharray: 1200;
+  stroke-dashoffset: 1200;
+  animation: c-draw 3.6s cubic-bezier(0.65, 0, 0.35, 1) 0.4s forwards;
+}
+
+@keyframes c-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* The organisational diagram's travelling light. */
+.careers .c-flow {
+  stroke-dasharray: 6 18;
+  animation: c-flow 1.6s linear infinite;
+}
+
+@keyframes c-flow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .careers {
+    scroll-behavior: auto;
+  }
+
+  .careers .c-draw {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+
+  .careers .c-flow {
+    animation: none;
+  }
+}
+
+html[data-calm='true'] .careers .c-draw {
+  animation: none;
+  stroke-dashoffset: 0;
+}
+
+html[data-calm='true'] .careers .c-flow {
+  animation: none;
 }
