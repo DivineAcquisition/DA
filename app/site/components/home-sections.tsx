@@ -401,7 +401,7 @@ export function InsightsEmpty() {
       <div>
         <p className="da-display text-lg font-semibold text-white">The first essays are in preparation.</p>
         <p className="mt-2 max-w-xl text-[15px] leading-relaxed text-[#aaa4c4]">
-          Until they are published, Malik Sannie’s videos on systems, intelligence and the principles behind them are on YouTube.
+          In the meantime, you can follow Malik Sannie’s work on his YouTube channel.
         </p>
       </div>
       <a

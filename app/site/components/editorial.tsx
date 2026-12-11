@@ -43,6 +43,7 @@ export function EditorialFigure({
           priority={priority}
           loading={priority ? undefined : 'lazy'}
           className={cn('block w-full select-none', aspect ? 'h-full object-cover' : 'h-auto')}
+          style={aspect && 'focus' in art && art.focus ? { objectPosition: art.focus } : undefined}
         />
       </div>
       {caption ? (

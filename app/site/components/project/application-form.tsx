@@ -230,6 +230,8 @@ export function ProjectApplicationForm() {
           track('application_failed', { reason: response.status >= 500 ? 'server' : 'rejected' });
           setFormError(result.error ?? SERVER_ERROR);
         }
+        // Not submitted: re-enable the button so the applicant can retry.
+        setPending(false);
         return;
       }
 

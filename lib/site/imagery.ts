@@ -22,6 +22,8 @@ export type EditorialImage = {
   source: string;
   /** Engravings are shown tonally inverted with a violet duotone; paintings keep their colour. */
   treatment: 'inverted-duotone' | 'graded' | 'line-drawing';
+  /** Focal point (CSS object-position) when the work is cropped to a fixed ratio. */
+  focus?: string;
 };
 
 const MET = 'The Metropolitan Museum of Art, Open Access (CC0)';
@@ -116,6 +118,7 @@ export const IMAGERY = {
     credit: `Sangallo family, Temple Types: in Antis and Prostyle (Vitruvius, Book 3, Chapter 2), 1530–45, pen and ink. ${MET}. Tonally inverted.`,
     source: 'https://www.metmuseum.org/art/collection/search/383095',
     treatment: 'inverted-duotone',
+    focus: '14% 62%',
   },
   marcusAurelius: {
     src: '/site/marcus-aurelius.webp',
