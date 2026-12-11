@@ -45,11 +45,13 @@ Environment:
 - `SITE_IP_HASH_SALT` (optional): salt for the hashed connection id used in
   rate limiting.
 
-## Migrations (apply before deploying)
+## Migrations
 
-1. `supabase/migrations/20261211120000_corporate_project_application.sql`:
+1. `supabase/migrations/20261211151057_corporate_project_application.sql`:
    project application columns and RPCs, `site_event`, `site_project_funnel`.
+   Applied to production on 2026-12-11.
 2. `supabase/migrations/20261211130000_site_insight.sql`: insights table.
+   Not yet applied.
 
 Without (1) every application answers 503 ("not submitted, try again"), by
 design. Without (2) the insights page shows its empty state.
