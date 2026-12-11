@@ -5,7 +5,7 @@ import { BookOpen, BrainCircuit, CheckCircle2, Database, GitBranch, Server, User
 
 import { cn } from '@/lib/utils';
 
-import { Frame, MonoLabel, PlayPause, StateChip, controlButton, useInView, useStepper, type ChipState } from './parts';
+import { Frame, MonoLabel, PlayPause, StateChip, StateDot, controlButton, useInView, useStepper, type ChipState } from './parts';
 
 /*
  * Hero visualization: information flows from business inputs, through
@@ -65,7 +65,7 @@ function useBeams(ref: RefObject<HTMLDivElement | null>) {
     if (!root) return;
     const box = root.getBoundingClientRect();
     const rect = (key: string) => root.querySelector(`[data-map="${key}"]`)?.getBoundingClientRect();
-    const hub = rect('reasoning');
+    const hub = rect('core');
     const orch = rect('orchestration');
     const tools = rect('tools');
     const outcomes = rect('outcomes');
@@ -83,7 +83,7 @@ function useBeams(ref: RefObject<HTMLDivElement | null>) {
     INPUTS.forEach((node, i) => {
       const r = rect(node.key);
       if (!r) return;
-      const y2 = hub.top + hub.height * (0.22 + i * 0.19) - box.top;
+      const y2 = hub.top + hub.height * (0.3 + i * 0.13) - box.top;
       beams.push({
         id: `in-${node.key}`,
         d: curve(r.right - box.left, r.top + r.height / 2 - box.top, hub.left - box.left, y2),
@@ -93,7 +93,7 @@ function useBeams(ref: RefObject<HTMLDivElement | null>) {
     });
     beams.push({
       id: 'out-tools',
-      d: curve(orch.right - box.left, orch.top + orch.height / 2 - box.top, tools.left - box.left, tools.top + tools.height / 2 - box.top),
+      d: curve(hub.right - box.left, orch.top + orch.height / 2 - box.top, tools.left - box.left, tools.top + tools.height / 2 - box.top),
       lit: (nodes) => nodes.includes('tools'),
       delay: 1.2,
     });
@@ -101,7 +101,7 @@ function useBeams(ref: RefObject<HTMLDivElement | null>) {
     const y1 = outcomes.bottom - box.top;
     const x2 = context.left + context.width / 2 - box.left;
     const y2 = context.bottom - box.top;
-    const floor = Math.max(y1, y2, orch.bottom - box.top) + 34;
+    const floor = Math.max(y1, y2, hub.bottom - box.top) + 30;
     const feedback = {
       d: `M ${x1} ${y1} C ${x1} ${floor}, ${x2} ${floor}, ${x2} ${y2}`,
       x: (x1 + x2) / 2,
@@ -212,7 +212,7 @@ export function IntelligenceMap({ className }: { className?: string }) {
           <div aria-hidden className="da-grid pointer-events-none absolute inset-0 opacity-50" />
           <div
             ref={mapRef}
-            className="relative grid min-w-0 items-center gap-0 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-x-14 xl:gap-x-20"
+            className="relative grid min-w-0 items-center gap-0 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)_minmax(0,0.9fr)] lg:gap-x-14 xl:gap-x-16"
           >
             <svg aria-hidden className="pointer-events-none absolute inset-0 hidden h-full w-full overflow-visible lg:block">
               <defs>
@@ -268,7 +268,10 @@ export function IntelligenceMap({ className }: { className?: string }) {
 
             <Rail lit={on('reasoning')} label="Into the core" />
 
-            <div className="relative min-w-0 rounded-2xl border border-[#9a88fc]/30 bg-[#0d0c14] p-3 shadow-[0_0_80px_-24px_rgba(90,35,252,0.85)] sm:p-4">
+            <div
+              data-map="core"
+              className="relative min-w-0 rounded-2xl border border-[#9a88fc]/30 bg-[#0d0c14] p-3 shadow-[0_0_80px_-24px_rgba(90,35,252,0.85)] sm:p-4"
+            >
               <MonoLabel className="mb-3 text-center">Core</MonoLabel>
               <Node node={CORE[0]} active={on('reasoning')} />
               <div aria-hidden className="flex justify-center">
@@ -295,8 +298,9 @@ export function IntelligenceMap({ className }: { className?: string }) {
                           index === stepper.index && 'bg-[#5a23fc]/[0.12]',
                         )}
                       >
-                        <span className={cn('min-w-0 truncate text-[11.5px]', state === 'queued' ? 'text-white/35' : 'text-white/80')}>{item.text}</span>
+                        <span className={cn('min-w-0 text-[11.5px] leading-snug', state === 'queued' ? 'text-white/35' : 'text-white/80')}>{item.text}</span>
                         <StateChip state={state} className="hidden sm:inline-flex lg:hidden xl:inline-flex" />
+                        <StateDot state={state} className="hidden lg:inline-block xl:hidden" />
                         <span className="sr-only">, {state}</span>
                       </li>
                     );
