@@ -49,7 +49,7 @@ describe('the sidebar', () => {
     expect(labels('seat')).toEqual(['Seat']);
     expect(labels('clients')).toEqual(['Client']);
     expect(labels('review')).toEqual(['EODs', 'Client reports']);
-    expect(labels('account')).toEqual(['Operators', 'Applicants', 'Invites', 'GoHighLevel', 'Stripe']);
+    expect(labels('account')).toEqual(['Operators', 'Applicants', 'Talent', 'Invites', 'GoHighLevel', 'Stripe']);
   });
 
   it('keeps the old desks out of the nav', () => {
@@ -85,6 +85,9 @@ describe('the sidebar', () => {
     const rows = nav.flatMap((section) => railRows(section));
     expect(rows.find((row) => row.label === 'Review')?.badge).toBe(4);
     expect(rows.find((row) => row.label === 'Account')?.badge).toBe(4);
+    const withTalent = buildNav({ counts: { home: 0, escalations: 0, applicants: 4, talent: 2 } }).flatMap((section) => railRows(section));
+    expect(withTalent.find((row) => row.label === 'Account')?.badge).toBe(6);
+    expect(buildNav({ role: 'manager', counts: { home: 0, escalations: 0, talent: 2 } }).flatMap((section) => section.items).some((item) => item.href === '/workspace/talent')).toBe(false);
     expect(rows.find((row) => row.label === 'Seat')?.badge).toBeUndefined();
     expect(rows.find((row) => row.label === 'Client')?.badge).toBeUndefined();
   });

@@ -13,7 +13,7 @@ declare
   v jsonb;
 begin
   v := public.submit_role_application(
-    'growth-engineer', 'Growth Engineer', 'Jordan Rivera', 'Jordan@Example.test',
+    'setter', 'SDR / Setter', 'Jordan Rivera', 'Jordan@Example.test',
     '+1 555 000 0000', 'https://linkedin.com/in/jordan', null, null,
     'Six years building funnels', 'I read the whole posting', 'immediate',
     'not-an-ip', 'Mozilla/5.0');
@@ -38,7 +38,7 @@ do $$
 declare
   r public.role_application;
 begin
-  select * into r from public.role_application where role_slug = 'growth-engineer';
+  select * into r from public.role_application where role_slug = 'setter';
 
   assert r.email = 'jordan@example.test', 'the address is normalised';
   assert r.full_name = 'Jordan Rivera';
@@ -56,7 +56,7 @@ declare
   v jsonb;
 begin
   v := public.submit_role_application(
-    'growth-engineer', 'Growth Engineer', 'Jordan Rivera-Smith', 'jordan@example.test',
+    'setter', 'SDR / Setter', 'Jordan Rivera-Smith', 'jordan@example.test',
     null, null, 'https://jordan.example', null, null, null, '1-2weeks');
 
   assert (v ->> 'updated')::boolean = true, 'reported as an update';
@@ -65,11 +65,11 @@ reset role;
 
 do $$
 begin
-  assert (select count(*) from public.role_application where role_slug = 'growth-engineer') = 1,
+  assert (select count(*) from public.role_application where role_slug = 'setter') = 1,
     'one person, one application per role';
-  assert (select full_name from public.role_application where role_slug = 'growth-engineer') = 'Jordan Rivera-Smith',
+  assert (select full_name from public.role_application where role_slug = 'setter') = 'Jordan Rivera-Smith',
     'the correction is taken';
-  assert (select experience from public.role_application where role_slug = 'growth-engineer')
+  assert (select experience from public.role_application where role_slug = 'setter')
     = 'Six years building funnels',
     'and a field they left blank the second time is not wiped';
 end $$;
@@ -79,13 +79,13 @@ set role anon;
 do $$
 begin
   begin
-    perform public.submit_role_application('growth-engineer', 'Growth Engineer', '', 'a@b.test');
+    perform public.submit_role_application('setter', 'SDR / Setter', '', 'a@b.test');
     raise exception 'a nameless application should be refused';
   exception when sqlstate '23514' then null;
   end;
 
   begin
-    perform public.submit_role_application('growth-engineer', 'Growth Engineer', 'No Address', 'not-an-email');
+    perform public.submit_role_application('setter', 'SDR / Setter', 'No Address', 'not-an-email');
     raise exception 'an unreachable address should be refused';
   exception when sqlstate '23514' then null;
   end;
@@ -124,7 +124,7 @@ declare
   v_id uuid;
   r public.role_application;
 begin
-  select id into v_id from public.role_application where role_slug = 'growth-engineer';
+  select id into v_id from public.role_application where role_slug = 'setter';
 
   r := public.review_role_application(v_id, 'advanced', 'Booked a call');
   assert r.status = 'advanced';
@@ -159,7 +159,7 @@ declare
   v_count integer;
 begin
   select id, converted_operator_id into v_id, v_operator
-  from public.role_application where role_slug = 'growth-engineer';
+  from public.role_application where role_slug = 'setter';
 
   update public.role_application
      set status = 'advanced', review_note = 'Booked a call'
@@ -210,7 +210,7 @@ begin
    where id = v_profile;
 
   insert into public.role_application (role_slug, role_title, full_name, email, phone, status)
-  values ('closer', 'Closer', 'Existing Hire', 'Existing.Hire@example.test', '+1 555 0100', 'reviewing')
+  values ('sdr-placement', 'SDR Placement Role', 'Existing Hire', 'Existing.Hire@example.test', '+1 555 0100', 'reviewing')
   returning id into v_id;
 
   update public.role_application set status = 'advanced' where id = v_id

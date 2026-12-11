@@ -1,17 +1,22 @@
 import type { Metadata } from 'next';
-import { getRole } from '../../data/roles';
+import { SDR_PLACEMENT_DESCRIPTION } from '@/lib/careers/legacy';
 
-const role = getRole('sdr-placement');
+/*
+ * The Sales Operator placement program. It is not part of the careers site's
+ * published positions, so it is kept out of search results; the page stays
+ * live for the program's existing links and applicants.
+ */
 
 export const metadata: Metadata = {
   title: "SDR Placement Role - We're Hiring Operators, Not Virtual Assistants",
-  description: role?.seoDescription,
+  description: SDR_PLACEMENT_DESCRIPTION,
+  robots: { index: false, follow: false },
   alternates: {
     canonical: 'https://hiring.divineacquisition.io/hiring/sdr-placement',
   },
   openGraph: {
     title: "We're Hiring Operators. Not Virtual Assistants.",
-    description: role?.seoDescription,
+    description: SDR_PLACEMENT_DESCRIPTION,
     url: 'https://hiring.divineacquisition.io/hiring/sdr-placement',
     type: 'website',
     images: [
@@ -26,7 +31,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: "We're Hiring Operators. Not Virtual Assistants.",
-    description: role?.seoDescription,
+    description: SDR_PLACEMENT_DESCRIPTION,
   },
 };
 
