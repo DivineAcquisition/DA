@@ -5,8 +5,10 @@ import { ArrowRight, Check, Gauge, Inbox, RefreshCcw, Send } from 'lucide-react'
 import { BlurFade } from '@/components/ui/blur-fade';
 import { BorderBeam } from '@/components/ui/border-beam';
 import { MagicCard } from '@/components/ui/magic-card';
-import { ABOUT, CAREERS_URL, DIAGNOSTIC_PATH, FINAL, FOUNDER, HERO, NAV, SALES_OPS, SITE, SOCIALS } from '@/lib/site/content';
+import { ABOUT, CAREERS_URL, CONTACT_EMAIL, DIAGNOSTIC_PATH, FOUNDER, NAV, PRIVACY_URL, SALES_OPS, SITE, SOCIALS } from '@/lib/site/content';
+import { CORPORATE, DISCUSS_PATH, ENGAGEMENT, PHILOSOPHY_SECTION } from '@/lib/site/corporate';
 
+import { PrinciplesGrid } from './home-sections';
 import { ButtonLink, Eyebrow, Section, SectionHeading, shell, SocialIcon } from './primitives';
 import { SiteNav } from './site-nav';
 import { JourneyFlow, PipelineBoard } from './visuals';
@@ -202,36 +204,16 @@ export function PhilosophyFull({ standalone = false }: { standalone?: boolean } 
               <p className="mt-4 text-sm leading-relaxed text-white/60 sm:text-[15px]">{statement.close}</p>
             </div>
 
-            <div className="mt-10 flex flex-wrap items-center justify-between gap-3">
-              <p className="da-mono text-[10px] tracking-[0.18em] text-white/40 uppercase">{ABOUT.principlesLabel}</p>
-              <p className="da-mono flex flex-wrap items-center gap-1.5 text-[10px] tracking-[0.16em] text-white/55 uppercase" aria-label={SITE.values.join(', ')}>
-                {SITE.values.map((value, index) => (
-                  <span key={value} className="flex items-center gap-1.5">
-                    {value}
-                    {index < SITE.values.length - 1 ? <ArrowRight className="size-3 text-[#9a88fc]" aria-hidden /> : null}
-                  </span>
-                ))}
-              </p>
-            </div>
-            <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-              {ABOUT.principles.map((principle) => (
-                <li key={principle.name} className="rounded-2xl">
-                  <MagicCard
-                    className="h-full rounded-2xl border border-[#9a88fc]/15 bg-[#16131f]"
-                    contentClassName="p-6"
-                    gradientColor="rgba(154, 136, 252, 0.16)"
-                    gradientFrom="#9a88fc"
-                    gradientTo="#c3b6fe"
-                  >
-                    <div className="flex items-baseline justify-between">
-                      <h3 className="da-display text-xl font-semibold tracking-tight text-white">{principle.name}</h3>
-                      <span className="font-serif text-2xl text-[#9a88fc]/70 italic">{principle.numeral}</span>
-                    </div>
-                    <p className="mt-3 text-[14px] leading-relaxed text-[#aaa4c4]">{principle.body}</p>
-                  </MagicCard>
-                </li>
-              ))}
-            </ul>
+          </div>
+        </div>
+        <div className="mt-20 border-t border-[#9a88fc]/12 pt-14">
+          <p className="da-mono text-[11px] tracking-[0.18em] text-[#9a88fc] uppercase">{ABOUT.principlesLabel}</p>
+          <h2 className="da-display da-gradient-text-soft mt-4 max-w-3xl text-[2rem] leading-[1.08] font-semibold text-balance sm:text-5xl">
+            {PHILOSOPHY_SECTION.headline}
+          </h2>
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#aaa4c4] sm:text-lg">{PHILOSOPHY_SECTION.lead}</p>
+          <div className="mt-12">
+            <PrinciplesGrid />
           </div>
         </div>
       </BlurFade>
@@ -327,9 +309,9 @@ export function FounderFull({ standalone = false }: { standalone?: boolean } = {
 /* 10 · Final call to action                                                 */
 /* ------------------------------------------------------------------------ */
 
-export function FinalCta() {
+export function FinalCta({ index }: { index?: string } = {}) {
   return (
-    <section id={FINAL.id} className="relative scroll-mt-28 overflow-hidden pt-16 pb-28 sm:pb-36">
+    <section id={ENGAGEMENT.id} className="relative scroll-mt-28 overflow-hidden pt-16 pb-28 sm:pb-36">
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <div className="da-grid absolute inset-0" />
         <div className="absolute inset-x-0 bottom-0 h-[620px] bg-[radial-gradient(46%_60%_at_50%_100%,rgba(90,35,252,0.6)_0%,rgba(90,35,252,0.12)_45%,transparent_75%)]" />
@@ -339,20 +321,25 @@ export function FinalCta() {
         <div className="mx-auto flex max-w-3xl flex-col items-center pt-16 text-center">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/site/brand/da-crest.png" alt="" width={382} height={512} className="h-16 w-auto opacity-90 drop-shadow-[0_0_24px_rgba(154,136,252,0.6)]" />
-          <Eyebrow index={FINAL.index} className="mt-8 justify-center">
-            {FINAL.eyebrow}
+          <Eyebrow index={index} className="mt-8 justify-center">
+            {ENGAGEMENT.eyebrow}
           </Eyebrow>
-          <h2 className="da-display da-gradient-text mt-5 text-[2.5rem] leading-[1.04] font-semibold text-balance sm:text-6xl lg:text-7xl">{FINAL.headline}</h2>
-          <div className="mt-7 space-y-3 text-[15px] leading-relaxed text-[#aaa4c4] sm:text-lg">
-            {FINAL.body.map((paragraph, index) => (
-              <p key={paragraph} className={index === 0 ? 'text-white/90' : undefined}>
-                {paragraph}
-              </p>
-            ))}
-          </div>
-          <div className="mt-10">
-            <ButtonLink href={DIAGNOSTIC_PATH}>{FINAL.cta}</ButtonLink>
-          </div>
+          <h2 className="da-display da-gradient-text mt-5 text-[2.5rem] leading-[1.04] font-semibold text-balance sm:text-6xl lg:text-7xl">{ENGAGEMENT.headline}</h2>
+          <p className="mt-7 text-[15px] leading-relaxed text-[#aaa4c4] sm:text-lg">{ENGAGEMENT.lead}</p>
+        </div>
+        <ol className="mx-auto mt-14 grid max-w-5xl gap-3 sm:grid-cols-2 lg:grid-cols-4" aria-label="How an engagement begins">
+          {ENGAGEMENT.steps.map((step) => (
+            <li key={step.index} className="da-panel rounded-2xl p-5 text-left">
+              <p className="da-mono text-[11px] tracking-[0.16em] text-[#9a88fc]">{step.index}</p>
+              <h3 className="da-display mt-3 text-lg leading-snug font-semibold tracking-tight text-white">{step.name}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-[#aaa4c4]">{step.body}</p>
+            </li>
+          ))}
+        </ol>
+        <div className="mt-12 flex justify-center">
+          <ButtonLink href={DISCUSS_PATH} cta="discuss" placement="engagement">
+            {CORPORATE.primaryCta}
+          </ButtonLink>
         </div>
       </BlurFade>
     </section>
@@ -369,9 +356,9 @@ export function SiteFooter() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/site/brand/da-wordmark.png" alt="Divine Acquisition" width={900} height={138} className="h-7 w-auto" />
             <p className="da-mono mt-5 text-[11px] tracking-[0.16em] text-white/45 uppercase">{SITE.values.join(' · ')}</p>
-            <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/45">{HERO.lead}</p>
+            <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/45">{CORPORATE.description}</p>
           </div>
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
+          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
             {NAV.map((group) => (
               <div key={group.id}>
                 <p className="da-mono text-[10px] tracking-[0.18em] text-[#9a88fc] uppercase">{group.label}</p>
@@ -385,7 +372,7 @@ export function SiteFooter() {
                           {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                           className="text-sm text-white/60 transition-colors hover:text-white"
                         >
-                          {link.label.replace(' Build Out', '')}
+                          {link.label}
                         </a>
                       </li>
                     ))}
@@ -396,8 +383,13 @@ export function SiteFooter() {
               <p className="da-mono text-[10px] tracking-[0.18em] text-[#9a88fc] uppercase">Connect</p>
               <ul className="mt-4 space-y-2.5">
                 <li>
-                  <a href={DIAGNOSTIC_PATH} className="text-sm text-white/60 transition-colors hover:text-white">
-                    Book a diagnostic
+                  <a href={DISCUSS_PATH} data-cta="discuss" data-placement="footer" className="text-sm text-white/60 transition-colors hover:text-white">
+                    {CORPORATE.primaryCta}
+                  </a>
+                </li>
+                <li>
+                  <a href={`mailto:${CONTACT_EMAIL}`} className="text-sm text-white/60 transition-colors hover:text-white">
+                    {CONTACT_EMAIL}
                   </a>
                 </li>
                 {SOCIALS.map((social) => (
@@ -421,8 +413,11 @@ export function SiteFooter() {
           <p>
             © {year} {SITE.legalName} All rights reserved.
           </p>
-          <p className="max-w-xl sm:text-right">
-            Third-party names and logos are trademarks of their respective owners and indicate platforms we build with, not partnerships or endorsements.
+          <p className="flex gap-5">
+            <a href={PRIVACY_URL} className="transition-colors hover:text-white/70">
+              Privacy
+            </a>
+            <span>Interactive demonstrations on this site are illustrative and use synthetic data.</span>
           </p>
         </div>
       </div>

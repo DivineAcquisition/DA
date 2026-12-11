@@ -10,6 +10,8 @@ export const metadata: Metadata = {
   title: { absolute: 'Request Your Sales Operations Diagnostic | Divine Acquisition™' },
   description: 'Tell us about your business and the challenges affecting your sales process. We’ll review it and determine the appropriate next step.',
   alternates: { canonical: '/diagnostic' },
+  // A campaign funnel kept for existing links: not part of the corporate site's index.
+  robots: { index: false, follow: false },
 };
 
 const STEPS = [

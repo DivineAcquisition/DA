@@ -1,0 +1,51 @@
+# Company site image manifest
+
+Editorial imagery used on divineacquisition.io (`app/site`). The registry the pages read is `lib/site/imagery.ts`; the files live in `public/site/editorial/`.
+
+## Licence
+
+Every work below is in the **public domain**. The Metropolitan Museum of Art releases images of public-domain works in its collection under its Open Access policy as **Creative Commons Zero (CC0)**: they may be copied, modified and used commercially without permission or fee. Attribution is not required, but the site credits each work anyway, wherever the image appears, as the Met requests.
+
+- The Met Open Access policy: https://www.metmuseum.org/policies/image-resources
+- Each row's object page shows "Public Domain" and the Open Access badge. Each was checked through the collection API on 2026-12-11, and `isPublicDomain` was `true` for every work listed.
+
+No image is hotlinked. Each file was downloaded from the Met's `primaryImage` URL, then cropped, graded and exported to WebP locally (see Treatment below).
+
+## Works
+
+| File | Work | Artist / maker | Date | Met object | Credit line (Met) | Used on |
+|---|---|---|---|---|---|---|
+| `aristotle-homer.webp` | Aristotle with a Bust of Homer | Rembrandt van Rijn | 1653 | [437394](https://www.metmuseum.org/art/collection/search/437394), acc. 61.198 | Purchase, special contributions and funds given or bequeathed by friends of the Museum, 1961 | Home §02 Perspective |
+| `death-of-socrates.webp` | The Death of Socrates | Jacques-Louis David | 1787 | [436105](https://www.metmuseum.org/art/collection/search/436105), acc. 31.45 | Catharine Lorillard Wolfe Collection, Wolfe Fund, 1931 | Philosophy page, home §09 |
+| `school-of-athens.webp` | The School of Athens, after the fresco by Raphael | Giovanni Volpato | ca. 1781 | [716834](https://www.metmuseum.org/art/collection/search/716834), acc. 35.85.45 | Gift of Lucy Chauncey, in memory of her father, Henry Chauncey, 1935 | Insights, home §11 |
+| `school-of-athens-group.webp` | The Group, from Raphael's "The School of Athens" | Agostino Veneziano | 1523 | [342969](https://www.metmuseum.org/art/collection/search/342969), acc. 49.97.171 | The Elisha Whittelsey Collection, The Elisha Whittelsey Fund, 1949 | About page |
+| `melencolia.webp` | Melencolia I | Albrecht Dürer | 1514 | [336228](https://www.metmuseum.org/art/collection/search/336228), acc. 43.106.1 | Harris Brisbane Dick Fund, 1943 | Principle II · Innovation |
+| `divina-proportione.webp` | Divina proportione (constructed capital M) | Luca Pacioli; the Met catalogues the volume under Leonardo da Vinci, who illustrated it | 1509 | [336656](https://www.metmuseum.org/art/collection/search/336656), acc. 19.50 | Rogers Fund, 1919 | Home §06 Architecture, Capabilities |
+| `carceri-round-tower.webp` | The Round Tower, from "Carceri d'invenzione" | Giovanni Battista Piranesi | ca. 1749–50 | [337725](https://www.metmuseum.org/art/collection/search/337725), acc. 37.45.3(27) | Harris Brisbane Dick Fund, 1937 | Home §03 Challenge, Applications |
+| `carceri-giant-wheel.webp` | The Giant Wheel, from "Carceri d'invenzione" | Giovanni Battista Piranesi | ca. 1749–50 | [362675](https://www.metmuseum.org/art/collection/search/362675), acc. 37.45.3(26) | Harris Brisbane Dick Fund, 1937 | Principle III · Value, Approach |
+| `sangallo-temple.webp` | Temple Types: in Antis and Prostyle (Vitruvius, Book 3, ch. 2) | Sangallo family | 1530–45 | [383095](https://www.metmuseum.org/art/collection/search/383095), acc. 2008.105.2 | Purchase, Bequest of W. Gedney Beatty, by exchange, 2008 | Principle IV · Exclusivity |
+
+Already in the repository and reused:
+
+| File | Work | Source | Licence | Used on |
+|---|---|---|---|---|
+| `public/site/marcus-aurelius.webp` | Bust of Marcus Aurelius, Glyptothek, Munich (line drawing derived from photograph) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Marcus_Aurelius_Glyptothek_Munich.jpg), photo by Bibi Saint-Pol | Public domain (re-checked 2026-12-11) | Principle I · Devotion |
+| `public/site/malik-sannie.webp` | Founder portrait | Divine Acquisition | Company-owned, approved | Founder |
+
+## Treatment
+
+- **Paintings** (Rembrandt, David): colour kept. Slight contrast lift and 8% darkening. Shadows are toned toward deep violet (#28165a at ≤35%). A faint grain is baked in.
+- **Engravings, etchings, woodcuts and drawings**: converted to greyscale and lightly softened (Gaussian 0.9px, to keep the file sizes sane). The tones are then inverted, so the ink becomes light line work on a dark ground. A gamma curve pushes mid-tones down. A violet duotone is applied (#0B0A11 → #5440AA → #D6CCFF). Crops remove plate borders and lettering margins where noted. The credit line says "Tonally inverted" so the treatment is disclosed.
+- On the page, a CSS vignette and grain finish each image (`.da-editorial` in `app/site/site.css`).
+- Export: WebP, 1000–1800px on the long edge, quality 58–80. `next/image` serves responsive sizes from these sources.
+
+## Sources that were tried and not used
+
+- **Wikimedia Commons API**: returned HTTP 429 to automated search from the build environment, so no Codex Atlanticus or other Leonardo machine drawings were downloaded. The Pacioli/Leonardo *Divina proportione* plate stands in for "Renaissance studies of structure".
+- **Art Institute of Chicago API**: search requests returned no data from the build environment.
+
+Nothing was fabricated or hotlinked in their place.
+
+## Captions and quotations
+
+Captions say what each work shows. No quotation is attributed to Socrates, Plato, Aristotle or Marcus Aurelius anywhere on the site.

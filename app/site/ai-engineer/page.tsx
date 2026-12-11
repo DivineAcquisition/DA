@@ -14,6 +14,8 @@ export const metadata: Metadata = {
   title: { absolute: title },
   description,
   alternates: { canonical: `${SITE.origin}${AI_ENGINEER_PATH}` },
+  // A campaign funnel kept for existing links: not part of the corporate site's index.
+  robots: { index: false, follow: false },
   openGraph: {
     type: 'website',
     url: `${SITE.origin}${AI_ENGINEER_PATH}`,

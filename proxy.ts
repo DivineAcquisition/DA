@@ -92,7 +92,32 @@ const OPS_PREFIX = '/vistrial';
 const HIRING_PREFIX = '/hiring';
 const SITE_PREFIX = '/site';
 /** Homepage pages served at the root of the site host, e.g. /diagnostic -> /site/diagnostic. */
-const SITE_PAGES = ['/diagnostic', '/discovery', '/sales-operations', '/philosophy', '/founder', '/biv', '/ai-engineering', '/ai-engineer'];
+const SITE_PAGES = [
+  // Corporate pages.
+  '/capabilities',
+  '/applications',
+  '/approach',
+  '/about',
+  '/insights',
+  '/philosophy',
+  '/founder',
+  // The project application: /discuss, /discuss/book, /discuss/received.
+  '/discuss',
+  '/robots.txt',
+  '/sitemap.xml',
+  // Earlier pages and campaign funnels, kept so existing links still work.
+  '/diagnostic',
+  '/discovery',
+  '/sales-operations',
+  '/biv',
+  '/ai-engineering',
+  '/ai-engineer',
+];
+/**
+ * Whether a path is already inside a surface prefix, by whole segment:
+ * /site and /site/x are, /sitemap.xml is not.
+ */
+const underPrefix = (pathname: string, prefix: string) => pathname === prefix || pathname.startsWith(`${prefix}/`);
 const isSitePage = (pathname: string) =>
   SITE_PAGES.some((page) => pathname === page || pathname.startsWith(`${page}/`));
 
@@ -542,7 +567,7 @@ export async function proxy(request: NextRequest) {
 
   const requestHeaders = new Headers(request.headers);
   let stampedPath = pathname;
-  if (prefix && prefix !== HIRING_PREFIX && !pathname.startsWith(prefix) && !skipRewrite) {
+  if (prefix && prefix !== HIRING_PREFIX && !underPrefix(pathname, prefix) && !skipRewrite) {
     stampedPath = `${prefix}${pathname === '/' ? '' : pathname}`;
   }
   requestHeaders.set('x-pathname', stampedPath);
@@ -565,7 +590,7 @@ export async function proxy(request: NextRequest) {
   // Public token routes (/p, /c) stay unprefixed on the workspace host.
   // A case-only change (/AI-Engineer, /site/AI-Engineer) still has to rewrite
   // onto the lowercase app route, or Linux serves a 404.
-  const prefixRewrite = Boolean(prefix && prefix !== HIRING_PREFIX && !pathname.startsWith(prefix) && !skipRewrite);
+  const prefixRewrite = Boolean(prefix && prefix !== HIRING_PREFIX && !underPrefix(pathname, prefix) && !skipRewrite);
   if (prefixRewrite || pathname !== originalPath) {
     const url = request.nextUrl.clone();
     url.pathname = stampedPath;
