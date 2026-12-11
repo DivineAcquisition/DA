@@ -15,7 +15,7 @@ import {
 } from '@/lib/careers/content';
 import { OrganizationArchitecture } from './components/architecture';
 import { FaqList } from './components/faq';
-import { CareersHero, PositionCard, SelectionSteps } from './components/sections';
+import { CareersHero, PayNotes, RolesBoard, SelectionSteps } from './components/sections';
 import {
   CareersFooter,
   CareersHeader,
@@ -94,17 +94,8 @@ export default function HiringPage() {
 
         {/* Opportunities */}
         <Section id="opportunities" index="03" eyebrow={OPPORTUNITIES_COPY.eyebrow} headline={OPPORTUNITIES_COPY.headline} lead={OPPORTUNITIES_COPY.lead}>
-          {positions.length > 0 ? (
-            <ul className="grid gap-5 lg:grid-cols-3">
-              {positions.map((position) => (
-                <li key={position.slug}>
-                  <PositionCard position={position} />
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p className="rounded-xl border border-c-line bg-c-card p-6 text-c-muted">No positions are published at the moment.</p>
-          )}
+          <RolesBoard positions={positions} />
+          <PayNotes />
         </Section>
 
         {/* Engineering standards */}

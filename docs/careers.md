@@ -16,7 +16,7 @@ The careers site (`hiring.divineacquisition.io`, and `/hiring` on the app host) 
 | Notifications | `lib/careers/notify.ts` |
 | JobPosting structured data | `lib/careers/jobposting.ts` |
 | Talent desk (admin) | `app/workspace/(staff)/talent`, `lib/careers/desk.ts`, `lib/careers/deskActions.ts` |
-| Stages | `lib/careers/pipeline.ts`, enforced by `supabase/migrations/20261211120000_careers_talent_pipeline.sql` |
+| Stages | `lib/careers/pipeline.ts`, enforced by `supabase/migrations/20261211145918_careers_talent_pipeline.sql` |
 
 ## Recruitment status
 
@@ -52,11 +52,11 @@ Every stage change and note is append-only and audited. No stage change emails t
 
 ## Sales Operator program
 
-`/hiring/sdr-placement` and `setter` are the Sales Operator placement program. They still submit to `submit_role_application` and appear on the Applicants desk, where advancing opens an operator file. The page is no longer linked from the careers site and is not indexed. Only those two slugs can create an operator: the `role_application_advance` trigger now checks `app.is_sales_operator_role`, so an engineering candidate marked Engaged never becomes an operator.
+`/hiring/sdr-placement` and `setter` are the Sales Operator placement program. They still submit to `submit_role_application` and appear on the Applicants desk, where advancing opens an operator file. The homepage lists it as a fourth row on the roles board (`SDR_PROGRAM` in `lib/careers/legacy.ts`), with its published base and commission in the Pay column, and the page is indexed. Only those two slugs can create an operator: the `role_application_advance` trigger now checks `app.is_sales_operator_role`, so an engineering candidate marked Engaged never becomes an operator.
 
 ## Deploying
 
-1. Apply `supabase/migrations/20261211120000_careers_talent_pipeline.sql` to the hosted project. It adds columns with safe defaults, backfills `stage` from `status`, and creates the bucket where a storage schema exists.
+1. `supabase/migrations/20261211145918_careers_talent_pipeline.sql` is applied to the hosted project (version 20261211145918). It adds columns with safe defaults, backfills `stage` from `status`, and creates the bucket where a storage schema exists.
 2. Set `ANTHROPIC_API_KEY` if you want AI summaries on the desk (optional).
 3. Check `/hiring`, each role page and `/workspace/talent` on the preview deployment.
 

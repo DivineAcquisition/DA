@@ -2,7 +2,7 @@
  * Recruitment stages for the Talent desk. They mirror the public selection
  * process, plus the states a person can be held in or leave by. The list and
  * the status each stage maps to are repeated in the migration that enforces
- * them (20261211120000_careers_talent_pipeline.sql); pipeline.test.ts holds
+ * them (20261211145918_careers_talent_pipeline.sql); pipeline.test.ts holds
  * the two together.
  *
  * Moving a candidate between stages is always a person's decision. AI can

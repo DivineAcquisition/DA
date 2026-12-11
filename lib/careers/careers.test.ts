@@ -5,7 +5,7 @@ import { ARCHITECTURE } from './architecture';
 import { FAQS } from './content';
 import { CAREER_IMAGES } from './imagery';
 import { jobPostingJsonLd, serializeJsonLd } from './jobposting';
-import { LEGACY_ROLES, findLegacyRole } from './legacy';
+import { LEGACY_ROLES, SDR_MONTHLY_BASE, SDR_PROGRAM, findLegacyRole } from './legacy';
 import { STAGE_META, TALENT_STAGES } from './pipeline';
 import {
   POSITIONS,
@@ -21,7 +21,7 @@ import {
 import { SALES_OPERATOR_ROLE_SLUGS, isSalesOperatorRole } from './roles';
 import { LIMITS, checkResume, normalizeUrl, parseSubmission } from './submission';
 
-const MIGRATION = readFileSync(path.resolve(__dirname, '../../supabase/migrations/20261211120000_careers_talent_pipeline.sql'), 'utf8');
+const MIGRATION = readFileSync(path.resolve(__dirname, '../../supabase/migrations/20261211145918_careers_talent_pipeline.sql'), 'utf8');
 const AVAILABILITY = 'What is your availability and expected compensation arrangement?';
 
 const openWithRange = (position: Position): Position => ({
@@ -228,6 +228,16 @@ describe('legacy roles', () => {
   it('keeps every retired slug resolvable and distinct from the current positions', () => {
     expect(LEGACY_ROLES.map((role) => role.slug)).toEqual(['sdr-placement', 'system-integrator', 'media-buyer', 'setter', 'closer', 'client-success']);
     for (const position of POSITIONS) expect(findLegacyRole(position.slug)).toBeUndefined();
+  });
+});
+
+describe('SDR Placement program', () => {
+  it('is listed beside the positions with the pay its own page states, and stays on the Sales Operator track', () => {
+    expect(SDR_PROGRAM.href).toBe('/hiring/sdr-placement');
+    expect(SDR_PROGRAM.pay).toContain(SDR_MONTHLY_BASE);
+    expect(SDR_PROGRAM.payNote).toMatch(/commission/);
+    expect(isSalesOperatorRole(SDR_PROGRAM.slug)).toBe(true);
+    for (const position of POSITIONS) expect(position.number).not.toBe(SDR_PROGRAM.number);
   });
 });
 

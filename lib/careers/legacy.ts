@@ -6,7 +6,8 @@
  *
  * sdr-placement is the exception: it is the Sales Operator placement program,
  * served by its own page (app/hiring/sdr-placement) and the Applicants desk.
- * It is not part of the primary careers site and is not listed there.
+ * It is listed on the careers homepage beside the three positions (SDR_PROGRAM
+ * below), and keeps its own form and pipeline.
  */
 
 export type LegacyRole = {
@@ -35,3 +36,23 @@ export const SDR_PLACEMENT_DESCRIPTION = `Get trained, certified, and placed ins
   '–',
   ' to ',
 )} a month base, plus commission on every appointment you book. Remote, full-time, paid twice a month.`;
+
+/**
+ * The SDR Placement program as the careers homepage lists it, beside the three
+ * positions. It is a separate track: its own page and form, the Applicants
+ * desk, and conversion into an operator when advanced. Pay is the program's
+ * published base and commission, the same figures its own page states.
+ */
+export const SDR_PROGRAM = {
+  slug: 'sdr-placement',
+  href: '/hiring/sdr-placement',
+  number: '04',
+  title: 'SDR Placement Role',
+  specialization: 'Sales Operator program',
+  department: 'Sales',
+  level: 'No experience required',
+  engagement: 'Remote · full-time · Eastern core hours',
+  pay: `${SDR_MONTHLY_BASE} per month`,
+  payBasis: 'Base, plus commission on every appointment booked',
+  payNote: `${SDR_MONTHLY_BASE.replace('–', ' to ')} a month base plus commission on every appointment you book, paid twice a month. You are trained and certified before you are placed.`,
+} as const;

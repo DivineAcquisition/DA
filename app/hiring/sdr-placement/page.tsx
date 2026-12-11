@@ -83,6 +83,7 @@ export default function SdrPlacementPage() {
       <style>{`wistia-player[media-id='${WISTIA_MEDIA_ID}']:not(:defined) { background: center / contain no-repeat url('https://fast.wistia.com/embed/medias/${WISTIA_MEDIA_ID}/swatch'); display: block; filter: blur(5px); padding-top:56.25%; }`}</style>
 
       <CareersHeader action={{ href: '#apply', label: 'Apply now' }} />
+      <main id="main">
 
       {/* Hero */}
       <section className={cn(gutter, 'relative pb-16 pt-14 sm:pb-24 sm:pt-20')}>
@@ -212,6 +213,8 @@ export default function SdrPlacementPage() {
           </div>
         </div>
       </section>
+
+      </main>
 
       <CareersFooter />
     </CareersShell>

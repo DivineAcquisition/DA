@@ -54,8 +54,8 @@ export const ARCHITECTURE_COPY = {
 
 export const OPPORTUNITIES_COPY = {
   eyebrow: 'Opportunities',
-  headline: 'Three positions, deliberately.',
-  lead: 'We recruit for a small number of positions and describe each one fully. Each card shows the position’s genuine recruitment status.',
+  headline: 'A small number of positions, deliberately.',
+  lead: 'Three engineering and consulting positions and the SDR Placement program, side by side: what each one is, what it pays as far as it has been set, and its genuine recruitment status.',
 } as const;
 
 export const STANDARDS = {

@@ -2,15 +2,13 @@ import type { Metadata } from 'next';
 import { SDR_PLACEMENT_DESCRIPTION } from '@/lib/careers/legacy';
 
 /*
- * The Sales Operator placement program. It is not part of the careers site's
- * published positions, so it is kept out of search results; the page stays
- * live for the program's existing links and applicants.
+ * The Sales Operator placement program, listed on the careers homepage beside
+ * the three positions.
  */
 
 export const metadata: Metadata = {
   title: "SDR Placement Role - We're Hiring Operators, Not Virtual Assistants",
   description: SDR_PLACEMENT_DESCRIPTION,
-  robots: { index: false, follow: false },
   alternates: {
     canonical: 'https://hiring.divineacquisition.io/hiring/sdr-placement',
   },
