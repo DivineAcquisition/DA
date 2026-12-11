@@ -20,7 +20,7 @@ const STEPS: readonly DemoStep[] = [
     label: 'Event intake',
     detail: 'An e-signature service reports a signed agreement. The event is validated and de-duplicated before anything else happens.',
     duration: 1000,
-    trace: 'Event received · signed agreement · Northwind Supply Co.',
+    trace: 'Event received · signed agreement · Client account 3150',
   },
   {
     id: 'retrieve',
@@ -135,7 +135,7 @@ function InfrastructureVisual({ state }: { state: EngineState }) {
         </span>
         <div className="min-w-0 flex-1">
           <p className="truncate text-[13px] font-medium text-white">Signed agreement received</p>
-          <p className="da-mono truncate text-[10.5px] text-white/45">Northwind Supply Co. · services agreement</p>
+          <p className="da-mono truncate text-[10.5px] text-white/45">Client account 3150 · services agreement</p>
         </div>
         <StateChip state={reached(state, 0) ? (finished(state, 0) ? 'complete' : 'running') : 'queued'} label={reached(state, 0) ? undefined : 'Waiting'} />
       </div>

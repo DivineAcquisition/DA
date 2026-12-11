@@ -85,7 +85,7 @@ const STEPS: readonly DemoStep[] = [
 type Field = { label: string; value: string; level: 'high' | 'medium' | 'low' };
 
 const FIELDS: Field[] = [
-  { label: 'Supplier', value: 'Northwind Supply Co.', level: 'high' },
+  { label: 'Supplier', value: 'Supplier 0418', level: 'high' },
   { label: 'Invoice no.', value: 'INV-20418', level: 'high' },
   { label: 'Invoice date', value: '04 Mar', level: 'high' },
   { label: 'PO reference', value: 'PO-7731', level: 'medium' },
@@ -110,7 +110,7 @@ function SyntheticInvoice({ state }: { state: EngineState }) {
       ) : null}
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
-          <p className="text-[12px] font-semibold">Northwind Supply Co.</p>
+          <p className="text-[12px] font-semibold">Supplier account 0418</p>
           <p className="text-[9.5px] text-[#1b1830]/55">Synthetic supplier · sample document</p>
         </div>
         <p className="da-mono shrink-0 text-[10px] font-semibold tracking-[0.1em]">INVOICE</p>

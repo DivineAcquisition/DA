@@ -68,10 +68,10 @@ function CapabilityFrame({
 type Row = { id: string; account: string; stage: string; state: ChipState; owner: string };
 
 const ROWS: Row[] = [
-  { id: 'REQ-1041', account: 'Northwind Supply Co.', stage: 'Approved', state: 'complete', owner: 'MS' },
-  { id: 'REQ-1042', account: 'Acme Holdings', stage: 'In review', state: 'running', owner: 'JR' },
-  { id: 'REQ-1043', account: 'Summit Field Services', stage: 'Intake', state: 'flagged', owner: 'AK' },
-  { id: 'REQ-1044', account: 'Harbor & Pine Ltd.', stage: 'Queued', state: 'queued', owner: 'TL' },
+  { id: 'REQ-1041', account: 'Account 0418', stage: 'Approved', state: 'complete', owner: 'MS' },
+  { id: 'REQ-1042', account: 'Account 2217', stage: 'In review', state: 'running', owner: 'JR' },
+  { id: 'REQ-1043', account: 'Account 3150', stage: 'Intake', state: 'flagged', owner: 'AK' },
+  { id: 'REQ-1044', account: 'Account 4092', stage: 'Queued', state: 'queued', owner: 'TL' },
 ];
 
 const FLOW = ['Intake', 'Review', 'Approved', 'Fulfilled'];
@@ -499,7 +499,7 @@ function IntelligenceVisual() {
             {stage >= 4 ? (
               <div className="da-enter">
                 <p className="text-[12.5px] leading-snug text-white/85">
-                  Three supplier agreements renew this quarter. One, with Northwind Supply Co., shortens its notice period
+                  Three supplier agreements renew this quarter. One, with supplier account 0418, shortens its notice period
                   <sup className="da-mono ml-0.5 text-[#c3b6fe]">[1][2]</sup>. Pricing detail is held in a source you are not permitted to view.
                 </p>
                 <ul className="mt-2 space-y-0.5">

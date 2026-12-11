@@ -20,7 +20,7 @@ const STEPS: readonly DemoStep[] = [
     label: 'Request interpretation',
     detail: 'The coordinator turns a plain-language request into a defined objective, scope and expected output, and records it in the run’s state.',
     duration: 1100,
-    trace: 'Objective set · renewal brief for Acme Holdings',
+    trace: 'Objective set · renewal brief for Account 2217',
   },
   {
     id: 'context',
@@ -128,7 +128,7 @@ function AgentVisual({ state, reduced }: { state: EngineState; reduced: boolean 
           />
         </div>
         <p className="mt-2 text-[13px] leading-snug text-white/85">
-          “Prepare a renewal brief for Acme Holdings ahead of next week’s review.”
+          “Prepare a renewal brief for Account 2217 ahead of next week’s review.”
         </p>
         {reached(state, 1) ? (
           <p className="da-mono da-enter mt-2 text-[10.5px] text-white/45">Context: account history · contract terms · open tickets</p>

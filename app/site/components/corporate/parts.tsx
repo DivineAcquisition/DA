@@ -37,7 +37,7 @@ export function SimBadge({ className }: { className?: string }) {
   return (
     <span
       className={cn(
-        'da-mono inline-flex items-center gap-1.5 rounded-full border border-[#9a88fc]/25 bg-[#1c1828] px-2.5 py-1 text-[10px] leading-none tracking-[0.12em] text-[#c3b6fe] uppercase',
+        'da-mono inline-flex items-center gap-1.5 rounded-full border border-[#9a88fc]/25 bg-[#1c1828] px-2.5 py-1 text-[10px] leading-tight tracking-[0.06em] text-[#c3b6fe] uppercase sm:tracking-[0.12em]',
         className,
       )}
     >

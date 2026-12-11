@@ -34,8 +34,8 @@ function Pill({ children, active, done }: { children: ReactNode; active: boolean
 }
 
 const REVENUE_STAGES = [
-  { name: 'Lead', note: 'Inbound inquiry · Acme Holdings' },
-  { name: 'Qualify', note: 'Fit criteria matched · budget owner identified' },
+  { name: 'Lead', note: 'Inbound inquiry · Account 2217' },
+  { name: 'Qualify', note: 'Fit criteria matched · decision owner identified' },
   { name: 'Route', note: 'Routed to the regional account owner' },
   { name: 'Proposal', note: 'Proposal draft prepared · awaiting owner review' },
 ];
@@ -86,7 +86,7 @@ const MINIS: Record<FunctionKey, Mini> = {
           ))}
         </ol>
         <div key={step} className="da-enter rounded-xl border border-[#9a88fc]/35 bg-[#5a23fc]/[0.08] p-3">
-          <p className="text-[12.5px] font-medium text-white">Acme Holdings · inbound</p>
+          <p className="text-[12.5px] font-medium text-white">Account 2217 · inbound</p>
           <p className="mt-1 text-[12px] text-[#c3b6fe]">{REVENUE_STAGES[step].note}</p>
         </div>
       </div>
