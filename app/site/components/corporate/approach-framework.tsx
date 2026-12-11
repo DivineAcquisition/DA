@@ -6,7 +6,7 @@ import { Gauge, RotateCcw, ScanSearch, ShieldCheck, UserCheck, type LucideIcon }
 import { cn } from '@/lib/utils';
 
 import { APPROACH_STAGES, PRINCIPLES, type Principle } from './data';
-import { MonoLabel, PlayPause, focusRing, onTabKeys, useInView, useStepper } from './parts';
+import { EdgeRing, MonoLabel, PlayPause, focusRing, onTabKeys, useInView, useStepper } from './parts';
 
 /*
  * The Applied Intelligence Framework: six stages drawn as one connected
@@ -142,6 +142,7 @@ export function ApproachFramework({ className }: { className?: string }) {
             </div>
           </dl>
         </div>
+        <EdgeRing />
       </div>
 
       <ul className="mt-4 flex flex-wrap gap-2" aria-label="Principles applied throughout">

@@ -217,14 +217,14 @@ function MiniVisual({ fn }: { fn: FunctionKey }) {
   const stepper = useStepper({ length: mini.steps, interval: 900, active: inView });
   return (
     <div ref={ref} className="flex h-full min-w-0 flex-col rounded-2xl border border-[#9a88fc]/15 bg-[#0f0d16] p-4">
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <SimBadge />
+      <SimBadge className="mb-3 self-start" />
+      <p className="sr-only">{mini.caption}</p>
+      <div className="min-w-0 flex-1">{mini.render(stepper.index)}</div>
+      <div className="mt-3 flex justify-end">
         <button type="button" onClick={stepper.replay} className={controlButton} aria-label="Replay illustration">
           <RotateCcw className="size-3" aria-hidden /> <span aria-hidden>Replay</span>
         </button>
       </div>
-      <p className="sr-only">{mini.caption}</p>
-      <div className="min-w-0 flex-1">{mini.render(stepper.index)}</div>
     </div>
   );
 }

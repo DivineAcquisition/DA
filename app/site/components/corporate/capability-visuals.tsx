@@ -9,6 +9,7 @@ import {
   FileSearch,
   FileText,
   GitBranch,
+  Lock,
   Mail,
   MessageSquareQuote,
   PenLine,
@@ -54,8 +55,8 @@ function CapabilityFrame({
   }, [kind, seen]);
   return (
     <div ref={frameRef} className="min-w-0">
-      <Frame title={title} controls={controls} as="figure" label={label} className="lg:h-[430px]">
-        <div className="min-h-0 flex-1 overflow-hidden p-4 sm:p-5">{children}</div>
+      <Frame title={title} controls={controls} as="figure" label={label} className="lg:min-h-[430px]">
+        <div className="min-w-0 flex-1 p-4 sm:p-5">{children}</div>
       </Frame>
     </div>
   );
@@ -71,7 +72,6 @@ const ROWS: Row[] = [
   { id: 'REQ-1041', account: 'Account 0418', stage: 'Approved', state: 'complete', owner: 'MS' },
   { id: 'REQ-1042', account: 'Account 2217', stage: 'In review', state: 'running', owner: 'JR' },
   { id: 'REQ-1043', account: 'Account 3150', stage: 'Intake', state: 'flagged', owner: 'AK' },
-  { id: 'REQ-1044', account: 'Account 4092', stage: 'Queued', state: 'queued', owner: 'TL' },
 ];
 
 const FLOW = ['Intake', 'Review', 'Approved', 'Fulfilled'];
@@ -441,7 +441,7 @@ function IntelligenceVisual() {
         </button>
       }
     >
-      <div className="grid h-full min-w-0 gap-3 md:grid-cols-2">
+      <div className="grid h-full min-w-0 gap-3 sm:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
         <div className="flex min-w-0 flex-col gap-3">
           <div className="rounded-xl border border-[#9a88fc]/25 bg-[#15131f] p-3">
             <MonoLabel className="flex items-center gap-1.5">
@@ -455,16 +455,26 @@ function IntelligenceVisual() {
               {SOURCES.map((source) => {
                 const Icon = source.icon;
                 const state: ChipState = stage < 1 ? 'queued' : stage === 1 ? 'running' : source.restricted ? 'restricted' : 'permitted';
+                const status = stage < 1 ? 'Waiting' : stage === 1 ? 'Checking access…' : source.restricted ? `Restricted · ${source.note}` : `Permitted · ${source.note}`;
                 return (
                   <li key={source.name} className="flex min-w-0 items-start gap-2">
-                    <Icon className={cn('mt-0.5 size-3.5 shrink-0', source.restricted ? 'text-[#f87171]/80' : 'text-[#9a88fc]')} aria-hidden />
+                    {source.restricted && stage >= 2 ? (
+                      <Lock className="mt-0.5 size-3.5 shrink-0 text-[#f87171]" aria-hidden />
+                    ) : (
+                      <Icon className="mt-0.5 size-3.5 shrink-0 text-[#9a88fc]" aria-hidden />
+                    )}
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate text-[12px] text-white/80">{source.name}</span>
-                      <span className={cn('block truncate text-[10.5px]', source.restricted && stage >= 2 ? 'text-[#fecaca]/80' : 'text-white/40')}>
-                        {stage >= 2 ? source.note : 'Checking access…'}
+                      <span className="block text-[12px] leading-snug text-white/80">{source.name}</span>
+                      <span
+                        className={cn(
+                          'mt-0.5 flex items-center gap-1.5 text-[10.5px] leading-snug',
+                          state === 'restricted' ? 'text-[#fecaca]' : state === 'permitted' ? 'text-[#a7f3d0]/80' : 'text-white/40',
+                        )}
+                      >
+                        <StateDot state={state} />
+                        {status}
                       </span>
                     </span>
-                    <StateChip state={state} />
                   </li>
                 );
               })}
@@ -481,8 +491,8 @@ function IntelligenceVisual() {
                 return (
                   <li key={check} className="flex min-w-0 items-center gap-2">
                     <StateDot state={state} />
-                    <span className="min-w-0 flex-1 truncate text-[11.5px] text-white/65">{check}</span>
-                    <span className="da-mono text-[9.5px] tracking-[0.08em] text-white/40 uppercase">{stage < 3 ? 'Pending' : stage === 3 ? 'Checking' : 'Passed'}</span>
+                    <span className="min-w-0 flex-1 text-[11.5px] leading-snug text-white/65">{check}</span>
+                    <span className="da-mono shrink-0 text-[9.5px] tracking-[0.08em] text-white/40 uppercase">{stage < 3 ? 'Pending' : stage === 3 ? 'Checking' : 'Passed'}</span>
                   </li>
                 );
               })}

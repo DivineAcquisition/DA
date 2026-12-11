@@ -90,8 +90,14 @@ export function Frame({
         </div>
       </div>
       {children}
+      <EdgeRing />
     </Tag>
   );
+}
+
+/** A 1px edge drawn above the panel's children, so section backgrounds never hide it. */
+export function EdgeRing() {
+  return <span aria-hidden className="pointer-events-none absolute inset-0 z-[2] rounded-[inherit] ring-1 ring-[#9a88fc]/18 ring-inset" />;
 }
 
 /* ------------------------------------------------------------------------ */
