@@ -11,7 +11,7 @@ export const SITE = {
   origin: 'https://www.divineacquisition.io',
   values: ['Devotion', 'Innovation', 'Value', 'Exclusivity'] as const,
   description:
-    'Divine Acquisition helps established service businesses strengthen their sales operations and client experience. We diagnose what isn’t working, design the right processes, and implement the systems behind them.',
+    'Divine Acquisition designs and implements custom AI applications, agentic systems and intelligent infrastructure that advance how established organizations operate, grow and create value.',
 } as const;
 
 /** The Sales Operations Diagnostic request form: the site's primary conversion. */
@@ -42,6 +42,30 @@ export const SOCIALS = [
 /* Navigation                                                                */
 /* ------------------------------------------------------------------------ */
 
+export type NavIcon =
+  | 'apps'
+  | 'agents'
+  | 'infrastructure'
+  | 'intelligence'
+  | 'revenue'
+  | 'operations'
+  | 'workforce'
+  | 'customer'
+  | 'organization'
+  | 'discover'
+  | 'architect'
+  | 'validate'
+  | 'engineer'
+  | 'implement'
+  | 'evolve'
+  | 'philosophy'
+  | 'founder'
+  | 'about'
+  | 'systems'
+  | 'engineering'
+  | 'enterprise'
+  | 'reading';
+
 export type NavLink = {
   label: string;
   description: string;
@@ -50,53 +74,74 @@ export type NavLink = {
   external?: boolean;
   /** Shown but not clickable. */
   muted?: boolean;
-  icon?: 'sales' | 'b2b' | 'local' | 'vistrial' | 'more' | 'approach' | 'work' | 'philosophy' | 'founder' | 'fit';
+  icon?: NavIcon;
   badge?: string;
 };
 
-export type NavGroup = { id: 'services' | 'company'; label: string; links: NavLink[] };
+export type NavGroup = {
+  id: 'capabilities' | 'applications' | 'approach' | 'company' | 'insights';
+  label: string;
+  /** Overview page for the group, linked from the panel footer. */
+  overview: { label: string; href: string };
+  links: NavLink[];
+};
 
 export const NAV: NavGroup[] = [
   {
-    id: 'services',
-    label: 'Services',
+    id: 'capabilities',
+    label: 'Capabilities',
+    overview: { label: 'All capabilities', href: '/capabilities' },
     links: [
-      {
-        label: 'Sales Operations Build Out',
-        description: 'From the first opportunity to the next sale.',
-        href: '/sales-operations',
-        icon: 'sales',
-      },
-      {
-        label: 'B2B Service Companies & Agencies',
-        description: 'Keep every opportunity moving beyond the discovery call.',
-        href: '/sales-operations#b2b',
-        icon: 'b2b',
-      },
-      {
-        label: 'High-End Local Service Businesses',
-        description: 'Stop letting valuable estimates go quiet.',
-        href: '/sales-operations#local-services',
-        icon: 'local',
-      },
-      {
-        label: 'Custom AI Engineering',
-        description: 'AI applications, agents and infrastructure built around your business.',
-        href: '/ai-engineering',
-        icon: 'more',
-        badge: 'New',
-      },
+      { label: 'Custom AI Applications', description: 'Internal applications, intelligent workspaces and portals.', href: '/capabilities#custom-ai-applications', icon: 'apps' },
+      { label: 'Agentic Systems', description: 'Specialized agents with context, tools and controlled execution.', href: '/capabilities#agentic-systems', icon: 'agents' },
+      { label: 'Intelligent Infrastructure', description: 'Software, data and processes operating as one system.', href: '/capabilities#intelligent-infrastructure', icon: 'infrastructure' },
+      { label: 'Business Intelligence', description: 'Permission-aware knowledge and decision support.', href: '/capabilities#business-intelligence', icon: 'intelligence' },
+    ],
+  },
+  {
+    id: 'applications',
+    label: 'Applications',
+    overview: { label: 'Intelligence across the organization', href: '/applications' },
+    links: [
+      { label: 'Revenue Operations', description: 'Qualification, sales intelligence and proposals.', href: '/applications#revenue-operations', icon: 'revenue' },
+      { label: 'Business Operations', description: 'Documents, intake, approvals and exceptions.', href: '/applications#business-operations', icon: 'operations' },
+      { label: 'Workforce Intelligence', description: 'Recruitment, onboarding and institutional knowledge.', href: '/applications#workforce-intelligence', icon: 'workforce' },
+      { label: 'Customer Experience', description: 'Portals, communication and service coordination.', href: '/applications#customer-experience', icon: 'customer' },
+      { label: 'Organizational Intelligence', description: 'Executive reporting and decision support.', href: '/applications#organizational-intelligence', icon: 'organization' },
+    ],
+  },
+  {
+    id: 'approach',
+    label: 'Our Approach',
+    overview: { label: 'The Applied Intelligence Framework', href: '/approach' },
+    links: [
+      { label: 'Discovery', description: 'Understand the organization and its constraints.', href: '/approach#discover', icon: 'discover' },
+      { label: 'Architecture', description: 'Decompose requirements and design the solution.', href: '/approach#architect', icon: 'architect' },
+      { label: 'Validation', description: 'Test feasibility and critical assumptions.', href: '/approach#validate', icon: 'validate' },
+      { label: 'Engineering', description: 'Build the application, intelligence and integrations.', href: '/approach#engineer', icon: 'engineer' },
+      { label: 'Implementation', description: 'Deploy, document and introduce into operations.', href: '/approach#implement', icon: 'implement' },
+      { label: 'Evolution', description: 'Maintain, evaluate and improve over time.', href: '/approach#evolve', icon: 'evolve' },
     ],
   },
   {
     id: 'company',
     label: 'Company',
+    overview: { label: 'About Divine Acquisition', href: '/about' },
     links: [
-      { label: 'Our Approach', description: 'Diagnose, architect, implement, validate, improve.', href: '/#approach', icon: 'approach' },
-      { label: 'Our Work', description: 'Practical improvements. Documented outcomes.', href: '/#work', icon: 'work' },
-      { label: 'Philosophy', description: 'Understanding before intervention.', href: '/philosophy', icon: 'philosophy' },
+      { label: 'Philosophy', description: 'The pursuit of value through intelligence.', href: '/philosophy', icon: 'philosophy' },
       { label: 'Founder', description: 'A note from Malik Sannie.', href: '/founder', icon: 'founder' },
-      { label: 'Who We Serve', description: 'Built for companies ready to improve.', href: '/#who-we-serve', icon: 'fit' },
+      { label: 'About Divine Acquisition', description: 'Who we are, and what we are not.', href: '/about', icon: 'about' },
+    ],
+  },
+  {
+    id: 'insights',
+    label: 'Insights',
+    overview: { label: 'All insights', href: '/insights' },
+    links: [
+      { label: 'Systems & Intelligence', description: 'How intelligent systems are designed.', href: '/insights?topic=systems-intelligence', icon: 'systems' },
+      { label: 'Engineering', description: 'Technical explanations and architecture.', href: '/insights?topic=engineering', icon: 'engineering' },
+      { label: 'Enterprise', description: 'What intelligence changes inside organizations.', href: '/insights?topic=enterprise', icon: 'enterprise' },
+      { label: 'Philosophy', description: 'Judgment, discipline and the purpose of building.', href: '/insights?topic=philosophy', icon: 'reading' },
     ],
   },
 ];
@@ -280,7 +325,7 @@ export const ABOUT = {
   lead: 'Divine Acquisition was founded on a conviction: innovation should create value beyond the moment of its creation.',
   body: [
     'Businesses deserve more than temporary fixes and disconnected technologies. They deserve thoughtful systems, disciplined execution, and partners willing to understand the people and responsibilities behind the work.',
-    'We bring together management consulting, operational design, and technology to strengthen the systems behind sales and commercial execution—so ambitious founders can build organizations that are more capable, more deliberate, and better equipped to serve.',
+    'We bring together systems engineering, artificial intelligence and business strategy to strengthen how organizations operate—so they become more capable, more deliberate, and better equipped to serve.',
   ],
   measure:
     'A business is not measured solely by what it acquires. It is also measured by what it builds, what it preserves, and the value it leaves behind.',

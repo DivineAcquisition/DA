@@ -305,6 +305,53 @@ body:has(.da-site) {
   pointer-events: none;
 }
 
+/* Restrained serif accent: numerals, interpretations, the occasional line. */
+.da-serif {
+  font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.005em;
+}
+
+/* Editorial artwork (docs/site-image-manifest.md): a soft vignette into the
+   page and a faint film grain, so classical works sit inside the dark palette
+   instead of reading as pasted photographs. */
+.da-editorial {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--s-bg);
+}
+.da-editorial img {
+  filter: saturate(0.86) contrast(1.04);
+}
+.da-editorial::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 90% at 50% 40%, transparent 55%, rgba(11, 10, 17, 0.75) 100%),
+    linear-gradient(180deg, transparent 60%, rgba(11, 10, 17, 0.55) 100%);
+}
+.da-editorial::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.11;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.da-editorial[data-treatment='line-drawing'] {
+  background: transparent;
+}
+.da-editorial[data-treatment='line-drawing']::before,
+.da-editorial[data-treatment='line-drawing']::after {
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .da-site *,
   .da-site *::before,

@@ -86,6 +86,8 @@ export function ButtonLink({
   size = 'lg',
   className,
   external,
+  cta,
+  placement,
 }: {
   href: string;
   children: ReactNode;
@@ -93,11 +95,16 @@ export function ButtonLink({
   size?: 'md' | 'lg';
   className?: string;
   external?: boolean;
+  /** Names the call to action for site analytics (no personal data). */
+  cta?: string;
+  /** Where on the page the call to action sits. */
+  placement?: string;
 }) {
   const opensElsewhere = external ?? href.startsWith('http');
   return (
     <a
       href={href}
+      {...(cta ? { 'data-cta': cta, 'data-placement': placement ?? '' } : {})}
       {...(opensElsewhere ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
       className={cn(
         'group inline-flex items-center justify-center gap-2 overflow-hidden rounded-xl font-medium whitespace-nowrap text-white outline-none focus-visible:ring-2 focus-visible:ring-[#9a88fc] focus-visible:ring-offset-2 focus-visible:ring-offset-black',

@@ -50,6 +50,7 @@ export const SOURCE_TAGS = {
   talent: 'source - talent assessment',
   aiFrontOffice: 'source - ai front office',
   aiProject: 'source - ai project consultation',
+  corporateWebsite: 'source - corporate website',
 } as const;
 
 /** Stored on the lead and in DA - Offer. Not a tag. */
@@ -77,6 +78,16 @@ export const TAGS = {
   aiProjectInquiry: 'project - ai inquiry',
   aiProjectBelowMinimum: 'project - below minimum',
   marketingOptIn: 'consent - marketing opt in',
+  projectApplication: 'project - website application',
+} as const;
+
+/** Additive, one per application. The website project application's internal assessment. */
+export const PROJECT_CLASSIFICATION_TAGS = {
+  priority_consultation: 'project - priority consultation',
+  standard_consultation: 'project - standard consultation',
+  additional_review: 'project - additional review',
+  early_stage: 'project - early stage',
+  out_of_scope: 'project - out of scope',
 } as const;
 
 export const SPEND_QUALIFIED_TAGS = {

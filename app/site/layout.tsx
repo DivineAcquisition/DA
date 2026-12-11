@@ -2,7 +2,10 @@ import type { Metadata } from 'next';
 import { Geist_Mono } from 'next/font/google';
 
 import { interDisplay } from '@/app/fonts/inter-display';
-import { HERO, SITE } from '@/lib/site/content';
+import { SITE } from '@/lib/site/content';
+import { CORPORATE, HOME_HERO } from '@/lib/site/corporate';
+
+import { SiteAnalytics } from './components/site-analytics';
 
 import './site.css';
 
@@ -13,11 +16,13 @@ const geistMono = Geist_Mono({
   display: 'swap',
 });
 
-const title = 'Divine Acquisition™ | Sales Operations & Client Experience Systems';
+const title = CORPORATE.title;
+const ogImage = { url: '/site/og-engineering.png', width: 1200, height: 630, alt: `Divine Acquisition™: ${HOME_HERO.headline}` };
 
 export const metadata: Metadata = {
   title: { absolute: title },
-  description: SITE.description,
+  description: CORPORATE.description,
+  applicationName: SITE.legalName,
   metadataBase: new URL(SITE.origin),
   alternates: { canonical: `${SITE.origin}/` },
   openGraph: {
@@ -25,15 +30,15 @@ export const metadata: Metadata = {
     url: `${SITE.origin}/`,
     siteName: SITE.legalName,
     title,
-    description: HERO.lead,
-    images: [{ url: '/site/og.png', width: 1200, height: 630, alt: HERO.headline }],
+    description: CORPORATE.description,
+    images: [ogImage],
   },
   twitter: {
     card: 'summary_large_image',
     title,
-    description: HERO.lead,
+    description: CORPORATE.description,
     creator: '@maliksannie',
-    images: ['/site/og.png'],
+    images: [ogImage.url],
   },
   robots: { index: true, follow: true },
   manifest: '/site/manifest.json',
@@ -51,5 +56,10 @@ export const metadata: Metadata = {
 };
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
-  return <div className={`${interDisplay.variable} ${geistMono.variable} da-site min-h-screen`}>{children}</div>;
+  return (
+    <div className={`${interDisplay.variable} ${geistMono.variable} da-site min-h-screen`}>
+      <SiteAnalytics />
+      {children}
+    </div>
+  );
 }

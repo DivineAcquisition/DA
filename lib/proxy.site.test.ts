@@ -45,6 +45,54 @@ describe('company homepage host', () => {
     expect((page.headers.get('x-middleware-rewrite') ?? '').toLowerCase()).toContain(`/site${path.toLowerCase()}`);
   });
 
+  it.each([
+    '/capabilities',
+    '/applications',
+    '/approach',
+    '/about',
+    '/insights',
+    '/philosophy',
+    '/founder',
+    '/discuss',
+    '/discuss/book',
+    '/discuss/received',
+    '/robots.txt',
+    '/sitemap.xml',
+    '/sales-operations',
+    '/ai-engineering',
+  ])('serves the corporate page %s on the homepage host', async (path) => {
+    const proxy = await loadProxy();
+    const page = await proxy(get(`https://www.divineacquisition.io${path}`));
+    expect(page.status).not.toBe(404);
+    expect(page.headers.get('x-middleware-rewrite') ?? '').toContain(`/site${path}`);
+  });
+
+  it('keeps private surfaces off the homepage host', async () => {
+    const proxy = await loadProxy();
+    for (const path of ['/admin', '/workspace', '/acct', '/hiring/apply']) {
+      const page = await proxy(get(`https://www.divineacquisition.io${path}`));
+      expect(page.status).toBe(404);
+    }
+  });
+
+  it('serves the corporate pages at the same paths on previews', async () => {
+    const proxy = await loadProxy();
+    const page = await proxy(get('https://da-git-branch.vercel.app/discuss/book'));
+    expect(page.headers.get('x-middleware-rewrite') ?? '').toContain('/site/discuss/book');
+    const capabilities = await proxy(get('https://da-git-branch.vercel.app/capabilities'));
+    expect(capabilities.headers.get('x-middleware-rewrite') ?? '').toContain('/site/capabilities');
+  });
+
+  it('lets the project and event APIs through without a surface rewrite', async () => {
+    const proxy = await loadProxy();
+    for (const path of ['/api/site/project', '/api/site/events']) {
+      const api = await proxy(new NextRequest(`https://www.divineacquisition.io${path}`, { method: 'POST', headers: { host: 'www.divineacquisition.io' } }));
+      expect(api.status).not.toBe(404);
+      expect(api.headers.get('x-middleware-rewrite')).toBeNull();
+      expect(api.headers.get('X-Robots-Tag')).toContain('noindex');
+    }
+  });
+
   it('serves the form pages at the same paths on previews', async () => {
     const proxy = await loadProxy();
     const page = await proxy(get('https://da-git-branch.vercel.app/diagnostic'));
