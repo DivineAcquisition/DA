@@ -55,7 +55,7 @@ export function HomeHero() {
                 <span className="da-pulse-dot absolute inset-0 rounded-full bg-[#7446ff]" />
                 <span className="relative size-2.5 rounded-full bg-gradient-to-b from-[#a78bff] to-[#5a23fc] shadow-[0_0_12px_2px_rgba(90,35,252,0.85)]" />
               </span>
-              <span className="da-mono text-[11px] tracking-[0.18em] text-white uppercase sm:text-xs">{HOME_HERO.eyebrow}</span>
+              <span className="da-mono text-[10px] tracking-[0.12em] whitespace-nowrap text-white uppercase sm:text-xs sm:tracking-[0.18em]">{HOME_HERO.eyebrow}</span>
             </span>
           </p>
           <h1 className="da-display da-gradient-text mt-7 text-[2.75rem] leading-[1.02] font-semibold text-balance sm:text-7xl lg:text-[5.4rem]">
