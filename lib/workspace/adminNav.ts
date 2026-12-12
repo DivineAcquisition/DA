@@ -2,6 +2,7 @@ import type { ComponentType } from 'react';
 import {
   Activity,
   Building2,
+  ClipboardList,
   CreditCard,
   FileText,
   Inbox,
@@ -129,9 +130,13 @@ function pipelineDesk(): NavSection {
     id: 'pipeline',
     heading: 'Pipeline',
     tone: 'sky',
+    rail: 'tabs',
     href: '/workspace/pipeline',
     icon: Inbox,
-    items: [{ href: '/workspace/pipeline', label: 'Pipeline', icon: Inbox }],
+    items: [
+      { href: '/workspace/pipeline', label: 'Pipeline', icon: Inbox },
+      { href: '/workspace/intake', label: 'Intake', icon: ClipboardList },
+    ],
   };
 }
 

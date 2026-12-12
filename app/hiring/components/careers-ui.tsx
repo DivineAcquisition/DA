@@ -1,13 +1,13 @@
 import Image from 'next/image';
-import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { Menu } from 'lucide-react';
 import Logo from '@/app/components/Logo';
 import { BlurFade } from '@/components/ui/blur-fade';
 import { BorderBeam } from '@/components/ui/border-beam';
 import { cn } from '@/lib/utils';
 import { interDisplay } from '@/app/workspace/(staff)/components/fonts';
-import { STATUS_META, type RecruitmentStatus } from '@/lib/careers/positions';
+import { STATUS_META, listedPositions, resolvePositions, type RecruitmentStatus } from '@/lib/careers/positions';
+import { roleListings } from '@/lib/careers/listings';
+import { CareersNav, type NavRole } from './careers-nav';
 import { imageCredit, type CareerImage } from '@/lib/careers/imagery';
 import { geistMono } from './fonts';
 import { CareersMotion } from './motion';
@@ -23,7 +23,7 @@ import '../careers.css';
  */
 
 export * from './tokens';
-import { btnPrimary, btnSm, eyebrow, gutter, lead, sectionTitle, shell } from './tokens';
+import { eyebrow, gutter, lead, sectionTitle, shell } from './tokens';
 
 /** The page: Inter Display, Geist Mono, and the brand tokens the kit reads. */
 export function CareersShell({ children }: { children: ReactNode }) {
@@ -40,62 +40,26 @@ export function CareersShell({ children }: { children: ReactNode }) {
   );
 }
 
-const NAV = [
-  { href: '/hiring#philosophy', label: 'Philosophy' },
-  { href: '/hiring#architecture', label: 'How we work' },
-  { href: '/hiring#opportunities', label: 'Opportunities' },
-  { href: '/hiring#process', label: 'Selection' },
-  { href: '/hiring#faq', label: 'FAQ' },
-];
-
-/** Logo left, the nav in a hairline pill, one action right. Sticky. */
-export function CareersHeader({ action }: { action?: { href: string; label: string } }) {
+/** The careers header: the shared site header with the roles, as statuses currently stand. */
+export function CareersHeader({ action, home = false }: { action?: { href: string; label: string }; home?: boolean }) {
   const cta = action ?? { href: '/hiring#opportunities', label: 'Explore opportunities' };
+  const roles: NavRole[] = roleListings(listedPositions(resolvePositions(process.env)))
+    .sort((a, b) => a.number.localeCompare(b.number))
+    .map((role) => ({ slug: role.key, title: role.title, href: role.href, description: `${role.specialization} · ${role.pay}`, badge: role.statusLabel }));
   return (
-    <header className={cn('sticky top-0 z-50 border-b border-c-line bg-c-page/85 backdrop-blur-md', gutter)}>
-      <div className={cn(shell, 'flex h-[4.25rem] items-center justify-between gap-4')}>
-        <Link href="/hiring" aria-label="Divine Acquisition careers" className="flex shrink-0 items-center gap-2.5 rounded-md">
+    <CareersNav
+      home={home}
+      action={cta}
+      roles={roles}
+      brand={
+        <>
           <Logo className="h-[22px] w-auto sm:h-[24px]" />
           <span className="c-mono hidden rounded-md border border-c-tint-line bg-c-tint px-1.5 py-0.5 text-[10px] uppercase tracking-[0.18em] text-c-violet sm:block">
             Careers
           </span>
-        </Link>
-        <nav aria-label="Careers" className="hidden lg:block">
-          <ul className="flex items-center gap-1 rounded-[10px] border border-c-line bg-c-soft/60 p-1">
-            {NAV.map((item) => (
-              <li key={item.href}>
-                <Link href={item.href} className="rounded-md px-3 py-1.5 text-sm font-medium text-c-muted transition-colors hover:bg-c-tint hover:text-c-ink">
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <Link href={cta.href} className={cn(btnPrimary, btnSm, 'hidden lg:inline-flex')}>
-          {cta.label}
-        </Link>
-        <details className="relative shrink-0 lg:hidden">
-          <summary className="flex size-10 cursor-pointer list-none items-center justify-center rounded-md border border-c-line bg-c-soft text-c-ink [&::-webkit-details-marker]:hidden">
-            <span className="sr-only">Open menu</span>
-            <Menu className="size-4" aria-hidden />
-          </summary>
-          <div className="absolute right-0 z-50 mt-2 w-64 rounded-lg border border-c-line bg-c-elevated p-3 shadow-xl">
-            <Link href={cta.href} className={cn(btnPrimary, btnSm, 'w-full')}>
-              {cta.label}
-            </Link>
-            <ul className="mt-2 grid">
-              {NAV.map((item) => (
-                <li key={item.href}>
-                  <Link href={item.href} className="block rounded-md px-2.5 py-2 text-sm font-medium text-c-muted hover:bg-c-soft hover:text-c-ink">
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </details>
-      </div>
-    </header>
+        </>
+      }
+    />
   );
 }
 

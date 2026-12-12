@@ -6,6 +6,7 @@ const BLOCKED_PREFIXES = [
   '/workspace/team/stripe',
   '/workspace/operators/applicants',
   '/workspace/talent',
+  '/workspace/intake',
 ];
 
 /** The desks a manager works: the live seat, review, and the operator record. */

@@ -43,7 +43,7 @@ export default function HiringPage() {
 
   return (
     <CareersShell>
-      <CareersHeader />
+      <CareersHeader home />
       <main id="main">
         <CareersHero positions={positions} />
 

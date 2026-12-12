@@ -21,6 +21,7 @@ describe('managerPathAllowed', () => {
       '/workspace/operators/applicants',
       '/workspace/talent',
       '/workspace/talent/abc',
+      '/workspace/intake',
       '/workspace/operators-elsewhere',
       '/workspace/clients',
       '/workspace/clients/abc',
