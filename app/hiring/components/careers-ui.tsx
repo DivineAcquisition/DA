@@ -313,7 +313,7 @@ export function Plate({
       <figcaption className="mt-4 border-t border-c-line pt-3">
         <p className="c-mono text-[10px] uppercase tracking-[0.2em] text-c-violet">{figure}</p>
         <p className="mt-1.5 text-[13px] leading-relaxed text-c-muted">{image.caption}</p>
-        {showCredit ? <p className="mt-1 text-[11px] leading-relaxed text-white/35">{imageCredit(image)}</p> : null}
+        {showCredit ? <p className="mt-1 text-[11px] leading-relaxed text-white/55">{imageCredit(image)}</p> : null}
       </figcaption>
     </figure>
   );

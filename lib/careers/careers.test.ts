@@ -6,6 +6,7 @@ import { FAQS } from './content';
 import { CAREER_IMAGES } from './imagery';
 import { jobPostingJsonLd, serializeJsonLd } from './jobposting';
 import { LEGACY_ROLES, SDR_MONTHLY_BASE, SDR_PROGRAM, findLegacyRole } from './legacy';
+import { levelRank, roleListings } from './listings';
 import { STAGE_META, TALENT_STAGES } from './pipeline';
 import {
   POSITIONS,
@@ -238,6 +239,27 @@ describe('SDR Placement program', () => {
     expect(SDR_PROGRAM.payNote).toMatch(/commission/);
     expect(isSalesOperatorRole(SDR_PROGRAM.slug)).toBe(true);
     for (const position of POSITIONS) expect(position.number).not.toBe(SDR_PROGRAM.number);
+  });
+});
+
+describe('role listings', () => {
+  it('lead with the SDR Placement program, then the positions, with pay only where it is set', () => {
+    const listings = roleListings(POSITIONS);
+    expect(listings.map((role) => role.key)).toEqual(['sdr-placement', ...POSITIONS.map((position) => position.slug)]);
+    expect(listings.filter((role) => role.featured).map((role) => role.key)).toEqual(['sdr-placement']);
+    expect(listings[0].pay).toContain(SDR_MONTHLY_BASE);
+    for (const role of listings.slice(1)) {
+      expect(role.pay).toBe('Not yet published');
+      expect(role.href).toBe(`/hiring/${role.key}`);
+    }
+    expect(listings[1].tags[0]).toBe('Remote');
+  });
+
+  it('ranks seniority for the level meter', () => {
+    expect(levelRank('Mid–Senior')).toBe(3);
+    expect(levelRank('Mid')).toBe(2);
+    expect(levelRank('Lead')).toBe(4);
+    expect(levelRank('No experience required')).toBe(1);
   });
 });
 

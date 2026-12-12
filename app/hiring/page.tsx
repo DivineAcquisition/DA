@@ -15,7 +15,9 @@ import {
 } from '@/lib/careers/content';
 import { OrganizationArchitecture } from './components/architecture';
 import { FaqList } from './components/faq';
-import { CareersHero, PayNotes, RolesBoard, SelectionSteps } from './components/sections';
+import { roleListings } from '@/lib/careers/listings';
+import { RolesExplorer } from './components/roles-explorer';
+import { CareersHero, FeaturedRoleCard, PayNotes, RoleCard, SelectionSteps } from './components/sections';
 import {
   CareersFooter,
   CareersHeader,
@@ -94,7 +96,18 @@ export default function HiringPage() {
 
         {/* Opportunities */}
         <Section id="opportunities" index="03" eyebrow={OPPORTUNITIES_COPY.eyebrow} headline={OPPORTUNITIES_COPY.headline} lead={OPPORTUNITIES_COPY.lead}>
-          <RolesBoard positions={positions} />
+          <RolesExplorer
+            items={roleListings(positions).map((role) => ({
+              key: role.key,
+              number: role.number,
+              department: role.department,
+              status: role.status,
+              statusLabel: role.statusLabel,
+              levelRank: role.levelRank,
+              featured: role.featured,
+              card: role.featured ? <FeaturedRoleCard role={role} /> : <RoleCard role={role} />,
+            }))}
+          />
           <PayNotes />
         </Section>
 

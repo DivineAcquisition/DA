@@ -1,12 +1,13 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, MapPin, Play } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { CAREER_IMAGES } from '@/lib/careers/imagery';
 import { HERO } from '@/lib/careers/content';
 import { SDR_PROGRAM } from '@/lib/careers/legacy';
-import { SELECTION_PROCESS, STATUS_META, formatCompensation, type Position, type RecruitmentStatus } from '@/lib/careers/positions';
-import { StatusBadge, btnPrimary, btnSecondary, btnSm, displayTitle, eyebrow, gutter, shell } from './careers-ui';
+import type { RoleListing } from '@/lib/careers/listings';
+import { SELECTION_PROCESS, STATUS_META, type Position } from '@/lib/careers/positions';
+import { GlowFrame, StatusBadge, btnPrimary, btnSecondary, btnSm, displayTitle, eyebrow, gutter, panel, shell } from './careers-ui';
 
 /* ---------------------------------------------------------------------------
  * Hero
@@ -96,7 +97,7 @@ export function CareersHero({ positions }: { positions: Position[] }) {
           </div>
           <figcaption className="mt-2 border-t border-c-line pt-3 text-[12px] leading-relaxed text-c-muted">
             {athena.caption}{' '}
-            <span className="text-white/35">
+            <span className="text-white/55">
               {athena.creator}, {athena.date}. {athena.institution}, {athena.license}.
             </span>
           </figcaption>
@@ -162,128 +163,120 @@ export function PositionCard({ position, headingLevel = 'h3' }: { position: Posi
 }
 
 /* ---------------------------------------------------------------------------
- * Roles and pay
+ * Roles: the list layout from before the redesign, on the new components
  * ------------------------------------------------------------------------- */
 
-type BoardRow = {
-  key: string;
-  number: string;
-  href: string;
-  title: string;
-  specialization: string;
-  track: string;
-  level: string;
-  engagement: string;
-  pay: string;
-  payBasis: string;
-  status: RecruitmentStatus;
-  action: string | null;
-};
-
-function boardRows(positions: Position[]): BoardRow[] {
-  return [
-    ...positions.map((position) => ({
-      key: position.slug,
-      number: position.number,
-      href: `/hiring/${position.slug}`,
-      title: position.title,
-      specialization: position.specialization,
-      track: position.department,
-      level: position.seniority,
-      engagement: position.engagement.summary,
-      pay: formatCompensation(position.compensation),
-      payBasis: position.compensation.kind === 'range' ? position.compensation.basis : 'Agreed per candidate',
-      status: position.status,
-      action: submitLabel(position),
-    })),
-    {
-      key: SDR_PROGRAM.slug,
-      number: SDR_PROGRAM.number,
-      href: SDR_PROGRAM.href,
-      title: SDR_PROGRAM.title,
-      specialization: SDR_PROGRAM.specialization,
-      track: SDR_PROGRAM.department,
-      level: SDR_PROGRAM.level,
-      engagement: SDR_PROGRAM.engagement,
-      pay: SDR_PROGRAM.pay,
-      payBasis: SDR_PROGRAM.payBasis,
-      status: 'open',
-      action: 'Apply',
-    },
-  ];
-}
-
-const boardCols = 'lg:grid-cols-[3rem_minmax(0,2.1fr)_minmax(0,1fr)_minmax(0,1.35fr)_8.5rem_9.5rem]';
-const cellLabel = 'c-mono text-[10px] uppercase tracking-[0.18em] text-c-muted lg:sr-only';
-const cellRow = 'grid grid-cols-[6rem_minmax(0,1fr)] items-baseline gap-3 lg:block';
-
-/**
- * Every role on one board, the SDR Placement program included, with pay in its
- * own column. A table on wide screens, a stack of rows on narrow ones: the
- * column header is drawn once for sight, and every cell carries its own label
- * for screen readers and for the stacked layout.
- */
-export function RolesBoard({ positions }: { positions: Position[] }) {
+/** Four bars and a label: how senior the role is. */
+function LevelMeter({ rank, label }: { rank: number; label: string }) {
   return (
-    <div className="overflow-hidden rounded-2xl border border-c-line bg-c-card shadow-[0_24px_60px_-36px_rgba(0,0,0,0.9)]">
-      <div aria-hidden className={cn('hidden gap-6 border-b border-c-line bg-c-soft/60 px-7 py-3 lg:grid', boardCols)}>
-        {['No.', 'Role', 'Track', 'Pay', 'Status', ''].map((label) => (
-          <span key={label || 'action'} className="c-mono text-[10px] uppercase tracking-[0.2em] text-c-muted">
-            {label}
-          </span>
+    <span className="flex items-center gap-2">
+      <span className="flex items-end gap-[3px]" aria-hidden>
+        {[1, 2, 3, 4].map((step) => (
+          <span key={step} style={{ height: `${5 + step * 2.5}px` }} className={cn('w-[3px] rounded-full', step <= rank ? 'bg-[#9a88fc]' : 'bg-white/15')} />
         ))}
-      </div>
-      <ul className="divide-y divide-c-line">
-        {boardRows(positions).map((row) => (
-          <li key={row.key}>
-            <article className={cn('group relative grid gap-5 px-6 py-6 transition-colors duration-200 hover:bg-c-tint/40 sm:px-7 lg:items-center lg:gap-6', boardCols)}>
-              <span className="c-mono text-[13px] text-c-violet">{row.number}</span>
-              <div>
-                <h3 className="text-[1.2rem] font-medium leading-tight tracking-tight text-c-ink">
-                  <Link href={row.href} className="outline-none after:absolute after:inset-0 after:content-[''] focus-visible:underline">
-                    {row.title}
-                  </Link>
-                </h3>
-                <p className="mt-1 text-sm text-c-violet">{row.specialization}</p>
-                <p className="mt-2 text-[13px] text-c-muted">{row.engagement}</p>
-              </div>
-              <dl className="contents">
-                <div className={cellRow}>
-                  <dt className={cellLabel}>Track</dt>
-                  <dd className="text-[14px] leading-snug text-c-ink">
-                    {row.track}
-                    <span className="block text-[13px] text-c-muted">{row.level}</span>
-                  </dd>
-                </div>
-                <div className={cellRow}>
-                  <dt className={cellLabel}>Pay</dt>
-                  <dd>
-                    <span className="block text-[15px] font-medium tracking-tight text-c-ink">{row.pay}</span>
-                    <span className="mt-0.5 block text-[13px] leading-snug text-c-muted">{row.payBasis}</span>
-                  </dd>
-                </div>
-                <div className={cn(cellRow, 'items-center')}>
-                  <dt className={cellLabel}>Status</dt>
-                  <dd>
-                    <StatusBadge status={row.status} />
-                  </dd>
-                </div>
-              </dl>
-              <div className="relative z-10 flex items-center gap-3 lg:justify-end">
-                <Link href={row.action ? `${row.href}#apply` : row.href} className={cn(btnSecondary, btnSm)}>
-                  {row.action ?? 'Read the role'}
-                  <ArrowUpRight className="size-4" aria-hidden />
-                </Link>
-              </div>
-            </article>
-          </li>
-        ))}
-      </ul>
-    </div>
+      </span>
+      <span className="text-xs text-c-muted">{label}</span>
+    </span>
   );
 }
 
-/** How pay works on each track, said once beneath the board. */
+function RoleTags({ tags }: { tags: string[] }) {
+  return (
+    <ul className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-c-muted">
+      {tags.map((tag, index) => (
+        <li key={tag} className="flex items-center gap-1.5">
+          {index === 0 ? <MapPin className="size-3.5" aria-hidden /> : <span aria-hidden className="size-1 rounded-full bg-white/25" />}
+          {tag}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** The role that leads the list: framed, with its pay up front and its walkthrough. */
+export function FeaturedRoleCard({ role }: { role: RoleListing }) {
+  return (
+    <GlowFrame className="!p-0 transition-transform duration-300 hover:-translate-y-0.5">
+      <article className="relative p-6 sm:p-7">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#9a88fc] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[color:#0b0a11]">
+            <Play className="size-3 fill-current" aria-hidden />
+            Watch first
+          </span>
+          <span className="rounded-full border border-c-line bg-c-soft px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-c-muted">
+            {role.specialization}
+          </span>
+          <StatusBadge status={role.status} />
+        </div>
+        <h3 className="mt-4 text-xl font-medium tracking-tight text-c-ink sm:text-2xl">
+          <Link href={role.href} className="outline-none after:absolute after:inset-0 after:content-[''] focus-visible:underline">
+            {role.title}
+          </Link>
+        </h3>
+        <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-c-muted">{role.summary}</p>
+        <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
+          <p className="text-sm font-semibold text-c-violet">
+            <span className="sr-only">Pay: </span>
+            {role.pay}
+          </p>
+          <RoleTags tags={role.tags} />
+          <LevelMeter rank={role.levelRank} label={role.levelLabel} />
+        </div>
+        <div className="relative z-10 mt-6 flex flex-wrap items-center gap-4">
+          <Link href={role.href} className={cn(btnPrimary, btnSm)}>
+            Watch the walkthrough
+            <ArrowRight className="size-4" aria-hidden />
+          </Link>
+          <Link href={`${role.href}#apply`} className="text-sm font-medium text-c-violet underline-offset-4 hover:text-c-ink hover:underline">
+            Apply
+          </Link>
+        </div>
+      </article>
+    </GlowFrame>
+  );
+}
+
+/** One role as a row: what it is, where, its pay, its level. The whole row opens the role. */
+export function RoleCard({ role }: { role: RoleListing }) {
+  return (
+    <article className={cn(panel, 'group relative p-5 transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-[#9a88fc]/60 sm:p-6')}>
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
+        <div className="min-w-0 flex-1">
+          <div className="mb-2 flex flex-wrap items-center gap-2.5">
+            <span className="c-mono text-[12px] text-c-violet">{role.number}</span>
+            <h3 className="text-base font-medium tracking-tight text-c-ink sm:text-[17px]">
+              <Link href={role.href} className="outline-none after:absolute after:inset-0 after:content-[''] focus-visible:underline">
+                {role.title}
+              </Link>
+            </h3>
+            <span className="rounded-full border border-c-tint-line bg-c-tint px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.1em] text-c-violet">
+              {role.department}
+            </span>
+            <StatusBadge status={role.status} />
+          </div>
+          <p className="mb-3.5 text-sm leading-relaxed text-c-muted">{role.summary}</p>
+          <RoleTags tags={role.tags} />
+        </div>
+        <div className="flex shrink-0 items-center justify-between gap-6 border-t border-c-line pt-4 sm:justify-end sm:border-t-0 sm:pt-0">
+          <div className="sm:w-40">
+            <p className="c-mono text-[10px] uppercase tracking-[0.18em] text-c-muted">Pay</p>
+            <p className="mt-1 text-sm font-medium text-c-ink">{role.pay}</p>
+            <p className="text-xs text-c-muted">{role.payBasis}</p>
+          </div>
+          <LevelMeter rank={role.levelRank} label={role.levelLabel} />
+          <span
+            aria-hidden
+            className="hidden size-9 items-center justify-center rounded-full border border-c-line bg-c-card text-c-muted transition-colors group-hover:border-[#7e67f2] group-hover:bg-[#9a88fc] group-hover:text-[color:#0b0a11] sm:flex"
+          >
+            <ArrowRight className="size-4" />
+          </span>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+/** How pay works on each track, said once beneath the list. */
 export function PayNotes() {
   return (
     <div className="mt-5 grid gap-px overflow-hidden rounded-xl border border-c-line bg-c-line md:grid-cols-2">

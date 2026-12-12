@@ -51,8 +51,11 @@ export const SDR_PROGRAM = {
   specialization: 'Sales Operator program',
   department: 'Sales',
   level: 'No experience required',
+  summary:
+    'Get trained, certified and placed inside a real business as a Sales Development Representative. You are trained before you touch a live conversation.',
   engagement: 'Remote · full-time · Eastern core hours',
   pay: `${SDR_MONTHLY_BASE} per month`,
   payBasis: 'Base, plus commission on every appointment booked',
+  payHeadline: `${SDR_MONTHLY_BASE}/mo base + commission`,
   payNote: `${SDR_MONTHLY_BASE.replace('–', ' to ')} a month base plus commission on every appointment you book, paid twice a month. You are trained and certified before you are placed.`,
 } as const;
