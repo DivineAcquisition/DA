@@ -9,7 +9,8 @@ import { captureAttribution, track } from './analytics';
  * First-party measurement for the corporate site: records the visit's source
  * once per page load, a page view per route, and clicks on any element marked
  * `data-cta`. Honors Global Privacy Control and Do Not Track (inside `track`),
- * sends no personal data, and loads no third-party pixel.
+ * sends no personal data. Apollo visitor tracking is loaded separately by
+ * `ApolloTracker` in the site layout.
  */
 export function SiteAnalytics() {
   const pathname = usePathname();

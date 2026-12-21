@@ -82,8 +82,12 @@ Set `is_published = false` to withdraw a piece.
 
 `app/site/components/analytics.ts` sends anonymous, first-party events to
 `/api/site/events` (stored in `site_event`). It honours Global Privacy
-Control and Do Not Track, sends no personal data and loads no third-party
-pixel. Calls to action are tracked by marking an element with `data-cta` and
-`data-placement`. `application_completed` fires only after the server confirms
-a stored application. Confirmed bookings are counted from booking records in
+Control and Do Not Track, and sends no personal data. Calls to action are
+tracked by marking an element with `data-cta` and `data-placement`.
+`application_completed` fires only after the server confirms a stored
+application. Confirmed bookings are counted from booking records in
 the `site_project_funnel` view, not from clicks.
+
+`app/site/components/apollo-tracker.tsx` loads the Apollo website visitor
+tracker once from the site layout, so every public page on
+`www.divineacquisition.io` (including `/discuss`) is covered.

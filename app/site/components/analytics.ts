@@ -3,8 +3,8 @@
 /*
  * First-party measurement for the company site (divineacquisition.io).
  *
- * No third-party pixel runs on the corporate site, so nothing here can double
- * count a Meta Pixel or Conversions API event fired elsewhere. Events are
+ * This first-party module does not fire a Meta Pixel or Conversions API event.
+ * Apollo visitor tracking is loaded separately by `ApolloTracker`. Events are
  * anonymous: a random per-tab session id, the page path, the event name, a few
  * non-identifying properties, and where the visit came from. Names, emails and
  * form answers are never sent through here.
