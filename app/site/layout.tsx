@@ -5,6 +5,7 @@ import { interDisplay } from '@/app/fonts/inter-display';
 import { SITE } from '@/lib/site/content';
 import { CORPORATE, HOME_HERO } from '@/lib/site/corporate';
 
+import { ApolloTracker } from './components/apollo-tracker';
 import { SiteAnalytics } from './components/site-analytics';
 
 import './site.css';
@@ -59,6 +60,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
   return (
     <div className={`${interDisplay.variable} ${geistMono.variable} da-site min-h-screen`}>
       <SiteAnalytics />
+      <ApolloTracker />
       {children}
     </div>
   );
