@@ -3,6 +3,7 @@ import 'server-only';
 import { createHash, randomUUID } from 'node:crypto';
 
 import { applicationNotifyTo } from '@/lib/acq/application-email';
+import { attributionJourneyRowsFromRequest } from '@/lib/attribution/server';
 import { logPipelineFailure } from '@/lib/acq/pipeline';
 import { greetingName, renderEmailHtml, textFooter } from '@/lib/email/layout';
 import { idempotencyKey } from '@/lib/email/policy';
@@ -165,6 +166,7 @@ export async function recordProjectApplication(
   const rows: Array<[string, string]> = [
     ...projectSummary(app, assessment, applicationId),
     ...attributionRows(attribution, page),
+    ...(await attributionJourneyRowsFromRequest()),
     ['Next step offered', next === 'book' ? 'Calendar (consultation)' : 'Personal review'],
   ];
 
