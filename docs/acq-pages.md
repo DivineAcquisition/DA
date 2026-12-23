@@ -8,7 +8,22 @@ surface) rewrites a bare path such as `/roofing` to `/acq/roofing`, and answers
 404 for any path not on its allow list. A new top-level path needs an entry
 there.
 
-## The homepage: Custom AI Engineering (since December 2026)
+## The homepage: Acquisition Assessment landing (simplified, December 2026)
+
+| | |
+|---|---|
+| URL | `acq.divineacquisition.io/` |
+| Files | `app/acq/page.tsx`, view in `app/acq/components/AssessmentLanding.tsx`, calendar in `app/acq/components/AssessmentCalendar.tsx` |
+| Copy | `lib/acq/assessment-landing.ts` |
+| Design | The company site (`app/site/site.css`): Inter Display, Geist Mono, dark violet |
+| VSL | 16:9 video under the hero text, above the booking button. Defaults to YouTube `bdBuALn7y7s` on youtube-nocookie (`lib/acq/assessment-vsl.ts`). Swap it with `NEXT_PUBLIC_ACQ_VSL_YOUTUBE_ID` (id or YouTube link) or `ACQ_VSL_EMBED_URL` (any https player URL), then redeploy |
+| Sections | Hero with VSL, three cards (what we build, the Acquisition Assessment, what comes next), the live calendar at `#book`, minimal footer |
+| Booking | HighLevel calendar `DA \| Acquisition Assessment (30 min)` (`hfI5zqJTXRxrq3hGnnDg`), embedded from `https://link.msgsndr.divineacquisition.io/widget/bookings/da-acquisition-assessment`, with a direct link underneath. Override only with `ACQ_ASSESSMENT_CALENDAR_URL` (`lib/acq/assessment-calendar.ts`); `SITE_DIAGNOSTIC_CALENDAR_URL` and `SITE_AI_PROJECT_CALENDAR_URL` do not affect it |
+| Attribution | `da_attr` first-party cookie shared across `*.divineacquisition.io` (`lib/attribution/`): first touch, last touch, ordered deduplicated YouTube video journey. The calendar iframe and fallback link carry the UTMs. Site form submissions add the journey to the HighLevel contact note |
+
+## The former homepage: Custom AI Engineering (December 2026)
+
+Replaced on `acq.divineacquisition.io/` by the simplified Assessment landing. Still served at `divineacquisition.io/ai-engineering`.
 
 | | |
 |---|---|

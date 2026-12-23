@@ -3,6 +3,7 @@ import 'server-only';
 import { createHash, randomUUID } from 'node:crypto';
 
 import { applicationNotifyTo } from '@/lib/acq/application-email';
+import { attributionJourneyRowsFromRequest } from '@/lib/attribution/server';
 import { acqCalendarEmbedSrc } from '@/lib/acq/config';
 import { logPipelineFailure } from '@/lib/acq/pipeline';
 import { renderEmailHtml, textFooter } from '@/lib/email/layout';
@@ -148,7 +149,7 @@ export async function recordAiProjectRequest(
   destinations: Destinations = LIVE_DESTINATIONS,
 ): Promise<Recorded & { inquiryId: string; bookable: boolean }> {
   const inquiryId = randomUUID();
-  const rows = aiProjectSummary(request, inquiryId);
+  const rows = [...aiProjectSummary(request, inquiryId), ...(await attributionJourneyRowsFromRequest())];
   const bookable = aiProjectBookable(request);
   const tags = [
     SOURCE_TAGS.aiProject,
@@ -197,7 +198,7 @@ export async function recordPodcastRequest(
   destinations: Destinations = LIVE_DESTINATIONS,
 ): Promise<Recorded & { inquiryId: string }> {
   const inquiryId = randomUUID();
-  const rows = podcastSummary(request, inquiryId);
+  const rows = [...podcastSummary(request, inquiryId), ...(await attributionJourneyRowsFromRequest())];
   const tags = [SOURCE_TAGS.podcast, TAGS.podcastCallRequest, ...(request.marketingConsent ? [TAGS.marketingOptIn] : [])];
   const result = await deliver(
     destinations,
@@ -240,7 +241,7 @@ export async function recordDiagnosticRequest(
   destinations: Destinations = LIVE_DESTINATIONS,
 ): Promise<Recorded & { inquiryId: string }> {
   const inquiryId = randomUUID();
-  const rows = diagnosticSummary(request, inquiryId);
+  const rows = [...diagnosticSummary(request, inquiryId), ...(await attributionJourneyRowsFromRequest())];
   const tags = [
     SOURCE_TAGS.salesOperationsDiagnostic,
     TAGS.diagnosticInquiry,
@@ -285,7 +286,7 @@ export async function recordDiscovery(
   answers: DiscoveryAnswers,
   destinations: Destinations = LIVE_DESTINATIONS,
 ): Promise<Recorded> {
-  const rows = discoverySummary(answers);
+  const rows = [...discoverySummary(answers), ...(await attributionJourneyRowsFromRequest())];
   return deliver(
     destinations,
     answers.email,

@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { Inter, Plus_Jakarta_Sans } from 'next/font/google';
 import './acq.css';
+import { AttributionCapture } from '@/app/components/attribution-capture';
+
 import { MetaPixel } from './components/MetaPixel';
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -62,6 +64,7 @@ export default function AcqLayout({ children }: { children: React.ReactNode }) {
       <link rel="preconnect" href="https://fast.wistia.com" />
       <link rel="preconnect" href="https://embed-ssl.wistia.com" />
       <MetaPixel />
+      <AttributionCapture />
       {children}
     </div>
   );
