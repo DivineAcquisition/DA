@@ -14,7 +14,8 @@ import { ButtonLink, Eyebrow, Section, SectionHeading, shell } from '@/app/site/
 import { AssessmentCalendarEmbed, AssessmentCalendarLink } from './AssessmentCalendar';
 
 /*
- * acq.divineacquisition.io homepage, simplified: a focused hero, three short
+ * acq.divineacquisition.io homepage, simplified: a focused hero with the VSL video
+ * and the booking button under it, three short
  * cards on what we do and what the Acquisition Assessment covers, the live
  * HighLevel Assessment calendar, and a minimal footer. Uses the company
  * site's design (app/site/site.css).
@@ -47,7 +48,7 @@ function Nav() {
   );
 }
 
-function Hero() {
+function Hero({ vslUrl }: { vslUrl: string }) {
   return (
     <section id="top" className="relative overflow-hidden pt-32 pb-16 sm:pt-40 sm:pb-20">
       <div aria-hidden className="pointer-events-none absolute inset-0">
@@ -73,13 +74,37 @@ function Hero() {
             {ACQ_ASSESSMENT_HERO.headline}
           </h1>
           <p className="mt-7 max-w-2xl text-lg leading-relaxed text-white/85 sm:text-xl">{ACQ_ASSESSMENT_HERO.lead}</p>
-          <div className="mt-9 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-            <ButtonLink href={ACQ_ASSESSMENT_BOOK_ANCHOR} cta="assessment_book" placement="hero">
-              {ACQ_ASSESSMENT_CTA}
-            </ButtonLink>
-          </div>
-          <p className="da-mono mt-5 text-[11px] tracking-[0.16em] text-white/50 uppercase">{ACQ_ASSESSMENT_HERO.note}</p>
         </BlurFade>
+
+        <BlurFade delay={0.2} offset={24} blur="8px" duration={0.8} className="mx-auto mt-12 max-w-4xl sm:mt-14">
+          <div className="relative">
+            <div
+              aria-hidden
+              className="absolute inset-x-6 -bottom-6 top-8 rounded-[2rem] bg-[#5a23fc]/30 blur-3xl"
+            />
+            <div className="relative overflow-hidden rounded-3xl border border-[#9a88fc]/20 bg-black p-1.5 sm:p-2">
+              <div className="relative aspect-video w-full overflow-hidden rounded-[1.25rem] bg-black">
+                <iframe
+                  id="da-acq-vsl"
+                  src={vslUrl}
+                  title="Divine Acquisition video"
+                  loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  allowFullScreen
+                  className="absolute inset-0 h-full w-full border-0"
+                />
+              </div>
+            </div>
+          </div>
+        </BlurFade>
+
+        <div className="mt-10 flex flex-col items-center text-center sm:mt-12">
+          <ButtonLink href={ACQ_ASSESSMENT_BOOK_ANCHOR} cta="assessment_book" placement="hero">
+            {ACQ_ASSESSMENT_CTA}
+          </ButtonLink>
+          <p className="da-mono mt-5 text-[11px] tracking-[0.16em] text-white/50 uppercase">{ACQ_ASSESSMENT_HERO.note}</p>
+        </div>
       </div>
     </section>
   );
@@ -168,7 +193,15 @@ function Footer() {
   );
 }
 
-export function AssessmentLanding({ calendarUrl, canonical }: { calendarUrl: string; canonical: string }) {
+export function AssessmentLanding({
+  calendarUrl,
+  vslUrl,
+  canonical,
+}: {
+  calendarUrl: string;
+  vslUrl: string;
+  canonical: string;
+}) {
   const service = {
     '@context': 'https://schema.org',
     '@type': 'Service',
@@ -183,7 +216,7 @@ export function AssessmentLanding({ calendarUrl, canonical }: { calendarUrl: str
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(service) }} />
       <Nav />
       <main>
-        <Hero />
+        <Hero vslUrl={vslUrl} />
         <WhatWeDo />
         <Book calendarUrl={calendarUrl} />
       </main>
