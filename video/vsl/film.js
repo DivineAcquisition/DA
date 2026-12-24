@@ -141,6 +141,7 @@ const mood = (o1, o2, at, d = 1) => { tl.to('.g1', { opacity: o1, duration: d, e
   tl.fromTo(board, foc(535, 305, 1.62), { ...foc(545, 315, 1.7), duration: at[1] - b - .1, ease: LIN }, b - .3);
   tl.to(board, { ...foc(960, 320, 1.08), duration: .85, ease: IO }, at[1] - .38).to(board, { ...foc(960, 540, .95), duration: .95, ease: IO }, at[2] - .4);
   // software pile-on
+  tl.fromTo(k, { scale: 1 }, { scale: 1.05, duration: z - c + .2, ease: LIN }, c);
   tl.to(board, { rotationX: 0, rotationY: 0, x: 0, y: 0, scale: .86, duration: 1.2, ease: IO }, c - .1).to(pan, { opacity: .3, duration: .8 }, c + .1);
   const J = [['Start your free trial', '$49 / month', 760, 330, -3], ['Connect 6 accounts', 'Setup required', 260, 170, 4], ['Your plan has changed', '$129 / month', 1210, 190, -5], ['Invite your team', '0 of 12 joined', 1180, 640, 3], ['Finish onboarding', 'Step 1 of 14', 250, 640, -4],
     ['Integration failed', 'Reconnect to continue', 700, 720, 5], ['Renewal in 3 days', '$199 / month', 720, 90, 2], ['New admin task', 'Assigned to you', 1330, 420, 6], ['Update your data', '318 records missing', 120, 410, -6], ['Another tool to learn', 'Watch 9 tutorials', 700, 430, -1]];
@@ -325,6 +326,9 @@ const PICK = [18, 41, 62];            // indexes into the 80
   order.forEach((t, i) => { const c = i % 16, r = Math.floor(i / 16); t._gx = GX + c * 90; t._gy = GY + r * 90;
     tl.set(t, { x: t._gx, y: t._gy, opacity: 0, scale: .6 }, im - .32);
     tl.to(t, { opacity: .5, scale: 1, duration: .6 }, im - .28 + (c + r) * .022); });
+  tl.fromTo(cam, { scale: 1, x: 0, y: 0 }, { scale: 1.07, x: 0, y: 0, duration: pay - .6 - im + .3, ease: LIN }, im - .3);
+  const pre = el(`<div class="h abs soft" style="left:0;width:1920px;top:116px;text-align:center;font-size:72px">${split('Imagine that system helped you close')}</div>`, cam);
+  say(pre, 'imagine that system helped you close', im); tl.to(pre, { opacity: 0, y: -40, duration: .28, ease: 'power2.in' }, th - .36);
   const t3 = el(`<div class="h abs" style="left:0;width:1920px;top:104px;text-align:center;font-size:92px"><span class="w">Just</span> <span class="w" style="color:#7ff0c6">3</span> <span class="w">of the 80.</span></div>`, cam);
   $$('.w', t3).forEach((w, i) => rise(w, th - .1 + i * .16));
   const pick = PICK.map(i => order[i]);
@@ -348,7 +352,7 @@ const PICK = [18, 41, 62];            // indexes into the 80
   tl.fromTo(lay, { scale: 1 }, { scale: 1, duration: .1 }, eq);
   tl.to(cam, { scale: .3, opacity: 0, filter: 'blur(14px)', duration: .6, ease: 'power3.in' }, pay - .6);
   S('riser', pay - 1.65, .8);
-  tl.to('#tag', { opacity: 1, duration: .5 }, h).to('#tag', { opacity: 0, duration: .4 }, C('We could engineer') + 10.4).to('#tag', { opacity: 1, duration: .5 }, th).to('#tag', { opacity: 0, duration: .3 }, C('That\'s how we') - .4);
+  tl.to('#tag', { opacity: 1, duration: .5 }, h).to('#tag', { opacity: 0, duration: .3 }, C('that analyzes') - .6).to('#tag', { opacity: 1, duration: .4 }, C('coordinates personalized') + .3).to('#tag', { opacity: 0, duration: .4 }, C('We could engineer') + 10.4).to('#tag', { opacity: 1, duration: .5 }, th).to('#tag', { opacity: 0, duration: .3 }, C('That\'s how we') - .4);
 }
 
 /* ───────── 7 · nobody owns it ───────── */
