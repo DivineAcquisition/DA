@@ -11,3 +11,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 ## Videos
 
 To make a video or thumbnails like the acq.divineacquisition.io VSL, follow `.claude/skills/explainer-video/SKILL.md`. The film itself is in `video/vsl`.
+
+## Backend
+
+The backend is moving from Supabase to Convex, one product at a time. Read `docs/convex/README.md` before backend work.
