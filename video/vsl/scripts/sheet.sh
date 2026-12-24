@@ -1,0 +1,3 @@
+#!/bin/bash
+# contact sheet: scripts/sheet.sh out/dir times...
+d=$1; rm -rf "$d"; node scripts/stills.mjs "$@" && ffmpeg -nostdin -v error -y -pattern_type glob -i "$d/*.jpg" -vf "scale=960:-1,tile=2x$(( ($#) / 2 )):padding=6" -frames:v 1 "$d/sheet.png"

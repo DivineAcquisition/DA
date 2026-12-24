@@ -1,0 +1,60 @@
+"""Cuts the music to picture, places effects, ducks under the voice, masters to -14 LUFS."""
+import json, re, subprocess, numpy as np
+from scipy.io import wavfile
+from scipy.ndimage import uniform_filter1d, maximum_filter1d
+SR, DUR = 48000, 120.0; N = int(SR * DUR)
+def load(f, af='anull'):
+    r = subprocess.run(['ffmpeg','-nostdin','-v','error','-i',f,'-af',af,'-f','f32le','-ac','2','-ar',str(SR),'-'],capture_output=True,check=True).stdout
+    return np.frombuffer(r, np.float32).reshape(-1, 2).copy()
+db = lambda d: 10 ** (d / 20)
+rms = lambda x: np.sqrt((x ** 2).mean())
+cues = json.load(open('sfx.json')); hits = [c[1] for c in cues if c[0] == 'impact']
+LOGO, MONEY = hits[0], hits[1]
+DIM = next(c[1] for c in cues if c[0] == 'dim')
+BAR = 2.4                                    # 100 BPM
+D1, D2, LAST = 19.5, 75.9, 128.12            # drops and final hit in the source track
+bar = lambda t: LOGO + round((t - LOGO) / .6) * .6
+dim, build = bar(DIM), bar(67.45)
+loop = LOGO - 8 * BAR
+jump = MONEY + 6.5 * BAR
+# (picture in, picture out, source in, open level dBFS, fade in, fade out)
+EDL = [(0, loop, .3 + 6 * BAR - loop, -25, .6, .3), (loop, LOGO, .3, -24, .3, .02), (LOGO, dim, D1, -21.5, .004, .5),
+       (dim, build, .3 + 26 * BAR, -26, .4, .1), (build, MONEY - 1.2, .3 + 14 * BAR, -22, .1, .12),
+       (MONEY, jump, D2, -20, .004, .05), (jump, DUR, D2 + 6.5 * BAR + 9 * BAR, -20, .05, .5)]
+m = load('audio/src/music.mp3', 'highpass=f=32,bass=g=-2.5:f=90,equalizer=f=2200:t=q:w=0.8:g=-3.5')
+mus = np.zeros((N, 2), np.float32)
+for a, b, s, lv, fi, fo in EDL:
+    i, n, k = int(a * SR), int((b - a + fo) * SR), int(s * SR); g = m[k:k + n]; n = min(len(g), N - i); g = g[:n].copy()
+    g *= db(lv) / rms(g[:int(10 * SR)])
+    e = np.ones(n); fi, fo = int(fi * SR), int(fo * SR); e[:fi] *= np.linspace(0, 1, fi) ** .5
+    if fo: e[-fo:] *= np.linspace(1, 0, fo) ** .5
+    mus[i:i + n] += g * e[:, None]
+    print('music %.2f-%.2f from %.2f' % (a, b, s))
+vo = load('out/vo.wav')[:N]; vo = np.pad(vo, ((0, N - len(vo)), (0, 0)))
+act = np.abs(vo[:, 0]) > .02; vo *= db(-18) / rms(vo[act, 0])
+env = uniform_filter1d(maximum_filter1d((np.abs(vo[:, 0]) > .012).astype(np.float32), int(.42 * SR)), int(.22 * SR))
+mus *= db(-11 * env)[:, None]
+LV = dict(whoosh=.2, click=.22, typing=.13, impact=.6, riser=.34, ticks=.12, chime=.16, pop=.13, dim=.34)
+fx = np.zeros((N, 2), np.float32); lib = {k: load(f'audio/src/{k}.mp3') for k in LV}
+for k, v in lib.items(): v /= np.abs(v).max()
+for name, t, g in cues:
+    x = lib[name]
+    if name == 'riser': t = min(h for h in hits if h > t) - 1.97
+    if name == 'whoosh': t -= .15
+    if name == 'impact': t -= .02
+    i = max(0, int(t * SR)); n = min(len(x), N - i); fx[i:i + n] += x[:n] * LV[name] * g
+fx *= db(-4 * env)[:, None]                  # effects step back under speech too
+mix = vo + mus + fx
+sp = act & (np.arange(N) > 0)
+d = lambda a, b: 20 * np.log10(rms(a) / rms(b))
+print('voice over music %.1f dB, over effects %.1f dB' % (d(vo[act], mus[act]), d(vo[act], fx[act])))
+for a, b, *_ in EDL:                          # worst case by section, speech band only
+    k = act.copy(); k[:int(a * SR)] = False; k[int(b * SR):] = False
+    print('  %6.1f-%6.1f  music %.1f  effects %.1f' % (a, b, d(vo[k], mus[k]), d(vo[k], fx[k])))
+wavfile.write('out/mix_raw.wav', SR, mix.astype(np.float32))
+ln = 'loudnorm=I=-14:TP=-1.2:LRA=9'
+p = subprocess.run(['ffmpeg','-nostdin','-i','out/mix_raw.wav','-af',ln+':print_format=json','-f','null','-'],capture_output=True,text=True).stderr
+j = json.loads(p[p.rindex('{'):])
+af = f"{ln}:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=false"
+subprocess.run(['ffmpeg','-nostdin','-v','error','-y','-i','out/mix_raw.wav','-af',af,'-ar',str(SR),'-t',str(DUR),'out/mix.wav'],check=True)
+print(re.findall(r'(I:.*LUFS|Peak:.*dBFS|LRA: .*LU)', subprocess.run(['ffmpeg','-nostdin','-i','out/mix.wav','-af','ebur128=peak=true','-f','null','-'],capture_output=True,text=True).stderr)[-4:])

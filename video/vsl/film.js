@@ -1,0 +1,547 @@
+import { cues, C, CE, tl, root, el, scene, ft, rise, split, say, out, odo, roll, count, type, cursor, icon, crestPath } from './lib.js';
+const $ = (s, p = document) => p.querySelector(s), $$ = (s, p = document) => [...p.querySelectorAll(s)];
+export const DURATION = 120;
+const sfx = [];                       // [name, time, gain] exported for the mixer
+const S = (n, t, g = 1) => sfx.push([n, +t.toFixed(3), g]);
+const LIN = 'none', IO = 'power3.inOut', IO2 = 'power2.inOut';
+
+/* ───────── ambient light ───────── */
+tl.fromTo('#bg .grid', { x: 0, y: 0 }, { x: -96, y: -96, duration: DURATION, ease: LIN }, 0);
+tl.fromTo('.g1', { y: 120, scaleX: .8 }, { y: -40, scaleX: 1.1, duration: 33, ease: 'sine.inOut' }, 0);
+const mood = (o1, o2, at, d = 1) => { tl.to('.g1', { opacity: o1, duration: d, ease: IO2 }, at); tl.to('.g2', { opacity: o2, duration: d, ease: IO2 }, at); };
+
+/* ───────── 1 · the viewer's own question ───────── */
+{
+  const cam = scene('s1', 0, 8.75);
+  const p = el(`<div class="panel" id="prompt"><div class="txt"><span class="a"></span><span class="ai" style="color:#b59aff"></span><span class="b"></span><span class="caret"></span></div><div class="send btn">${icon.up}</div></div>`, cam);
+  gsap.set(cam, { scale: 2.1, x: 640, y: 0, rotationY: -9 });
+  ft(p, { opacity: 0 }, { opacity: 1, duration: .5 }, 0.05);
+  tl.fromTo(cam, { scale: 2.1, x: 640, rotationY: -9 }, { scale: 1.12, x: 0, rotationY: 0, duration: 4.9, ease: 'power2.inOut' }, 0.1);
+  type($('.a', p), 'How do I implement ', .8, 1.35);
+  type($('.ai', p), 'AI', C('artificial'), .16);
+  type($('.b', p), ' in my business?', C('intelligence into'), 1.2);
+  for (let t = 0; t < 6; t += .5) tl.set($('.caret', p), { opacity: t % 1 ? 0 : 1 }, t > .7 && t < 4.6 ? .7 : t);
+  S('typing', .75, .5);
+  const cur = cursor(cam); gsap.set(cur, { opacity: 0 });
+  ft(cur, { opacity: 0, x: 1650, y: 860 }, { opacity: 1, x: 1522, y: 536, duration: .85, ease: IO }, 4.45);
+  tl.to(cur, { scale: .84, duration: .1, ease: 'power2.out' }, 5.34).to(cur, { scale: 1, duration: .2 }, 5.46);
+  tl.to($('.send', p), { scale: .88, duration: .1, ease: 'power2.out' }, 5.34).to($('.send', p), { scale: 1, duration: .35 }, 5.46);
+  S('click', 5.34, .8);
+  tl.to(cur, { opacity: 0, duration: .25 }, 5.7);
+  // the prompt lifts, the answer is three more questions
+  tl.to(p, { y: -300, scale: .74, duration: 1, ease: IO }, 5.62);
+  const t = C('But there are');
+  const h = el(`<div class="h abs" style="left:0;width:1920px;top:470px;text-align:center;font-size:104px">${split('A few questions first.')}</div>`, cam);
+  $$('.w', h).forEach((w, i) => rise(w, C('few questions') + i * .15 - .1));
+  const sk = el('<div class="abs" style="left:0;top:700px;width:1920px;height:300px"></div>', cam);
+  for (let i = 0; i < 3; i++) {
+    const c = el(`<div class="panel" style="left:${280 + i * 470}px;top:0;width:420px;height:210px"><div class="bar" style="left:36px;top:44px;width:250px;height:22px;background:#2f2845"></div><div class="bar" style="left:36px;top:86px;width:170px;height:22px;background:#262036"></div><div class="abs" style="right:36px;bottom:26px;font-size:76px;font-weight:560;color:#6f55d9">?</div></div>`, sk);
+    rise(c, C('questions you') + .1 + i * .16, { y: 90 }); S('pop', C('questions you') + .12 + i * .16, .45);
+  }
+  tl.to(cam, { scale: 1.2, duration: 3.2, ease: 'sine.in' }, 5.6);
+  out(cam, 7.93, { d: .34 });
+}
+
+/* ───────── 2 · where, how much, what return ───────── */
+{
+  const a = C('Where does AI'), b = C('How much is it'), c = C('what kind of return'), end = C('Because at the end');
+  const cam = scene('s2', a - .45, end + .05);
+  const world = el('<div class="abs" style="left:0;top:0;width:5000px;height:1080px;transform-style:preserve-3d"></div>', cam);
+  const X = [340, 1760, 3180];
+  // card 1: departments under a scan
+  const q1 = el(`<div class="panel q" style="left:${X[0]}px"><div class="qt h">${split('Where does it make sense?')}</div></div>`, world);
+  const D = ['Sales', 'Estimating', 'Scheduling', 'Hiring', 'Support', 'Billing', 'Marketing', 'Field work'];
+  D.forEach((d, i) => {
+    const n = el(`<div class="dept" style="left:${64 + (i % 4) * 284}px;top:${250 + (i / 4 | 0) * 210}px;height:180px">${d}</div>`, q1);
+    rise(n, a - .15 + i * .045, { y: 50 });
+    const hit = a + .55 + (i % 4) * .3 + (i / 4 | 0) * .12;
+    tl.to(n, { backgroundColor: '#4a27c9', color: '#fff', duration: .12, ease: 'none' }, hit).to(n, { backgroundColor: '#1c1828', color: '#aaa4c4', duration: .6, ease: 'power1.out' }, hit + .22);
+  });
+  // card 2: a price that never settles
+  const q2 = el(`<div class="panel q" style="left:${X[1]}px"><div class="qt h">${split('How much will it cost?')}</div><div class="abs h" style="left:0;width:100%;top:290px;text-align:center;font-size:270px;font-variant-numeric:tabular-nums">$<span class="n"></span></div><div class="abs" style="left:64px;right:64px;top:640px;height:14px;border-radius:7px;background:#262036"><div class="k abs" style="top:-15px;left:0;width:44px;height:44px;border-radius:50%;background:#9a88fc"></div></div></div>`, world);
+  const o = { t: 0 }, n2 = $('.n', q2);
+  tl.fromTo(o, { t: 0 }, { t: 1, duration: 2.6, ease: 'none', onUpdate: () => {
+    const f = Math.floor(o.t * 44), r = k => { const v = Math.sin((f + 1) * 91.7 + k * 47.3) * 43758.5; return Math.floor((v - Math.floor(v)) * 10); };
+    n2.textContent = o.t > .8 ? '??,???' : `${r(1) || 4}${r(2)},${r(3)}${r(4)}${r(5)}`;
+  } }, b - .35);
+  tl.fromTo($('.k', q2), { x: 120 }, { x: 860, duration: .7, ease: IO }, b - .2).to($('.k', q2), { x: 330, duration: .6, ease: IO }, b + .5).to($('.k', q2), { x: 620, duration: .7, ease: IO }, b + 1.05);
+  S('ticks', b - .3, .35);
+  // card 3: a forecast with a very wide cone
+  const q3 = el(`<div class="panel q" style="left:${X[2]}px"><div class="qt h">${split('What return can I expect?')}</div>
+   <svg class="abs" style="left:64px;top:200px" width="1112" height="500" viewBox="0 0 1112 500">
+   <defs><linearGradient id="cone" x1="0" x2="1"><stop offset="0" stop-color="#5a23fc" stop-opacity=".7"/><stop offset="1" stop-color="#9a88fc" stop-opacity=".16"/></linearGradient><clipPath id="cc"><rect class="cr" x="0" y="-20" width="0" height="560"/></clipPath></defs>
+   ${[0, 1, 2, 3].map(i => `<line x1="0" x2="1112" y1="${60 + i * 130}" y2="${60 + i * 130}" stroke="rgba(154,136,252,.14)" stroke-width="2"/>`).join('')}
+   <g clip-path="url(#cc)"><path d="M380 330 C560 300 800 150 1000 40 L1000 440 C800 420 560 380 380 330Z" fill="url(#cone)"/><path d="M380 330 C560 310 800 260 1000 235" stroke="#c3b6fe" stroke-width="5" stroke-dasharray="4 18" stroke-linecap="round" fill="none"/></g>
+   <path class="past" pathLength="1" d="M0 380 C70 372 120 350 180 356 S300 340 380 330" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="1 1"/>
+   <circle class="now" cx="380" cy="330" r="15" fill="#fff"/><text class="qm" x="1026" y="282" fill="#fff" font-size="150" font-weight="560" font-family="ID">?</text></svg></div>`, world);
+  gsap.set([$('.now', q3), $('.qm', q3)], { opacity: 0 });
+  const mi = C('And more importantly');
+  ft($('.past', q3), { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1, ease: 'power2.out' }, mi + .55);
+  ft($('.now', q3), { opacity: 0, scale: 0, transformOrigin: '50% 50%' }, { opacity: 1, scale: 1, duration: .5, ease: 'back.out(2)' }, mi + 1.2);
+  ft($('.cr', q3), { attr: { width: 0 } }, { attr: { width: 1112 }, duration: 2, ease: 'power2.inOut' }, C('return can') - .1);
+  ft($('.qm', q3), { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .7 }, C('reasonably expect'));
+  // camera moves card to card
+  const cx = i => -X[i];
+  tl.fromTo(world, { x: cx(0) + 340 }, { x: cx(1) + 340, duration: .95, ease: IO }, b - .62);
+  tl.to(world, { x: cx(2) + 340, duration: 1, ease: IO }, mi - .55);
+  tl.fromTo(cam, { scale: .8, opacity: 0, rotationX: 10 }, { scale: 1, opacity: 1, rotationX: 0, duration: .9 }, a - .45);
+  tl.to(cam, { scale: 1.1, duration: c + 4 - a, ease: 'sine.inOut' }, a + .5);
+  [[q1, 0], [q2, 1], [q3, 2]].forEach(([q, i]) => {
+    const t0 = [a - .4, b - .62, mi - .55][i];
+    if (i) tl.fromTo(q, { rotationY: -24, opacity: .3 }, { rotationY: 0, opacity: 1, duration: 1.05, ease: IO }, t0);
+    if (i < 2) tl.fromTo(q, { rotationY: 0, opacity: 1 }, { rotationY: 24, opacity: .3, duration: 1, ease: IO }, [b - .62, mi - .55][i]);
+  });
+  S('whoosh', a - .7, .5); S('whoosh', b - .85, .45); S('whoosh', mi - .8, .45);
+  out(cam, end - .4);
+}
+
+/* ───────── 3 · you're running a business ───────── */
+{
+  const a = C('Because at the end'), b = C('You have employees'), c = C('The last thing'), z = C('And that\'s precisely');
+  const cam = scene('s3', a - .1, b - .05);
+  const l1 = el(`<div class="h abs soft" style="left:0;width:1920px;top:330px;text-align:center;font-size:64px">${split('At the end of the day,')}</div>`, cam);
+  say(l1, 'at the end of the day,', a);
+  const l2 = el(`<div class="h abs" style="left:0;width:1920px;top:430px;text-align:center;font-size:176px">${split("you’re running")}<br>${split('a business.')}</div>`, cam);
+  say(l2, "you're running a business.", a, { y: 90 });
+  tl.fromTo(cam, { scale: 1 }, { scale: 1.09, duration: b - a, ease: LIN }, a - .1);
+  out(cam, b - .5);
+  mood(.55, .8, a - .3);
+
+  // the operation: four things already competing for attention
+  const k = scene('s4', b - .3, z + 2.2);
+  const board = el('<div class="abs" style="left:0;top:0;width:1920px;height:1080px;transform-style:preserve-3d"></div>', k);
+  const P = [[130, 90], [980, 90], [130, 560], [980, 560]], W = 810, H = 430;
+  const T = ['Employees to manage', 'Customers to acquire', 'Overhead to cover', 'Margins to protect'];
+  const at = [C('employees to'), C('customers to acquire'), C('overhead to'), C('profit margins')];
+  const pan = P.map(([x, y], i) => el(`<div class="panel" style="left:${x}px;top:${y}px;width:${W}px;height:${H}px"><div class="abs pt" style="left:44px;top:36px">${T[i]}</div></div>`, board));
+  // team schedule
+  [['MR', '#7c5cff', 90, 330, 470, 200], ['JT', '#3f8f7a', 0, 250, 300, 330], ['AK', '#a8653a', 160, 420, 0, 0], ['DS', '#7a4a8f', 40, 180, 270, 260]].forEach(([n, col, x1, w1, x2, w2], i) => {
+    const r = el(`<div class="abs" style="left:44px;top:${122 + i * 72}px;width:720px;height:56px"><div class="av" style="width:54px;height:54px;font-size:22px;background:${col}">${n}</div></div>`, pan[0]);
+    [[x1, w1, .85], [x2, w2, .45]].forEach(([x, w, op], j) => { if (!w) return; const q = el(`<div class="bar" style="left:${84 + x * .92}px;top:5px;width:${w * .92}px;height:44px;border-radius:12px;background:#5a3fd6;opacity:${op}"></div>`, r);
+      ft(q, { scaleX: 0, transformOrigin: '0 50%' }, { scaleX: 1, duration: .8 }, at[0] + .05 + i * .06 + j * .12); });
+  });
+  // customers
+  [.35, .5, .42, .64, .58, .78, .7, .94].forEach((v, i) => { const q = el(`<div class="bar" style="left:${48 + i * 91}px;bottom:44px;width:66px;height:${v * 260}px;border-radius:12px 12px 4px 4px;background:${i === 7 ? 'linear-gradient(180deg,#a792ff,#5a23fc)' : '#3a2f63'}"></div>`, pan[1]);
+    ft(q, { scaleY: 0, transformOrigin: '50% 100%' }, { scaleY: 1, duration: .8 }, at[1] + .02 + i * .045); });
+  // overhead
+  ['Payroll', 'Insurance', 'Vehicles', 'Software'].forEach((n, i) => { const r = el(`<div class="abs" style="left:44px;top:${124 + i * 70}px;width:722px;height:60px;border-bottom:1.5px solid rgba(154,136,252,.14);font-size:30px;color:#d9d3ee">${n}<div class="bar" style="right:0;top:12px;width:${[340, 190, 240, 280][i]}px;height:20px;background:${i === 3 ? '#f0b45c' : '#5b4a94'}"></div></div>`, pan[2]);
+    rise(r, at[2] + i * .07, { y: 20, d: .6 }); });
+  // margin
+  { const s = el(`<svg class="abs" style="left:44px;top:120px" width="722" height="270" viewBox="0 0 722 270"><path d="M0 70 C120 60 200 96 300 90 S520 140 722 150 L722 270 L0 270Z" fill="rgba(248,113,113,.10)"/><path class="m" pathLength="1" stroke-dasharray="1 1" d="M0 70 C120 60 200 96 300 90 S520 140 722 150" fill="none" stroke="#f87171" stroke-width="7" stroke-linecap="round"/><path d="M0 206H722" stroke="#aaa4c4" stroke-width="3" stroke-dasharray="4 14" stroke-linecap="round"/></svg>`, pan[3]);
+    ft($('.m', s), { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.1, ease: 'power2.out' }, at[3] + .05); }
+  pan.forEach((p, i) => {
+    gsap.set(p, { opacity: 0 });
+    tl.fromTo(p, { opacity: 0, z: -500, y: 120 }, { opacity: 1, z: 0, y: 0, duration: 1 }, at[i] - .22);
+    S('pop', at[i] - .1, .6);
+    if (i < 3) tl.to(p, { opacity: .5, duration: .5, ease: IO2 }, at[i + 1] - .2);
+  });
+  tl.to(pan, { opacity: 1, duration: .5 }, at[3] + .8);
+  const foc = (x, y, s) => ({ x: (960 - x) * s, y: (540 - y) * s, scale: s });
+  tl.fromTo(board, { rotationX: 12, rotationY: -12 }, { rotationX: 5, rotationY: 5, duration: c - b + .4, ease: 'sine.inOut' }, b - .3);
+  tl.fromTo(board, foc(535, 305, 1.62), { ...foc(545, 315, 1.7), duration: at[1] - b - .1, ease: LIN }, b - .3);
+  tl.to(board, { ...foc(960, 320, 1.08), duration: .85, ease: IO }, at[1] - .38).to(board, { ...foc(960, 540, .95), duration: .95, ease: IO }, at[2] - .4);
+  // software pile-on
+  tl.to(board, { rotationX: 0, rotationY: 0, x: 0, y: 0, scale: .86, duration: 1.2, ease: IO }, c - .1).to(pan, { opacity: .3, duration: .8 }, c + .1);
+  const J = [['Start your free trial', '$49 / month', 760, 330, -3], ['Connect 6 accounts', 'Setup required', 260, 170, 4], ['Your plan has changed', '$129 / month', 1210, 190, -5], ['Invite your team', '0 of 12 joined', 1180, 640, 3], ['Finish onboarding', 'Step 1 of 14', 250, 640, -4],
+    ['Integration failed', 'Reconnect to continue', 700, 720, 5], ['Renewal in 3 days', '$199 / month', 720, 90, 2], ['New admin task', 'Assigned to you', 1330, 420, 6], ['Update your data', '318 records missing', 120, 410, -6], ['Another tool to learn', 'Watch 9 tutorials', 700, 430, -1]];
+  const t0 = C('another software') - .1, t1 = CE('for your team.');
+  const cards = J.map(([h, s, x, y, r], i) => {
+    const hot = /\$/.test(s), fail = /failed/.test(h);
+    const q = el(`<div class="panel" style="left:${x}px;top:${y}px;width:500px;height:216px;background:#221c33"><div class="abs" style="left:36px;top:34px;width:44px;height:44px;border-radius:12px;background:${['#f0b45c', '#5fa8d3', '#f87171', '#52d6a4', '#c77dff'][i % 5]}"></div><div class="abs" style="left:98px;top:36px;font-size:34px;font-weight:560;letter-spacing:-.025em">${h}</div><div class="abs" style="left:36px;top:118px;font-size:${hot ? 46 : 32}px;font-weight:${hot ? 560 : 450};color:${fail ? '#f87171' : hot ? '#fff' : '#aaa4c4'}">${s}</div></div>`, k);
+    const tt = t0 + (t1 - t0 - .35) * Math.pow(i / 9, .82);
+    gsap.set(q, { opacity: 0 });
+    tl.fromTo(q, { opacity: 0, scale: 1.5, rotation: r * 2.2, y: -60 }, { opacity: 1, scale: 1, rotation: r, y: 0, duration: .55, ease: 'back.out(1.5)' }, tt);
+    S('pop', tt + .05, .5 + i * .05); return [q, x + 250, y + 108];
+  });
+  tl.fromTo(k, { x: 0 }, { x: 0, keyframes: { x: [0, -5, 6, -7, 7, -8, 8, 0] }, duration: 1.5, ease: LIN }, t1 - 1.5);
+  // everything is drawn into one point
+  S('riser', z + .05, .9);
+  cards.forEach(([q, x, y], i) => tl.to(q, { x: 960 - x, y: 540 - y, scale: 0, rotation: '+=140', duration: 1.15 - i * .04, ease: 'power4.in' }, z + .1 + i * .05));
+  tl.to(board, { scale: 0, rotation: -30, duration: 1.3, ease: 'power4.in' }, z + .1);
+  mood(.1, .1, z, 1.2);
+}
+
+/* ───────── 4 · the turn: star, logo ───────── */
+const HIT = CE('we come in.') + .22;
+{
+  const z = C('And that\'s precisely'), a = C('At Divine'), b = C('that helps businesses'), end = C('We begin by');
+  const cam = scene('s5', z - .1, end + .1);
+  const star = 'M0 -100 C10 -26 26 -10 72 0 C26 10 12 40 0 150 C-12 40 -26 10 -72 0 C-26 -10 -10 -26 0 -100Z';
+  const st = el(`<svg class="abs" style="left:960px;top:540px" width="1" height="1"><g class="s"><path d="${star}" fill="#fff"/></g></svg>`, cam);
+  gsap.set($('.s', st), { scale: 0, transformOrigin: '0 0' });
+  tl.fromTo($('.s', st), { scale: 0, rotation: -90 }, { scale: .9, rotation: 0, duration: 1.1, ease: 'power3.out', svgOrigin: '0 0' }, z + 1.15);
+  tl.to($('.s', st), { scale: .35, duration: .3, ease: 'power2.in', svgOrigin: '0 0' }, HIT - .3).to($('.s', st), { scale: 24, opacity: 0, duration: .7, ease: 'power3.in', svgOrigin: '0 0' }, HIT);
+  tl.fromTo('#flood', { clipPath: 'circle(0px at 50% 50%)' }, { clipPath: 'circle(1200px at 50% 50%)', duration: .75, ease: 'power3.out' }, HIT + .02);
+  S('impact', HIT, 1);
+  // logo sits above the flood
+  const o = el('<div class="abs" id="logo" style="inset:0;visibility:hidden;perspective:2200px"><div class="cam"></div></div>', $('#over')), lc = o.firstElementChild;
+  tl.set(o, { visibility: 'visible' }, HIT).set(o, { visibility: 'hidden' }, b + .2);
+  const lock = el(`<div class="abs" style="left:0;top:0;width:1920px;height:1080px"></div>`, lc);
+  const cr = el(`<svg class="abs" style="left:790px;top:230px" width="340" height="457" viewBox="0 0 620 833"><path class="ln" pathLength="1" d="${crestPath}" fill="none" stroke="#fff" stroke-width="7" stroke-dasharray="1 1"/><path class="fl" fill="#fff" fill-rule="evenodd" d="${crestPath}"/></svg>`, lock);
+  gsap.set($('.fl', cr), { opacity: 0 });
+  ft($('.ln', cr), { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.05, ease: 'power2.inOut' }, HIT + .08);
+  ft($('.fl', cr), { opacity: 0 }, { opacity: 1, duration: .5, ease: 'power2.out' }, HIT + .75);
+  const wm = el('<div class="abs" style="left:560px;top:742px;width:800px;height:138px;overflow:hidden"><img src="assets/wordmark.png" style="width:800px"></div>', lock);
+  gsap.set(wm, { opacity: 0 });
+  ft(wm, { opacity: 0, y: 60, filter: 'blur(12px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 1 }, a - .02);
+  tl.fromTo(lock, { scale: 1.12 }, { scale: 1, duration: 2.2, ease: 'expo.out' }, HIT);
+  const f = C('we\'re an AI', a);
+  tl.to(lock, { scale: .42, y: -330, duration: 1, ease: IO }, f - .3);
+  const who = el(`<div class="h abs" style="left:0;width:1920px;top:400px;text-align:center;font-size:150px">${split('AI engineering')}<br><span style="opacity:.78">${split('and management')}<br>${split('consulting')}</span></div>`, lc);
+  say(who, 'AI engineering and management consulting', a, { y: 80 });
+  tl.fromTo(lc, { scale: 1 }, { scale: 1.05, duration: b - HIT, ease: LIN }, HIT);
+  tl.to(lc, { opacity: 0, y: -120, filter: 'blur(10px)', duration: .45, ease: 'power2.in' }, b - .4);
+  tl.fromTo('#flood', { clipPath: 'inset(0% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 100% 0%)', duration: .85, ease: IO, immediateRender: false }, b - .3);
+  S('whoosh', b - .5, .6);
+  mood(1, 1, b - .3, .6);
+  // identify, then capitalize
+  const g = el('<div class="abs" style="inset:0"></div>', cam);
+  gsap.set(g, { opacity: 0 }); tl.set(g, { opacity: 1 }, HIT + .6);
+  const base = 'M150 800 C420 770 520 790 760 750 S1280 730 1770 690', up = 'M150 800 C420 770 520 760 700 660 S1000 560 1160 440 S1500 260 1770 190';
+  const svg = el(`<svg class="abs" style="left:0;top:0" width="1920" height="1080"><defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7446ff" stop-opacity=".6"/><stop offset="1" stop-color="#5a23fc" stop-opacity="0"/></linearGradient><linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#6a46f0"/><stop offset="1" stop-color="#fff"/></linearGradient><clipPath id="gc"><rect class="gr" x="0" y="0" width="0" height="1080"/></clipPath></defs>
+    ${[0, 1, 2, 3].map(i => `<line x1="150" x2="1770" y1="${350 + i * 190}" y2="${350 + i * 190}" stroke="rgba(154,136,252,.12)" stroke-width="2"/>`).join('')}
+    <path class="bs" pathLength="1" stroke-dasharray="1 1" d="${base}" fill="none" stroke="#8d86a8" stroke-width="6" stroke-linecap="round"/>
+    <g clip-path="url(#gc)"><path d="${up} L1770 920 L150 920Z" fill="url(#ga)"/><path d="${up}" fill="none" stroke="url(#gl)" stroke-width="11" stroke-linecap="round"/></g>
+    ${[[700, 660], [1160, 440], [1500, 283]].map(([x, y]) => `<g class="op" transform="translate(${x} ${y})"><circle r="46" fill="rgba(154,136,252,.2)"/><circle r="17" fill="#fff"/></g>`).join('')}</svg>`, g);
+  const gt = el(`<div class="h abs" style="left:150px;top:120px;font-size:104px">${split('Identify the opportunity.')}</div>`, g), gt2 = el(`<div class="h abs" style="left:150px;top:120px;font-size:104px">${split('Then capitalize on it.')}</div>`, g);
+  ft($('.bs', svg), { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.4, ease: 'power2.inOut' }, b - .1);
+  const id = C('identify and capitalize'), ca = C('capitalize on');
+  $$('.w', gt).forEach((w, i) => rise(w, id - .12 + i * .1, { d: .7 }));
+  tl.to(gt, { opacity: 0, y: -50, filter: 'blur(8px)', duration: .3, ease: 'power2.in' }, ca + .1);
+  $$('.w', gt2).forEach((w, i) => rise(w, ca + .32 + i * .1, { d: .7 }));
+  const yOn = (p, x) => { let a = 0, b = p.getTotalLength(); for (let k = 0; k < 30; k++) { const m = (a + b) / 2; p.getPointAtLength(m).x < x ? a = m : b = m; } return p.getPointAtLength(a).y; };
+  $$('.op', svg).forEach((n, i) => {
+    gsap.set(n, { opacity: 0 });
+    const x = [700, 1160, 1500][i], y = [660, 440, 283][i], dy = yOn($('.bs', svg), x) - y;
+    tl.fromTo(n, { opacity: 0, x, y: y + dy, scale: 0 }, { opacity: 1, x, y: y + dy, scale: 1, duration: .6, ease: 'back.out(2.2)' }, id + .1 + i * .16);
+    tl.to(n, { y, duration: 1.3, ease: IO }, ca + .1 + i * .16); S('pop', id + .12 + i * .16, .5);
+  });
+  ft($('.gr', svg), { attr: { width: 0 } }, { attr: { width: 1920 }, duration: 2.1, ease: 'power2.inOut' }, ca + .15);
+  tl.fromTo(g, { scale: 1, transformOrigin: '50% 45%' }, { scale: 1.05, duration: end - b, ease: 'sine.inOut' }, b);
+  out(cam, end - .4);
+}
+
+/* ───────── 5 · the economics, as a driver tree ───────── */
+{
+  const a = C('We begin by'), q1 = C('How much does it cost you'), q2 = C('How many sales'), q3 = C('How much are you spending'), end = C('Let\'s say your');
+  const cam = scene('s6', a - .3, end + .05);
+  const w = el('<div class="abs" style="left:0;top:0;width:1920px;height:1080px;transform-origin:0 0"></div>', cam);
+  const NX = [-520, 960, 2440], NY = 1190;
+  const svg = el(`<svg class="abs" style="left:0;top:0" width="1920" height="1080">${NX.map(x => `<path class="ln" pathLength="1" stroke-dasharray="1 1" d="M960 560 C960 800 ${x} 720 ${x} ${NY}" fill="none" stroke="#7a5cf5" stroke-width="7"/>`).join('')}</svg>`, w);
+  const rootN = el(`<div class="panel" style="left:510px;top:330px;width:900px;height:250px;background:linear-gradient(180deg,#2a2147,#1a1529)"><div class="h abs" style="width:100%;text-align:center;top:64px;font-size:108px">Your economics</div></div>`, w);
+  rise(rootN, C('economics of') - .5, { y: 80 });
+  const lead = el(`<div class="h abs soft" style="left:0;width:1920px;top:210px;text-align:center;font-size:64px">${split('We begin by understanding')}</div>`, w);
+  say(lead, 'We begin by understanding', a);
+  $$('.ln', svg).forEach((l, i) => ft(l, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.1, ease: IO }, C('of your business.', a) - .15 + i * .07));
+  const mk = (i, title) => { const p = el(`<div class="panel" style="left:${NX[i] - 640}px;top:${NY}px;width:1280px;height:760px"><div class="h abs" style="left:64px;top:56px;font-size:68px">${title}</div></div>`, w); return p; };
+  // acquisition cost equation
+  const p1 = mk(0, 'Cost to acquire a customer');
+  const box = (x, y, wd, t, s) => `<div class="abs bx" style="left:${x}px;top:${y}px;width:${wd}px;height:150px;border-radius:24px;background:#241e36;display:flex;align-items:center;justify-content:center;font-size:42px;font-weight:540;letter-spacing:-.025em;${s || ''}">${t}</div>`;
+  p1.insertAdjacentHTML('beforeend', box(64, 230, 330, 'Ad spend') + `<div class="abs bx soft" style="left:416px;top:270px;font-size:56px">+</div>` + box(470, 230, 330, 'Sales time') + `<div class="abs bx" style="left:64px;top:418px;width:736px;height:6px;border-radius:3px;background:#9a88fc"></div>` + box(64, 462, 736, 'New customers') + `<div class="abs bx soft" style="left:838px;top:382px;font-size:72px">=</div>` + box(920, 300, 296, '$?', 'height:242px;top:300px;font-size:150px;font-weight:560;background:linear-gradient(180deg,#7446ff,#5a23fc)'));
+  $$('.bx', p1).forEach((n, i) => rise(n, q1 - .05 + i * .16, { y: 40, d: .7 }));
+  // leak
+  const p2 = mk(1, 'Opportunities going unconverted');
+  const F = [['Leads', 1152], ['Quoted', 860], ['Followed up', 470], ['Won', 230]];
+  F.forEach(([n, wd], i) => { const y = 200 + i * 132;
+    const r = el(`<div class="abs" style="left:64px;top:${y}px;width:1152px;height:108px"><div class="lk abs" style="left:0;top:0;height:108px;width:${i ? F[i - 1][1] : 0}px;border-radius:20px;background:repeating-linear-gradient(115deg,rgba(248,113,113,.36) 0 10px,rgba(248,113,113,.12) 10px 22px)"></div><div class="fb abs" style="left:0;top:0;height:108px;width:${wd}px;border-radius:20px;background:linear-gradient(90deg,#5a23fc,#7c55ff)"></div><div class="abs" style="left:32px;top:30px;font-size:38px;font-weight:560;white-space:nowrap">${n}</div></div>`, p2);
+    ft($('.fb', r), { scaleX: 0, transformOrigin: '0 50%' }, { scaleX: 1, duration: .8 }, q2 - .1 + i * .13);
+    gsap.set($('.lk', r), { opacity: 0 }); ft($('.lk', r), { opacity: 0 }, { opacity: 1, duration: .5, ease: 'power2.out' }, C('unconverted') - .25 + i * .1); });
+  // manual process cost
+  const p3 = mk(2, 'Spend on manual process');
+  [['Re-entering job details', 1000], ['Chasing paperwork', 760], ['Building the schedule', 880], ['Writing follow-ups', 620]].forEach(([n, wd], i) => {
+    const r = el(`<div class="abs" style="left:64px;top:${196 + i * 134}px;width:1152px;height:120px"><div class="abs" style="font-size:38px;font-weight:520">${n}</div><div class="abs" style="left:0;top:62px;width:1152px;height:30px;border-radius:15px;background:#262036"></div><div class="f1 abs" style="left:0;top:62px;width:${wd}px;height:30px;border-radius:15px;background:#f0b45c"></div></div>`, p3);
+    ft($('.f1', r), { width: 0 }, { width: wd, duration: 1, ease: 'expo.out' }, q3 - .1 + i * .1);
+    tl.to($('.f1', r), { width: wd * .3, backgroundColor: '#52d6a4', duration: 1, ease: IO }, C('handled more') - .15 + i * .07); });
+  // camera through the tree
+  const view = (x, y, s) => ({ x: 960 - x * s, y: 540 - y * s, scale: s });
+  const pv = i => view(NX[i], NY + 380, 1.12);
+  tl.fromTo(w, view(960, 470, .82), { ...view(960, 480, .95), duration: q1 - a, ease: 'sine.out' }, a - .3);
+  tl.to(w, { ...pv(0), duration: 1.05, ease: IO }, q1 - .62);
+  tl.to(w, { ...pv(1), duration: 1.05, ease: IO }, q2 - .68);
+  tl.to(w, { ...pv(2), duration: 1.05, ease: IO }, q3 - .68);
+  tl.to(w, { ...view(NX[2], NY + 380, 1.2), duration: 2.6, ease: 'sine.inOut' }, q3 + .45);
+  tl.fromTo(cam, { opacity: 0 }, { opacity: 1, duration: .5, ease: 'power2.out' }, a - .3);
+  [q1, q2, q3].forEach(q => S('whoosh', q - .85, .45));
+  out(cam, end - .4);
+}
+
+/* ───────── 6 · one hundred estimates ───────── */
+const WIN = new Set([3, 8, 12, 17, 21, 26, 30, 34, 39, 45, 47, 52, 58, 63, 66, 71, 77, 84, 90, 95]);
+const PICK = [18, 41, 62];            // indexes into the 80
+{
+  const a = C('Let\'s say your'), h = C('100 estimates'), tw = C('only 20'), pc = C('paying customers'), q = C('What happens to'), who = C('Who\'s following');
+  const im = C('Now, imagine'), th = C('just three'), ge = C('with each generating'), two = C('$2,000'), pay = C('That\'s a potential');
+  const cam = scene('s7', a - .3, who + .1);
+  tl.set('#s7', { visibility: 'visible' }, im - .3).set('#s7', { visibility: 'hidden' }, pay + .3);
+  const tiles = [];
+  const lay = el('<div class="abs" style="inset:0"></div>', cam);
+  for (let i = 0; i < 100; i++) {
+    const r = Math.floor(i / 10), c = i % 10, x = 150 + c * 90, y = 94 + r * 90;
+    const t = el(`<div class="tile"><i></i><i></i><i></i><b>${icon.check}</b><em>${icon.check.replace('#fff', '#0b3324')}</em></div>`, lay);
+    t._x = x; t._y = y; tiles.push(t); gsap.set(t, { x, y, opacity: 0 });
+    const tt = a + .1 + (c + r) * (h + .1 - a) / 18;
+    tl.fromTo(t, { x, y: y + 60, scale: .3, opacity: 0 }, { x, y, scale: 1, opacity: 1, duration: .7, ease: 'back.out(1.4)' }, tt);
+  }
+  S('ticks', h - 1.3, .6);
+  const side = el('<div class="abs" style="left:1150px;top:0;width:700px;height:1080px"></div>', cam);
+  const s1 = el('<div class="abs" style="left:0;top:270px;width:720px"><div class="h" style="font-size:230px;font-variant-numeric:tabular-nums"><span class="n">0</span></div><div class="h soft" style="font-size:58px;margin-top:8px">estimates every month</div></div>', side);
+  rise(s1, a + .1); count($('.n', s1), 0, 100, a + .15, h + .55 - a, v => Math.round(v), 'power1.inOut');
+  const s2 = el('<div class="abs" style="left:0;top:640px;width:720px"><div class="h" style="font-size:230px;color:#a48bff"><span class="n">0</span></div><div class="h soft" style="font-size:58px;margin-top:8px">become customers</div></div>', side);
+  rise(s2, tw - .1); count($('.n', s2), 0, 20, tw, .9);
+  tl.to(s1, { y: -130, duration: .9, ease: IO }, tw - .35); tl.to(s2, { y: -40, duration: .1 }, tw + 3);
+  let wi = 0; const eighty = [];
+  tiles.forEach((t, i) => {
+    if (WIN.has(i)) { const tt = tw + .05 + wi++ * .045; ft($('b', t), { opacity: 0 }, { opacity: 1, duration: .3, ease: 'power2.out' }, tt); tl.fromTo(t, { scale: 1 }, { keyframes: { scale: [1, 1.18, 1] }, duration: .5, ease: IO2 }, tt); }
+    else eighty.push(t);
+  });
+  S('chime', tw + .1, .45);
+  // the twenty leave, the lights drop, the rest become the number
+  tl.to(eighty, { opacity: .42, duration: .8, ease: IO2 }, pc);
+  S('dim', CE('paying customers.') - .1, .9);
+  mood(.18, .25, CE('paying customers.') - .1, 1.1);
+  tl.to(side, { opacity: 0, x: 60, duration: .5, ease: 'power2.in' }, CE('paying customers.') + .05);
+  tiles.filter((_, i) => WIN.has(i)).forEach((t, i) => tl.to(t, { y: '-=1300', duration: .95, ease: 'power3.in' }, CE('paying customers.') + .02 + i * .018));
+  const E8 = ['111111', '110011', '110011', '110011', '011110', '110011', '110011', '110011', '111111'], O = E8.map((r, i) => i === 4 ? '110011' : r);
+  const spots = []; [[E8, 0], [O, 8]].forEach(([g, dx]) => g.forEach((r, y) => [...r].forEach((v, x) => { if (v === '1') spots.push([x + dx, y]); })));
+  if (spots.length !== 80 || eighty.length !== 80) throw new Error('numeral must use exactly 80 tiles');
+  const PT = 84, ox = 960 - (14 * PT - 10) / 2, oy = 262;
+  const order = [...eighty].sort((p, r) => p._x - r._x || p._y - r._y), so = [...spots].sort((p, r) => p[0] - r[0] || p[1] - r[1]);
+  const mv = q - .55;
+  order.forEach((t, i) => { const [x, y] = so[i]; t._nx = ox + x * PT; t._ny = oy + y * PT;
+    tl.to(t, { x: t._nx, y: t._ny, opacity: .95, duration: 1.15, ease: IO }, mv + (i % 13) * .022); });
+  S('whoosh', mv - .1, .6);
+  const ask = el(`<div class="h abs" style="left:0;width:1920px;top:104px;text-align:center;font-size:92px">${split('What happens to the remaining')}</div>`, cam);
+  say(ask, 'What happens to the remaining', q);
+  tl.fromTo(cam, { scale: 1, x: 0, y: 0 }, { scale: 1.05, x: 0, y: 0, duration: q - h + 1, ease: 'sine.inOut' }, h);
+  // fly into one of them
+  const z = order[27], zx = z._nx + 37, zy = z._ny + 37;
+  tl.to(ask, { opacity: 0, duration: .25, ease: 'power1.in' }, who - .5);
+  tl.to(cam, { scale: 15, x: (960 - zx) * 15, y: (540 - zy) * 15, duration: .72, ease: 'power3.in' }, who - .62);
+  S('whoosh', who - .75, .7);
+
+  // ── later: three of the eighty come back
+  const GX = 960 - (16 * 90 - 16) / 2, GY = 270;
+  tl.set(cam, { scale: 1, x: 0, y: 0, opacity: 1, filter: 'blur(0px)' }, im - .32);
+  order.forEach((t, i) => { const c = i % 16, r = Math.floor(i / 16); t._gx = GX + c * 90; t._gy = GY + r * 90;
+    tl.set(t, { x: t._gx, y: t._gy, opacity: 0, scale: .6 }, im - .32);
+    tl.to(t, { opacity: .5, scale: 1, duration: .6 }, im - .28 + (c + r) * .022); });
+  const t3 = el(`<div class="h abs" style="left:0;width:1920px;top:104px;text-align:center;font-size:92px"><span class="w">Just</span> <span class="w" style="color:#7ff0c6">3</span> <span class="w">of the 80.</span></div>`, cam);
+  $$('.w', t3).forEach((w, i) => rise(w, th - .1 + i * .16));
+  const pick = PICK.map(i => order[i]);
+  pick.forEach((t, i) => { const tt = th + .1 + i * .3;
+    ft($('em', t), { opacity: 0 }, { opacity: 1, duration: .25, ease: 'power2.out' }, tt);
+    tl.to(t, { opacity: 1, scale: 1.45, duration: .5, ease: 'back.out(2)' }, tt); S('chime', tt, .32 + i * .08); });
+  tl.to(order.filter(t => !pick.includes(t)), { opacity: .16, duration: .8, ease: IO2 }, th + .1);
+  mood(.7, .6, im, 1.4);
+  // equation
+  const eq = ge - .1;
+  tl.to(order.filter(t => !pick.includes(t)), { opacity: 0, scale: .7, duration: .6, ease: 'power2.in', stagger: { amount: .2 } }, eq);
+  tl.to(t3, { opacity: 0, y: -40, duration: .4, ease: 'power2.in' }, eq);
+  const EX = [250, 760, 1270];
+  pick.forEach((t, i) => {
+    tl.to(t, { x: EX[i] + 163, y: 270, scale: 2.1, duration: 1, ease: IO }, eq + i * .06);
+    const v = el(`<div class="abs h" style="left:${EX[i]}px;top:440px;width:400px;text-align:center;font-size:116px">$2,000</div>`, cam);
+    rise(v, two - .1 + i * .14, { y: 60 }); S('pop', two + i * .14, .5);
+  });
+  const mo = el('<div class="abs h" style="left:0;width:1920px;top:660px;text-align:center;font-size:84px">$6,000 <span class="soft">in gross profit, every month</span></div>', cam);
+  rise(mo, C('in gross profit.') - .05);
+  tl.fromTo(lay, { scale: 1 }, { scale: 1, duration: .1 }, eq);
+  tl.to(cam, { scale: .3, opacity: 0, filter: 'blur(14px)', duration: .6, ease: 'power3.in' }, pay - .6);
+  S('riser', pay - 1.65, .8);
+  tl.to('#tag', { opacity: 1, duration: .5 }, h).to('#tag', { opacity: 0, duration: .4 }, C('We could engineer') + 10.4).to('#tag', { opacity: 1, duration: .5 }, th).to('#tag', { opacity: 0, duration: .3 }, C('That\'s how we') - .4);
+}
+
+/* ───────── 7 · nobody owns it ───────── */
+{
+  const a = C('Who\'s following'), b = C('How frequently?'), c = C('Do you even'), end = C('We could engineer');
+  const cam = scene('s8', a - .1, end + .05);
+  const p = el(`<div class="panel" style="left:260px;top:130px;width:1400px;height:820px"><div class="h abs" style="left:72px;top:60px;font-size:84px">Estimate 1047</div><div class="abs chip" style="right:72px;top:76px;height:60px;font-size:30px;border-radius:30px;background:#33293d;color:#f0b45c">No response</div></div>`, cam);
+  const rows = [["Who’s following up?", 'No one assigned', a], ['How frequently?', 'Once, 23 days ago', b], ["Why didn’t they buy?", 'Unknown', c]].map(([q, v, t], i) => {
+    const r = el(`<div class="abs" style="left:40px;top:${214 + i * 190}px;width:1320px;height:172px;border-radius:26px"><div class="hl abs" style="inset:0;border-radius:26px;background:#251e39;box-shadow:inset 0 0 0 2px rgba(154,136,252,.4);opacity:0"></div><div class="abs" style="left:34px;top:62px;font-size:46px;color:#aaa4c4">${q}</div><div class="v abs" style="right:36px;top:52px;font-size:60px;font-weight:560;letter-spacing:-.03em;color:#ff8f8f">${v}</div></div>`, p);
+    gsap.set($('.v', r), { opacity: 0 });
+    ft($('.hl', r), { opacity: 0 }, { opacity: 1, duration: .3, ease: 'power2.out' }, t - .12);
+    if (i < 2) tl.to($('.hl', r), { opacity: 0, duration: .4 }, [b, c][i] - .12);
+    const vt = [CE('up with them?') - .45, b + .25, C('why they') + .1][i];
+    ft($('.v', r), { opacity: 0, x: 50, filter: 'blur(10px)' }, { opacity: 1, x: 0, filter: 'blur(0px)', duration: .6 }, vt); S('pop', vt, .7);
+    return r;
+  });
+  tl.fromTo(cam, { scale: .55, opacity: 0, rotationX: 0 }, { scale: 1, opacity: 1, duration: .8 }, a - .1);
+  tl.to(cam, { scale: 1.09, duration: end - a - .6, ease: 'sine.inOut' }, a + .5);
+  tl.fromTo(p, { rotationY: 9, rotationX: 5 }, { rotationY: -5, rotationX: 2, duration: end - a, ease: 'sine.inOut' }, a - .1);
+  out(cam, end - .38);
+}
+
+/* ───────── 8 · the system at work ───────── */
+{
+  const a = C('We could engineer'), an = C('that analyzes'), pi = C('identifies purchasing'), co = C('coordinates personalized'), br = C('and brings interested'), st = C('with your sales team.'), end = C('Now, imagine');
+  const cam = scene('s9', a - .3, end + .05);
+  mood(1, 1, a - .2, 1.2);
+  const lead = el(`<div class="h abs soft" style="left:0;width:1920px;top:300px;text-align:center;font-size:64px">${split('We could engineer')}</div>`, cam);
+  say(lead, 'We could engineer', a); tl.to(lead, { opacity: 0, filter: 'blur(14px)', duration: .42, ease: 'power2.in' }, an - .5);
+  const say1 = el(`<div class="h abs" style="left:0;width:1920px;top:400px;text-align:center;font-size:150px">${split('an intelligent')}<br>${split('system')}</div>`, cam);
+  $$('.w', say1).forEach((w, i) => rise(w, C('intelligent system') - .15 + i * .22, { y: 80 }));
+  tl.to(say1, { opacity: 0, scale: 1.25, filter: 'blur(14px)', duration: .42, ease: 'power2.in' }, an - .5);
+  const w = el('<div class="abs" style="left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;transform-style:preserve-3d"></div>', cam);
+  const app = el('<div class="panel" style="left:110px;top:60px;width:1700px;height:960px;border-radius:32px;background:#110f19"></div>', w);
+  // left: opportunities
+  const L = el('<div class="abs" style="left:0;top:0;width:900px;height:960px;border-right:1.5px solid rgba(154,136,252,.16);overflow:hidden;border-radius:32px 0 0 32px"><div class="abs pt" style="left:44px;top:40px;font-size:46px">Open estimates</div></div>', app);
+  const R = [['Estimate 1047', 'Asked about start dates', 94], ['Estimate 1052', 'Said the price was high', 41], ['Estimate 1061', 'Opened it 4 times', 82], ['Estimate 1066', 'Went with someone else', 12], ['Estimate 1070', 'Waiting on a partner', 73], ['Estimate 1074', 'No reply yet', 28]];
+  const rank = [...R.keys()].sort((x, y) => R[y][2] - R[x][2]);
+  const rows = R.map(([n, why, sc], i) => {
+    const hot = sc > 70;
+    const r = el(`<div class="abs" style="left:24px;top:124px;width:852px;height:122px;border-radius:20px;background:#1a1626"><div class="abs" style="left:28px;top:20px;font-size:32px;font-weight:560">${n}</div><div class="why abs" style="left:28px;top:64px;font-size:28px;color:#c3b6fe">${why}</div><div class="sk abs" style="left:28px;top:72px;width:260px;height:18px;border-radius:9px;background:#2b2440"></div><div class="tr abs" style="right:120px;top:54px;width:250px;height:14px;border-radius:7px;background:#2b2440"><div class="in abs" style="left:0;top:0;height:14px;width:${sc}%;border-radius:7px;background:${hot ? '#52d6a4' : '#5f5583'}"></div></div><div class="sc2 abs" style="right:28px;top:38px;font-size:38px;font-weight:560;color:${hot ? '#7ff0c6' : '#8d86a8'};font-variant-numeric:tabular-nums">0</div></div>`, L);
+    gsap.set(r, { y: i * 136 }); gsap.set([$('.why', r), $('.tr', r), $('.sc2', r)], { opacity: 0 });
+    const hit = an + .35 + i * .17;
+    ft($('.why', r), { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: .5 }, hit); tl.to($('.sk', r), { opacity: 0, duration: .2 }, hit);
+    tl.to(r, { backgroundColor: '#3a2a78', duration: .1, ease: LIN }, hit - .05).to(r, { backgroundColor: '#1a1626', duration: .5, ease: 'power1.out' }, hit + .1);
+    ft([$('.tr', r), $('.sc2', r)], { opacity: 0 }, { opacity: 1, duration: .3, ease: 'power2.out' }, pi - .1 + i * .04);
+    ft($('.in', r), { scaleX: 0, transformOrigin: '0 50%' }, { scaleX: 1, duration: .8 }, pi + i * .05); count($('.sc2', r), 0, sc, pi + i * .05, .7);
+    tl.fromTo(r, { y: i * 136 }, { y: rank.indexOf(i) * 136, duration: .8, ease: IO }, C('purchasing intent') + .42);
+    if (!hot) tl.to(r, { opacity: .38, duration: .5 }, C('purchasing intent') + .8);
+    return r;
+  });
+  const beam = el('<div class="abs" style="left:0;top:110px;width:900px;height:120px;background:linear-gradient(180deg,transparent,rgba(124,85,255,.5) 92%,#c3b6fe 100%)"></div>', L);
+  gsap.set(beam, { opacity: 0 }); tl.set(beam, { opacity: 1 }, an + .1); tl.fromTo(beam, { y: -120 }, { y: 860, duration: 1.35, ease: 'power1.inOut' }, an + .1).to(beam, { opacity: 0, duration: .2 }, an + 1.4);
+  // right: conversation
+  const Q = el('<div class="abs" style="left:900px;top:0;width:800px;height:960px"><div class="abs pt" style="left:48px;top:40px;font-size:46px">Follow-up</div><div class="abs" style="left:48px;top:112px;font-size:30px;color:#aaa4c4">Estimate 1047</div></div>', app);
+  const days = ['Text today', 'Email Thu', 'Call Mon'].map((d, i) => { const n = el(`<div class="chip abs" style="left:${48 + i * 236}px;top:176px;width:220px;justify-content:center;height:62px;border-radius:31px;font-size:28px">${d}</div>`, Q); rise(n, co - .05 + i * .14, { y: 30, d: .6 }); return n; });
+  tl.to(days[0], { backgroundColor: '#5a23fc', color: '#fff', duration: .3 }, C('personalized'));
+  const msg = el('<div class="abs" style="left:48px;top:276px;width:640px;height:214px;border-radius:30px 30px 30px 8px;background:#5a23fc;padding:32px 36px;font-size:38px;line-height:1.3;font-weight:480"><span class="t"></span></div>', Q);
+  rise(msg, co + .3, { y: 40, d: .6 });
+  type($('.t', msg), 'You asked about start dates. We have an opening the week of the 14th. Want me to hold it for you?', co + .45, 1.75);
+  S('typing', co + .4, .4);
+  const rep = el('<div class="abs" style="right:48px;top:516px;width:560px;height:150px;border-radius:30px 30px 8px 30px;background:#2a2440;padding:30px 36px;font-size:38px;line-height:1.3;font-weight:480">Yes, still interested. Can we talk Thursday?</div>', Q);
+  rise(rep, C('interested customers') - .05, { y: 50, d: .6 }); S('chime', C('interested customers'), .5);
+  const book = el(`<div class="abs" style="left:48px;top:700px;width:704px;height:170px;border-radius:28px;background:linear-gradient(180deg,#1f3a35,#182b2a);box-shadow:inset 0 0 0 2px rgba(82,214,164,.55)"><div class="av abs" style="left:32px;top:37px;width:96px;height:96px;font-size:36px;background:#52d6a4;color:#0b1a15">JT</div><div class="abs" style="left:156px;top:40px;font-size:40px;font-weight:560">Call with your sales team</div><div class="abs" style="left:156px;top:94px;font-size:32px;color:#a9dccb">Thursday, 10:00 am</div></div>`, Q);
+  rise(book, C('back into conversations') - .05, { y: 60, d: .7 }); S('pop', C('back into conversations'), .8);
+  // camera
+  const view = (x, y, s) => ({ x: 960 - x * s, y: 540 - y * s, scale: s });
+  gsap.set(w, { opacity: 0 });
+  tl.fromTo(w, { opacity: 0, ...view(560, 420, .9), rotationX: 26, rotationY: 14 }, { opacity: 1, ...view(610, 500, 1.34), rotationX: 7, rotationY: 7, duration: 1.2 }, an - .22);
+  tl.to(w, { ...view(620, 430, 1.5), rotationX: 0, rotationY: 5, duration: 1.4, ease: IO }, pi - .5);
+  tl.to(w, { ...view(1405, 400, 1.42), rotationY: -5, duration: 1.15, ease: IO }, co - .5);
+  tl.to(w, { ...view(1405, 660, 1.42), rotationY: -3, duration: 1.1, ease: IO }, br - .1);
+  tl.to(w, { ...view(960, 540, 1), rotationY: 0, duration: 1.3, ease: IO }, st - .1);
+  S('whoosh', an - .5, .5); S('whoosh', co - .7, .45);
+  out(cam, end - .36);
+}
+
+/* ───────── 9 · seventy-two thousand ───────── */
+{
+  const a = C('That\'s a potential'), n = C('$72,000'), g = C('in additional annual'), b = C('before implementation'), end = C('That\'s how we');
+  tl.fromTo('#flood', { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: .7, ease: 'expo.out', immediateRender: false }, a - .12);
+  tl.fromTo('#flood', { clipPath: 'inset(0% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 100% 0%)', duration: .7, ease: IO, immediateRender: false }, end - .42);
+  const o = el('<div class="abs" style="inset:0;visibility:hidden"><div class="cam"></div></div>', $('#over')), cam = o.firstElementChild;
+  tl.set(o, { visibility: 'visible' }, a - .2).set(o, { visibility: 'hidden' }, end + .1);
+  const bars = [];
+  for (let i = 0; i < 12; i++) { const h = (i + 1) / 12 * 430; const q = el(`<div class="abs" style="left:${150 + i * 136}px;bottom:0;width:120px;height:${h + 40}px;border-radius:18px 18px 0 0;background:linear-gradient(180deg,rgba(255,255,255,${.24 + i * .035}),rgba(255,255,255,.05))"></div>`, cam); bars.push(q);
+    ft(q, { scaleY: 0, transformOrigin: '50% 100%' }, { scaleY: 1, duration: .9 }, n - .1 + i * .06); }
+  const pot = el('<div class="h abs" style="left:150px;top:112px;font-size:72px">A potential</div>', cam); rise(pot, C('potential $72,000') - .12);
+  const big = el(`<div class="h abs" style="left:134px;top:186px;font-size:360px;letter-spacing:-.055em;font-variation-settings:'opsz' 32">${odo('$72,000', 1)}</div>`, cam);
+  rise(big, n - .2, { y: 120 }); roll(big, n - .2, 1.15);
+  S('impact', n - .05, .42); S('ticks', n - .15, .35);
+  const sub = el(`<div class="h abs" style="left:150px;top:566px;font-size:72px">${split('in additional annual gross profit')}</div>`, cam); say(sub, 'in additional annual gross profit', n);
+  const dis = el('<div class="abs h" style="left:150px;top:668px;font-size:52px;font-weight:480;letter-spacing:-.025em;opacity:0">Before implementation and operating costs</div>', cam); rise(dis, b - .1, { y: 30 });
+  tl.to(bars, { opacity: .45, duration: .6, ease: IO2 }, b - .1);
+  const math = el('<div class="abs" style="right:150px;top:128px;font-size:44px;font-weight:500;text-align:right;letter-spacing:-.02em">3 customers × $2,000 × 12 months</div>', cam); rise(math, n + .9, { y: 24 });
+  tl.fromTo(cam, { scale: 1, transformOrigin: '20% 60%' }, { scale: 1.045, duration: end - a, ease: LIN }, a - .1);
+  tl.to(cam, { opacity: 0, y: -120, duration: .26, ease: 'power2.in' }, end - .56);
+  S('whoosh', end - .6, .5);
+}
+
+/* ───────── 10 · the method ───────── */
+{
+  const a = C('That\'s how we'), i1 = C('We identify the'), i2 = C('quantify its'), i3 = C('and engineer the'), end = C('So if you\'re');
+  const c0 = scene('s10', a - .2, i1 + .05);
+  const h = el(`<div class="h abs" style="left:0;width:1920px;top:350px;text-align:center;font-size:168px">${split("That’s how we")}<br>${split('approach AI.')}</div>`, c0);
+  say(h, "That's how we approach artificial", a, { y: 80 }); tl.fromTo(c0, { scale: 1 }, { scale: 1.07, duration: i1 - a, ease: LIN }, a - .2); out(c0, i1 - .42);
+  const cam = scene('s11', i1 - .25, end + .05);
+  const w = el('<div class="abs" style="inset:0;transform-style:preserve-3d"></div>', cam);
+  const PX = [90, 680, 1270], at = [i1, i2, i3];
+  const names = ['Identify', 'Quantify', 'Engineer'], sub = ['the opportunity', 'the financial impact', 'around your business'];
+  const ps = PX.map((x, i) => el(`<div class="panel" style="left:${x}px;top:170px;width:560px;height:740px"><div class="art abs" style="left:0;top:0;width:560px;height:480px"></div><div class="h abs" style="left:48px;top:512px;font-size:84px">${names[i]}</div><div class="abs soft" style="left:48px;top:618px;font-size:42px;letter-spacing:-.025em">${sub[i]}</div></div>`, w));
+  const [A, B, D] = ps.map(p => $('.art', p));
+  for (let i = 0; i < 20; i++) { const t = el(`<div class="tile" style="left:${49 + (i % 5) * 97}px;top:${62 + (i / 5 | 0) * 97}px"><i></i><i></i><i></i><b></b><em>${icon.check.replace('#fff', '#0b3324')}</em></div>`, A); if ([7, 11, 18].includes(i)) { ft($('em', t), { opacity: 0 }, { opacity: 1, duration: .3, ease: 'power2.out' }, i1 + .4 + i * .02); } else tl.to(t, { opacity: .4, duration: .5 }, i1 + .5); }
+  for (let i = 0; i < 8; i++) { const q = el(`<div class="bar" style="left:${48 + i * 59}px;bottom:20px;width:46px;height:${(i + 1) / 8 * 360 + 20}px;border-radius:10px 10px 4px 4px;background:linear-gradient(180deg,#a792ff,#5a23fc)"></div>`, B); ft(q, { scaleY: 0, transformOrigin: '50% 100%' }, { scaleY: 1, duration: .8 }, i2 + .05 + i * .06); }
+  D.innerHTML = `<svg class="abs" style="left:0;top:0" width="560" height="480">${[[110, 120], [110, 390], [450, 120], [450, 390]].map(([x, y]) => `<path class="cn" pathLength="1" stroke-dasharray="1 1" d="M280 255 C${x} 255 ${(x + 280) / 2} ${y} ${x} ${y}" fill="none" stroke="#9a88fc" stroke-width="6"/>`).join('')}</svg>` + [['CRM', 110, 120], ['Phone', 110, 390], ['Calendar', 450, 120], ['Team', 450, 390]].map(([n, x, y]) => `<div class="nd abs" style="left:${x - 86}px;top:${y - 42}px;width:172px;height:84px;border-radius:20px;background:#2b2440;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:540">${n}</div>`).join('') + `<div class="hb abs btn" style="left:204px;top:179px;width:152px;height:152px;border-radius:40px"><svg width="70" height="94" viewBox="0 0 620 833"><path fill="#fff" fill-rule="evenodd" d="${crestPath}"/></svg></div>`;
+  $$('.nd', D).forEach((n, i) => rise(n, i3 + .05 + i * .07, { y: 24, d: .6 }));
+  ft($('.hb', D), { scale: 0 }, { scale: 1, duration: .7, ease: 'back.out(1.7)' }, C('solution around') - .1);
+  $$('.cn', D).forEach((n, i) => ft(n, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: .8, ease: 'power2.out' }, C('solution around') + .25 + i * .06));
+  ps.forEach((p, i) => { gsap.set(p, { opacity: 0 }); tl.fromTo(p, { opacity: 0, y: 140, rotationX: -20 }, { opacity: 1, y: 0, rotationX: 0, duration: 1 }, at[i] - .2); S('pop', at[i], .7); if (i < 2) tl.to(p, { opacity: .5, duration: .5, ease: IO2 }, at[i + 1]); });
+  tl.to(ps, { opacity: 1, duration: .5 }, C('existing business.') - .1);
+  tl.fromTo(w, { rotationY: 8 }, { rotationY: -3, duration: end - i1, ease: 'sine.inOut' }, i1 - .25);
+  const foc = (x, s) => ({ x: (960 - x) * s, scale: s });
+  tl.fromTo(w, foc(370, 1.2), { ...foc(370, 1.24), duration: i2 - i1 - .1, ease: LIN }, i1 - .25);
+  tl.to(w, { ...foc(665, 1.12), duration: .9, ease: IO }, i2 - .4).to(w, { ...foc(960, 1), duration: .95, ease: IO }, i3 - .45);
+  out(cam, end - .42);
+}
+
+/* ───────── 11 · where the return is, and the call ───────── */
+{
+  const a = C('So if you\'re'), w1 = C('where AI could'), g = C('greatest return'), s = C('schedule a discovery'), dc = C('discovery call'), bl = C('below.'), l = C('Let\'s examine'), i2 = C('Identify what\'s'), i3 = C('and determine what\'s'), end = C('Divine acquisition.', 110);
+  const cam = scene('s12', a - .2, s + .1);
+  const w = el('<div class="abs" style="inset:0;transform-style:preserve-3d"></div>', cam);
+  const heat = [[.2, 'Marketing'], [.45, 'Sales'], [1, 'Follow-up'], [.3, 'Estimating'], [.35, 'Scheduling'], [.55, 'Support'], [.25, 'Billing'], [.4, 'Hiring']];
+  heat.forEach(([v, n], i) => { const x = 180 + (i % 4) * 400, y = 340 + (i / 4 | 0) * 300;
+    const q = el(`<div class="panel" style="left:${x}px;top:${y}px;width:360px;height:260px"><div class="ht abs" style="inset:0;border-radius:28px;background:linear-gradient(180deg,#8a63ff,#5a23fc);opacity:0"></div><div class="abs" style="left:34px;top:30px;font-size:42px;font-weight:560;letter-spacing:-.025em">${n}</div><div class="abs" style="left:34px;right:34px;bottom:38px;height:16px;border-radius:8px;background:rgba(255,255,255,.12)"><div class="lv abs" style="left:0;top:0;height:16px;border-radius:8px;width:${v * 100}%;background:#fff"></div></div></div>`, w);
+    rise(q, a - .1 + i * .06, { y: 80 });
+    ft($('.lv', q), { scaleX: 0, transformOrigin: '0 50%' }, { scaleX: 1, duration: 1, ease: 'power3.out' }, w1 + .1 + i * .05);
+    if (v === 1) { ft($('.ht', q), { opacity: 0 }, { opacity: 1, duration: .5, ease: 'power2.out' }, g); tl.to(q, { z: 190, duration: .9 }, g - .05); S('chime', g, .5); }
+    else tl.to(q, { opacity: .35, duration: .6 }, g); });
+  const h = el(`<div class="h abs" style="left:180px;top:140px;font-size:104px">${split('Where is your greatest return?')}</div>`, w);
+  $$('.w', h).forEach((n, i) => rise(n, C('understanding where') + i * .11));
+  tl.fromTo(w, { rotationX: 14, rotationY: -8, scale: .96 }, { rotationX: 3, rotationY: 3, scale: 1.02, duration: s - a, ease: 'sine.inOut' }, a - .2);
+  out(cam, s - .8);
+
+  // booking
+  const s0 = s - .35;
+  const k = scene('s13', s0 - .25, end + .1);
+  const wrap = el('<div class="abs" style="inset:0;transform-style:preserve-3d"></div>', k);
+  const cal = el('<div class="panel" style="left:360px;top:130px;width:1200px;height:810px"><div class="h abs" style="left:60px;top:52px;font-size:72px">Discovery call</div></div>', wrap);
+  const grid = el('<div class="abs" style="left:44px;top:180px;width:720px;height:640px"></div>', cal);
+  ['Mo', 'Tu', 'We', 'Th', 'Fr'].forEach((d, i) => el(`<div class="cell" style="left:${i * 136}px;top:0;width:120px;font-size:30px;color:#aaa4c4">${d}</div>`, grid));
+  let dn = 4; const open = new Set([6, 7, 8, 11, 13, 14, 15, 19, 20, 21]); let target;
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 5; c++) { const d = dn + r * 7 + c; const q = el(`<div class="cell ${open.has(d) || (d > 12 && d % 3) ? 'on' : ''}" style="left:${i136(c)}px;top:${96 + r * 122}px;width:120px;height:104px;font-size:40px">${d}</div>`, grid); rise(q, s0 - .05 + (r + c) * .035, { y: 30, d: .6 }); if (d === 14) target = q; }
+  function i136(c) { return c * 136; }
+  const slots = ['9:00 am', '10:30 am', '1:00 pm'].map((t, i) => { const q = el(`<div class="abs" style="left:800px;top:${276 + i * 122}px;width:340px;height:104px;border-radius:22px;background:#262036;box-shadow:inset 0 0 0 1.5px rgba(154,136,252,.3);display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:540">${t}</div>`, cal); rise(q, s - .35 + .5 + i * .06, { y: 30, d: .6 }); return q; });
+  const go = el('<div class="btn abs" style="left:800px;top:642px;width:340px;height:104px;font-size:38px">Schedule</div>', cal); rise(go, s + .3, { y: 30, d: .6 });
+  tl.fromTo(wrap, { rotationX: 20, rotationY: 12, scale: .84, opacity: 0 }, { rotationX: 0, rotationY: -3, scale: 1, opacity: 1, duration: 1.1 }, s0 - .25);
+  const cur = cursor(wrap); gsap.set(cur, { opacity: 0 });
+  const clk = (n, t, bg) => { tl.to(cur, { scale: .82, duration: .08 }, t).to(cur, { scale: 1, duration: .2 }, t + .1); tl.to(n, { scale: .93, duration: .08 }, t).to(n, { scale: 1, duration: .3 }, t + .1); if (bg) tl.to(n, { background: '#5a23fc', color: '#fff', duration: .15 }, t); S('click', t, .8); };
+  ft(cur, { opacity: 0, x: 1500, y: 1000 }, { opacity: 1, x: 868, y: 580, duration: .6, ease: IO }, s0 + .05);
+  clk(target, s0 + .68, 1);
+  tl.to(cur, { x: 1390, y: 590, duration: .42, ease: IO }, s0 + .8); clk(slots[1], s0 + 1.22, 1);
+  tl.to(cur, { x: 1400, y: 835, duration: .4, ease: IO }, s0 + 1.34); const ck = Math.min(s0 + 1.74, l - .75); clk(go, ck);
+  S('chime', ck + .15, .55);
+  // confirmed: the agenda for the call
+  tl.to(cur, { opacity: 0, duration: .2 }, ck + .2);
+  tl.to(wrap, { x: -260, scale: .8, opacity: 0, rotationY: 24, filter: 'blur(10px)', duration: .6, ease: 'power2.in' }, l - .42);
+  const ag = el(`<div class="abs" style="inset:0"><div class="h abs soft" style="left:200px;top:150px;font-size:64px">On the call</div></div>`, k);
+  rise($('.h', ag), l - .15);
+  [['Examine your business', l], ["Find what’s holding back growth", i2], ["Decide what’s worth building", i3]].forEach(([t, tt], i) => {
+    const r = el(`<div class="abs" style="left:200px;top:${290 + i * 200}px;width:1520px;height:160px"><div class="ck abs btn" style="left:0;top:22px;width:104px;height:104px;border-radius:32px">${icon.check.replace('<svg', '<svg width="58" height="58"')}</div><div class="h abs" style="left:152px;top:20px;font-size:100px;white-space:nowrap">${t}</div></div>`, ag);
+    rise(r, tt - .1, { y: 70 }); ft($('.ck path', r), { strokeDasharray: 30, strokeDashoffset: 30 }, { strokeDashoffset: 0, duration: .5, ease: 'power2.out' }, tt + .3); ft($('.ck', r), { scale: .4 }, { scale: 1, duration: .6, ease: 'back.out(2)' }, tt - .05); S('pop', tt + .05, .7); });
+  tl.fromTo(ag, { scale: 1, transformOrigin: '30% 50%' }, { scale: 1.05, duration: end - l, ease: LIN }, l - .2);
+  tl.to(ag, { opacity: 0, filter: 'blur(14px)', duration: .4, ease: 'power2.in' }, end - .5);
+
+  // end card
+  const z = scene('s14', end - .3, DURATION + 1);
+  const cr = el(`<svg class="abs" style="left:845px;top:150px" width="230" height="309" viewBox="0 0 620 833"><defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#9a88fc"/></linearGradient></defs><path fill="url(#cg)" fill-rule="evenodd" d="${crestPath}"/></svg>`, z);
+  rise(cr, end - .25, { y: 60, d: 1.1 });
+  const wm = el('<div class="abs" style="left:560px;top:500px;width:800px;height:138px"><img src="assets/wordmark.png" style="width:800px"></div>', z); rise(wm, end - .08, { y: 50 });
+  const b = el('<div class="btn abs" style="left:560px;top:712px;width:800px;height:132px;border-radius:36px;font-size:54px;letter-spacing:-.025em">Schedule a discovery call</div>', z); rise(b, end + .5, { y: 50 });
+  const ar = el(`<div class="abs" style="left:932px;top:900px">${icon.down}</div>`, z); rise(ar, end + .85, { y: -30 });
+  tl.to(ar, { keyframes: { y: [0, 22, 0, 22, 0] }, duration: 2, ease: 'sine.inOut' }, end + 1.5);
+  S('impact', end - .15, .3);
+  mood(1.2, 1, end - .3, 1);
+  tl.fromTo(z, { scale: 1 }, { scale: 1.03, duration: 4, ease: LIN }, end - .3);
+  tl.to('#black', { opacity: 1, duration: .45, ease: 'power1.in' }, DURATION - .45);
+}
+tl.fromTo('#black', { opacity: 1 }, { opacity: 0, duration: .5, ease: 'power1.out' }, 0);
+gsap.set('#black', { opacity: 1 });
+
+await document.fonts.load('500 40px ID'); await document.fonts.load('500 40px GM'); await document.fonts.ready;
+await Promise.all([...document.images].map(i => i.decode()));
+window.sfx = sfx; window.DURATION = DURATION;
+window.seek = t => { tl.time(t); };
+window.seek(0); window.ready = true;
