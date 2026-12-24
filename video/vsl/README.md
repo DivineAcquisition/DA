@@ -1,14 +1,13 @@
 # Divine Acquisition VSL
 
-Two minute explainer, 1920×1080 at 60 fps. The film is an HTML composition
+Explainer film, 2:32, 1920×1080 at 60 fps. The film is an HTML composition
 driven by the narration's word timings: every reveal is attached to a spoken
 phrase, so re-recording the voice re-times the picture.
 
 ## Script
 
-`script.txt` is spoken in full, 330 words. At the brief's 110 seconds that would
-be 180 words per minute, so the film runs 2:00 to leave room for the logo, the
-"80" and the $72,000 to land.
+`script.txt` is spoken in full, 435 words. The narrator is the founder's own voice,
+cloned in Magnific with their permission from recordings they supplied.
 
 The figures are consistent: 3 customers × $2,000 × 12 months = $72,000. The film
 labels the worked example "Illustrative example" and keeps "potential" and
@@ -29,7 +28,16 @@ labels the worked example "Illustrative example" and keeps "potential" and
 | 1:19 | Just 3 more | 3 of the 80 come back, $2,000 each |
 | 1:27 | $72,000 | Twelve months of bars |
 | 1:34 | The method | Identify, quantify, engineer |
-| 1:43 | The call | Greatest return, booking, agenda, end card |
+| 1:43 | Greatest return, then booking | One function stands out, a call gets booked |
+| 1:51 | On the call | A 30 minute timer: examine, identify, decide |
+| 2:07 | Even if we never work together | The opening's question cards return, answered |
+| 2:17 | Built to earn a return | Return crosses the investment line |
+| 2:22 | That clarity is yours to keep | Violet statement card |
+| 2:24 | Schedule, and end card | Points to the calendar below |
+
+The call section matches the live landing page: 30 minutes, map the process, check
+the economics, find what to improve. Costs and rankings shown are labelled as an
+illustrative example.
 
 ## Build
 

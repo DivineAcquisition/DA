@@ -2,25 +2,27 @@
 import json, re, subprocess, numpy as np
 from scipy.io import wavfile
 from scipy.ndimage import uniform_filter1d, maximum_filter1d
-SR, DUR = 48000, 120.0; N = int(SR * DUR)
+film = json.load(open('sfx.json')); M = film['marks']
+SR, DUR = 48000, float(film['duration']); N = int(SR * DUR)
 def load(f, af='anull'):
     r = subprocess.run(['ffmpeg','-nostdin','-v','error','-i',f,'-af',af,'-f','f32le','-ac','2','-ar',str(SR),'-'],capture_output=True,check=True).stdout
     return np.frombuffer(r, np.float32).reshape(-1, 2).copy()
 db = lambda d: 10 ** (d / 20)
 rms = lambda x: np.sqrt((x ** 2).mean())
-cues = json.load(open('sfx.json')); hits = [c[1] for c in cues if c[0] == 'impact']
-LOGO, MONEY = hits[0], hits[1]
-DIM = next(c[1] for c in cues if c[0] == 'dim')
+cues = film['cues']; hits = [c[1] for c in cues if c[0] == 'impact']
+LOGO, MONEY, KEEP, DIM = M['logo'], M['money'], M['keep'], M['dim']
 BAR = 2.4                                    # 100 BPM
 D1, D2, LAST = 19.5, 75.9, 128.12            # drops and final hit in the source track
 bar = lambda t: LOGO + round((t - LOGO) / .6) * .6
-dim, build = bar(DIM), bar(67.45)
+dim, build = bar(DIM), bar(M['build'] + .1)
 loop = LOGO - 8 * BAR
-jump = MONEY + 6.5 * BAR
+soft = MONEY + round((M['value'] - .15 - MONEY) / .6) * .6     # quiet under "even if we never work together"
+final = KEEP + round((M['lastWord'] + .3 - KEEP) / .6) * .6    # the song's last hit, just after the last word
 # (picture in, picture out, source in, open level dBFS, fade in, fade out)
 EDL = [(0, loop, .3 + 6 * BAR - loop, -25, .6, .3), (loop, LOGO, .3, -24, .3, .02), (LOGO, dim, D1, -21.5, .004, .5),
        (dim, build, .3 + 26 * BAR, -26, .4, .1), (build, MONEY - 1.2, .3 + 14 * BAR, -22, .1, .12),
-       (MONEY, jump, D2, -20, .004, .05), (jump, DUR, D2 + 6.5 * BAR + 9 * BAR, -20, .05, .5)]
+       (MONEY, soft, D2, -20.5, .004, .9),
+       (soft, KEEP - .1, .3, -25, .5, .1), (KEEP, DUR, LAST - (final - KEEP), -20, .004, .5)]
 m = load('audio/src/music.mp3', 'highpass=f=32,bass=g=-2.5:f=90,equalizer=f=2200:t=q:w=0.8:g=-3.5')
 mus = np.zeros((N, 2), np.float32)
 for a, b, s, lv, fi, fo in EDL:

@@ -1,8 +1,8 @@
 // Renders every frame with N browsers in parallel, then joins and muxes.
-// node scripts/render.mjs [fps=60] [workers=4] [scale=1] [from] [to]
+// node scripts/render.mjs [fps=60] [workers=4] [scale=1] [from] [to=film length]
 import { createRequire } from 'node:module'; import { spawn, execFileSync } from 'node:child_process'; import fs from 'node:fs'; import { serve } from './serve.mjs';
 const { chromium } = createRequire(import.meta.url)('playwright');
-const [fps = 60, W = 4, scale = 1, from = 0, to = 120] = process.argv.slice(2).map(Number);
+const [fps = 60, W = 4, scale = 1, from = 0, to = JSON.parse(fs.readFileSync('sfx.json')).duration] = process.argv.slice(2).map(Number);
 const F0 = Math.round(from * fps), F1 = Math.round(to * fps), CH = Math.ceil(fps * 5);
 fs.mkdirSync('out/parts', { recursive: true });
 const jobs = []; for (let a = F0; a < F1; a += CH) jobs.push([a, Math.min(a + CH, F1)]);

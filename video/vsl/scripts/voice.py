@@ -1,22 +1,23 @@
 import json,subprocess,numpy as np,re
 from scipy.io import wavfile
-SR=48000; TEMPO=1.05; HEAD=0.7
+SR=48000; TEMPO=1.04; HEAD=0.7
 raw=subprocess.run(['ffmpeg','-nostdin','-v','error','-i','audio/src/voice-take.mp3','-f','f32le','-ac','1','-ar',str(SR),'-'],capture_output=True).stdout
 x=np.frombuffer(raw,dtype=np.float32).copy()
 ws=json.load(open('audio/src/voice-take.words.json'))
-# merge "$2" ",000"
+# merge split tokens such as "$2" + ",000" and "follow" + "-ups"
 m=[]
 for w in ws:
-    if w[0].startswith(',000'): m[-1]=[m[-1][0]+w[0],m[-1][1],w[2]]
+    if w[0][0] in ',-': m[-1]=[m[-1][0]+w[0],m[-1][1],w[2]]
     else: m.append(list(w))
 ws=m
-txt=[w[0] for w in ws]
+norm=lambda s: re.sub(r'[^a-z0-9$]','',s.lower())
+txt=[norm(w[0]) for w in ws]
 def find(p):
-    p=p.split()
+    p=[norm(w) for w in p.split()]
     for i in range(len(txt)):
         if txt[i:i+len(p)]==p: return i
     raise SystemExit('nf '+' '.join(p))
-ins={find("And that's precisely"):.2, find("At Divine"):1.0, find("What happens to"):.45, find("That's a potential"):.6, find("Divine acquisition."):.25, find("Now, imagine"):.2}
+ins={find("And that's precisely"):.2, find("At Divine"):1.0, find("What happens to"):.45, find("That's a potential"):.6, len(ws)-2:.1, find("And even if"):.2, find("That clarity"):.35, find("Now, imagine"):.2}
 # cut at quietest point inside the gap before word i
 env=np.convolve(x**2,np.ones(480)/480,'same')
 out=[];words=[];pos=0;shift=0.0
