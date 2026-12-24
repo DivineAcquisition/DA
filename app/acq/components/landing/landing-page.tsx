@@ -1,3 +1,4 @@
+import { Play } from 'lucide-react';
 import Image from 'next/image';
 import type { ReactNode } from 'react';
 
@@ -63,17 +64,23 @@ export function LandingPage({ calendarUrl, canonical }: { calendarUrl: string; c
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
       <LandingNav />
       <main id="top">
-        <section className="relative overflow-hidden pt-28 pb-16 sm:pt-32 sm:pb-20">
+        <section className="relative overflow-hidden pt-24 pb-16 sm:pt-28 sm:pb-20">
           <div aria-hidden className="pointer-events-none absolute inset-0">
             <div className="da-grid absolute inset-0" />
             <div className="da-glow-hero absolute inset-x-0 top-0 h-[1100px]" />
             <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-b from-transparent to-[#0b0a11]" />
           </div>
           <div className={cn(shell, 'relative')}>
+            <p className="da-banner relative mx-auto mb-5 w-fit rounded-xl p-px sm:mb-6">
+              <span className="da-display relative flex items-center gap-2.5 rounded-[11px] bg-[#150f28] px-4 py-2.5 text-[15px] font-semibold tracking-[-0.01em] text-white sm:px-5 sm:text-base">
+                <Play className="size-4 shrink-0 fill-[#b59aff] text-[#b59aff]" aria-hidden />
+                {LANDING_HERO.banner}
+              </span>
+            </p>
             <h1 className="da-display da-gradient-text mx-auto max-w-[70rem] pb-1 text-center text-[2.2rem] leading-[1.07] font-semibold text-balance sm:text-5xl lg:text-[3.6rem]">
               {LANDING_HERO.headline}
             </h1>
-            <div className="mx-auto mt-8 max-w-[1000px] sm:mt-10">
+            <div className="mx-auto mt-7 max-w-[960px] sm:mt-8">
               <LandingVideo />
             </div>
             <div className="mx-auto mt-10 flex max-w-5xl flex-col items-center text-center sm:mt-12">

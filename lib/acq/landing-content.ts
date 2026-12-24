@@ -21,6 +21,7 @@ export const LANDING_NAV = [
 ] as const;
 
 export const LANDING_HERO = {
+  banner: 'Watch 3 Min Breakdown To Learn More',
   headline: 'Discover Where AI Can Generate the Greatest Return for Your Business.',
   lead: 'We identify opportunities to increase revenue, reduce operating costs and improve business performance through custom-built AI systems.',
   secondary: { label: 'Explore How It Works', href: '#how-it-works' },

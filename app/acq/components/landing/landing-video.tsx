@@ -54,7 +54,7 @@ export function LandingVideo() {
               src={LANDING_VIDEO.poster}
               alt={LANDING_VIDEO.posterAlt}
               fill
-              sizes="(min-width: 1080px) 1000px, 100vw"
+              sizes="(min-width: 1040px) 960px, 100vw"
               loading="eager"
               fetchPriority="high"
               className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.015]"
