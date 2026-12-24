@@ -1,0 +1,71 @@
+'use client';
+
+import { Play } from 'lucide-react';
+import Image from 'next/image';
+import Script from 'next/script';
+import { useState, type ComponentType, type CSSProperties } from 'react';
+
+import { LANDING_VIDEO } from '@/lib/acq/landing-content';
+
+import { trackPixel } from '../MetaPixel';
+
+const WistiaPlayer = 'wistia-player' as unknown as ComponentType<{
+  'media-id': string;
+  aspect?: string;
+  autoplay?: string;
+  style?: CSSProperties;
+}>;
+
+/**
+ * The VSL behind its own thumbnail. Wistia's scripts load on the first press,
+ * so the page stays light for visitors who never play it. The scripts and the
+ * :not(:defined) placeholder match the embed code Wistia issued.
+ */
+export function LandingVideo() {
+  const [started, setStarted] = useState(false);
+  const { mediaId } = LANDING_VIDEO;
+
+  function play() {
+    setStarted(true);
+    trackPixel('ViewContent', { content_name: 'Discovery call VSL', content_ids: [mediaId] });
+  }
+
+  return (
+    <div className="relative">
+      <div aria-hidden className="absolute -inset-x-6 -inset-y-8 rounded-[4rem] bg-[#5a23fc]/35 blur-[90px]" />
+      <div className="relative aspect-video overflow-hidden rounded-2xl bg-black shadow-[0_0_0_1px_rgba(154,136,252,0.3),0_50px_120px_-40px_rgba(0,0,0,0.95)] sm:rounded-3xl">
+        {started ? (
+          <>
+            <Script src="https://fast.wistia.com/player.js" strategy="afterInteractive" />
+            <Script src={`https://fast.wistia.com/embed/${mediaId}.js`} strategy="afterInteractive" type="module" />
+            <style>{`wistia-player[media-id='${mediaId}']:not(:defined) { background: center / contain no-repeat url('https://fast.wistia.com/embed/medias/${mediaId}/swatch'); display: block; filter: blur(5px); padding-top:56.25%; }`}</style>
+            <WistiaPlayer media-id={mediaId} aspect="1.7777777777777777" autoplay="true" style={{ display: 'block', width: '100%' }} />
+          </>
+        ) : (
+          <button
+            type="button"
+            onClick={play}
+            data-cta="vsl_play"
+            data-placement="video"
+            aria-label={`Play the video, ${LANDING_VIDEO.length}`}
+            className="group absolute inset-0 cursor-pointer outline-none focus-visible:ring-4 focus-visible:ring-[#b59aff] focus-visible:ring-inset"
+          >
+            <Image
+              src={LANDING_VIDEO.poster}
+              alt={LANDING_VIDEO.posterAlt}
+              fill
+              sizes="(min-width: 1200px) 1136px, 100vw"
+              className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.015]"
+            />
+            <span className="absolute top-[46%] left-[56.5%] flex size-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-[#5a23fc] shadow-[0_18px_50px_-10px_rgba(20,0,80,0.8)] transition-transform duration-300 group-hover:scale-105 sm:size-20 lg:size-24">
+              <Play className="ml-[6%] size-[42%] fill-current" strokeWidth={1.5} aria-hidden />
+            </span>
+            <span className="absolute right-3 bottom-3 rounded-lg bg-[#0b0a11]/85 px-2.5 py-1 text-[13px] font-medium text-white tabular-nums sm:right-5 sm:bottom-5">
+              {LANDING_VIDEO.length}
+            </span>
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}

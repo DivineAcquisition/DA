@@ -48,7 +48,7 @@ export function useAttributedCalendarUrl(calendarUrl: string): string | null {
   );
 }
 
-export function AssessmentCalendarEmbed({ calendarUrl }: { calendarUrl: string }) {
+export function AssessmentCalendarEmbed({ calendarUrl, title }: { calendarUrl: string; title: string }) {
   const src = useAttributedCalendarUrl(calendarUrl);
 
   return (
@@ -59,14 +59,17 @@ export function AssessmentCalendarEmbed({ calendarUrl }: { calendarUrl: string }
       />
       <div className="relative overflow-hidden rounded-3xl border border-[#9a88fc]/20 bg-black p-1.5 sm:p-2">
         {src ? (
-          <iframe
-            id={DA_ASSESSMENT_CALENDAR_IFRAME_ID}
-            src={src}
-            title="Book your complimentary Acquisition Assessment"
-            allow="payment"
-            scrolling="no"
-            className="h-[820px] w-full rounded-[1.25rem] border-0 bg-black sm:h-[760px]"
-          />
+          // The widget paints a white strip along its own top edge; the wrapper clips it.
+          <div className="overflow-hidden rounded-[1.25rem] bg-black">
+            <iframe
+              id={DA_ASSESSMENT_CALENDAR_IFRAME_ID}
+              src={src}
+              title={title}
+              allow="payment"
+              scrolling="no"
+              className="-mt-[18px] block h-[820px] w-full border-0 bg-black sm:h-[760px]"
+            />
+          </div>
         ) : (
           <div
             className="flex h-[820px] items-center justify-center rounded-[1.25rem] bg-black text-sm text-white/45 sm:h-[760px]"
