@@ -1,0 +1,5 @@
+{
+  "name": "da-thumbnails",
+  "private": true,
+  "dependencies": { "@fontsource/anton": "^5.3.1" }
+}

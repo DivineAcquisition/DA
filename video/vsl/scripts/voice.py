@@ -1,6 +1,8 @@
+"""Times the narration: adds pauses, sets tempo, writes out/vo.wav and cues.json."""
 import json,subprocess,numpy as np,re
 from scipy.io import wavfile
-SR=48000; TEMPO=1.04; HEAD=0.7
+EDIT=json.load(open('edit.json'))          # tempo, lead-in, and pauses added before a phrase
+SR=48000; TEMPO=EDIT['tempo']; HEAD=EDIT['head']
 raw=subprocess.run(['ffmpeg','-nostdin','-v','error','-i','audio/src/voice-take.mp3','-f','f32le','-ac','1','-ar',str(SR),'-'],capture_output=True).stdout
 x=np.frombuffer(raw,dtype=np.float32).copy()
 ws=json.load(open('audio/src/voice-take.words.json'))
@@ -16,8 +18,8 @@ def find(p):
     p=[norm(w) for w in p.split()]
     for i in range(len(txt)):
         if txt[i:i+len(p)]==p: return i
-    raise SystemExit('nf '+' '.join(p))
-ins={find("And that's precisely"):.2, find("At Divine"):1.0, find("What happens to"):.45, find("That's a potential"):.6, len(ws)-2:.1, find("And even if"):.2, find("That clarity"):.35, find("Now, imagine"):.2}
+    raise SystemExit('edit.json phrase not in the narration: '+' '.join(p))
+ins={len(ws)+i if isinstance(i,int) and i<0 else find(i):sec for i,sec in EDIT['pauses']}
 # cut at quietest point inside the gap before word i
 env=np.convolve(x**2,np.ones(480)/480,'same')
 out=[];words=[];pos=0;shift=0.0
