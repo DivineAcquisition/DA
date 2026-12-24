@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils';
 
 import { DemoWindow, reveal, usePlayOnce } from './demo-window';
 
-/* The hero's product window: find opportunities, size the best one, recommend
+/* The opportunity assessment window: find opportunities, size the best one, recommend
    what to build. The numbers follow the video and the calculator below. */
 
 const STAGES = [

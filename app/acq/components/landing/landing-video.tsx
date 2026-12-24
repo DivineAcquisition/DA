@@ -54,10 +54,12 @@ export function LandingVideo() {
               src={LANDING_VIDEO.poster}
               alt={LANDING_VIDEO.posterAlt}
               fill
-              sizes="(min-width: 1200px) 1136px, 100vw"
+              sizes="(min-width: 1080px) 1000px, 100vw"
+              loading="eager"
+              fetchPriority="high"
               className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.015]"
             />
-            <span className="absolute top-[46%] left-[56.5%] flex size-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-[#5a23fc] shadow-[0_18px_50px_-10px_rgba(20,0,80,0.8)] transition-transform duration-300 group-hover:scale-105 sm:size-20 lg:size-24">
+            <span className="absolute top-[41%] left-[63.3%] flex size-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-[#5a23fc] shadow-[0_18px_50px_-10px_rgba(20,0,80,0.8)] transition-transform duration-300 group-hover:scale-105 sm:size-20 lg:size-24">
               <Play className="ml-[6%] size-[42%] fill-current" strokeWidth={1.5} aria-hidden />
             </span>
             <span className="absolute right-3 bottom-3 rounded-lg bg-[#0b0a11]/85 px-2.5 py-1 text-[13px] font-medium text-white tabular-nums sm:right-5 sm:bottom-5">

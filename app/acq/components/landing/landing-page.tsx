@@ -11,9 +11,9 @@ import {
   LANDING_FINAL,
   LANDING_FOUNDER,
   LANDING_HERO,
+  LANDING_HOW,
   LANDING_META,
   LANDING_SCHEDULE_ANCHOR,
-  LANDING_VIDEO,
 } from '@/lib/acq/landing-content';
 import { CONTACT_EMAIL, FOUNDER, PRIVACY_URL, SITE } from '@/lib/site/content';
 import { cn } from '@/lib/utils';
@@ -28,8 +28,8 @@ import { LandingVideo } from './landing-video';
 import { OpportunityCalculator } from './opportunity-calculator';
 
 /*
- * acq.divineacquisition.io: the discovery call landing page. Hero with a
- * product demonstration, the VSL, four capabilities, the Opportunity
+ * acq.divineacquisition.io: the discovery call landing page. The VSL
+ * under the headline, a product demonstration, four capabilities, the Opportunity
  * Calculator, the approach and founder, FAQ, and the live booking calendar.
  * Copy: lib/acq/landing-content.ts. Design: app/site/site.css.
  */
@@ -63,17 +63,22 @@ export function LandingPage({ calendarUrl, canonical }: { calendarUrl: string; c
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
       <LandingNav />
       <main id="top">
-        <section className="relative overflow-hidden pt-32 pb-20 sm:pt-44 sm:pb-28">
+        <section className="relative overflow-hidden pt-28 pb-16 sm:pt-32 sm:pb-20">
           <div aria-hidden className="pointer-events-none absolute inset-0">
             <div className="da-grid absolute inset-0" />
             <div className="da-glow-hero absolute inset-x-0 top-0 h-[1100px]" />
             <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-b from-transparent to-[#0b0a11]" />
           </div>
           <div className={cn(shell, 'relative')}>
-            <div className="mx-auto flex max-w-5xl flex-col items-center text-center">
-              <h1 className="da-display da-gradient-text pb-1 text-[2.4rem] leading-[1.05] font-semibold text-balance sm:text-6xl lg:text-[4.5rem]">{LANDING_HERO.headline}</h1>
-              <p className="mt-6 max-w-[42rem] text-lg leading-relaxed text-pretty text-[#d6d0ea] sm:text-xl">{LANDING_HERO.lead}</p>
-              <div className="mt-9 flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:items-center">
+            <h1 className="da-display da-gradient-text mx-auto max-w-[70rem] pb-1 text-center text-[2.2rem] leading-[1.07] font-semibold text-balance sm:text-5xl lg:text-[3.6rem]">
+              {LANDING_HERO.headline}
+            </h1>
+            <div className="mx-auto mt-8 max-w-[1000px] sm:mt-10">
+              <LandingVideo />
+            </div>
+            <div className="mx-auto mt-10 flex max-w-5xl flex-col items-center text-center sm:mt-12">
+              <p className="max-w-[42rem] text-lg leading-relaxed text-pretty text-[#d6d0ea] sm:text-xl">{LANDING_HERO.lead}</p>
+              <div className="mt-8 flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:items-center">
                 <ButtonLink href={LANDING_SCHEDULE_ANCHOR} cta="discovery_call" placement="hero">
                   {LANDING_CTA}
                 </ButtonLink>
@@ -82,17 +87,14 @@ export function LandingPage({ calendarUrl, canonical }: { calendarUrl: string; c
                 </ButtonLink>
               </div>
             </div>
-            <div className="mx-auto mt-14 max-w-[1080px] sm:mt-20">
-              <HeroDemo />
-            </div>
           </div>
         </section>
 
-        <section id={LANDING_VIDEO.id} className={cn(section, 'overflow-x-clip')}>
+        <section id={LANDING_HOW.id} className={cn(section, 'overflow-x-clip')}>
           <div className={shell}>
-            <Heading className="mx-auto max-w-3xl text-center">{LANDING_VIDEO.headline}</Heading>
-            <div className="mt-12 sm:mt-16">
-              <LandingVideo />
+            <Heading className="mx-auto max-w-3xl text-center">{LANDING_HOW.headline}</Heading>
+            <div className="mx-auto mt-12 max-w-[1080px] sm:mt-16">
+              <HeroDemo />
             </div>
           </div>
         </section>

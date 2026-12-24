@@ -23,17 +23,20 @@ export const LANDING_NAV = [
 export const LANDING_HERO = {
   headline: 'Discover Where AI Can Generate the Greatest Return for Your Business.',
   lead: 'We identify opportunities to increase revenue, reduce operating costs and improve business performance through custom-built AI systems.',
-  secondary: { label: 'Explore How It Works', href: '#video' },
+  secondary: { label: 'Explore How It Works', href: '#how-it-works' },
 } as const;
 
 /** Wistia media for the VSL. NEXT_PUBLIC_ACQ_VSL_WISTIA_ID swaps it without a code change. */
 export const LANDING_VIDEO = {
-  id: 'video',
-  headline: 'Interested in implementing AI, but unsure where to start?',
   mediaId: process.env.NEXT_PUBLIC_ACQ_VSL_WISTIA_ID?.trim() || 'v1bn87i8fd',
-  poster: '/acq/vsl-poster.webp',
-  posterAlt: 'Malik Sannie beside the words: Where AI pays, and where it doesn’t.',
+  poster: '/acq/vsl-ask-before-you-buy-ai.webp',
+  posterAlt: 'Malik Sannie beside the words: Ask this before you buy AI. What will it return?',
   length: '2:32',
+} as const;
+
+export const LANDING_HOW = {
+  id: 'how-it-works',
+  headline: 'Interested in implementing AI, but unsure where to start?',
 } as const;
 
 export type CapabilityId = 'acquisition' | 'conversion' | 'retention' | 'operations';
