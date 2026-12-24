@@ -50,7 +50,7 @@ and `vistrial-ingest-backlog` every minute; `vistrial-cross-client-rollup` every
 `sales-report-sweep`, `va-accountability-sweep` and `va-portal-sweep` every 15;
 `ghl-request-log-retention` daily; `vistrial-weekly-snapshots` on Mondays.
 
-**Scheduled in Vercel**: the 11 `/api/cron/*` routes in `vercel.json`.
+**Scheduled in Vercel**: the 13 `/api/cron/*` routes in `vercel.json`.
 
 **Outside services**: HighLevel, Stripe, DocuSeal, Resend, Airtable, Google Drive,
 Meta Conversions API, Anthropic. Anthropic is already used in
