@@ -71,16 +71,16 @@ export function LandingPage({ calendarUrl, canonical }: { calendarUrl: string; c
             <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-b from-transparent to-[#0b0a11]" />
           </div>
           <div className={cn(shell, 'relative')}>
-            <p className="da-banner relative mx-auto mb-5 w-fit rounded-xl p-px sm:mb-6">
+            <h1 className="da-display da-gradient-text mx-auto max-w-[70rem] pb-1 text-center text-[2.2rem] leading-[1.07] font-semibold text-balance sm:text-5xl lg:text-[3.6rem]">
+              {LANDING_HERO.headline}
+            </h1>
+            <p className="da-banner relative z-[1] mx-auto mt-6 w-fit rounded-xl p-px sm:mt-7">
               <span className="da-display relative flex items-center gap-2.5 rounded-[11px] bg-[#150f28] px-4 py-2.5 text-[15px] font-semibold tracking-[-0.01em] text-white sm:px-5 sm:text-base">
                 <Play className="size-4 shrink-0 fill-[#b59aff] text-[#b59aff]" aria-hidden />
                 {LANDING_HERO.banner}
               </span>
             </p>
-            <h1 className="da-display da-gradient-text mx-auto max-w-[70rem] pb-1 text-center text-[2.2rem] leading-[1.07] font-semibold text-balance sm:text-5xl lg:text-[3.6rem]">
-              {LANDING_HERO.headline}
-            </h1>
-            <div className="mx-auto mt-7 max-w-[960px] sm:mt-8">
+            <div className="mx-auto mt-4 max-w-[960px] sm:mt-5">
               <LandingVideo />
             </div>
             <div className="mx-auto mt-10 flex max-w-5xl flex-col items-center text-center sm:mt-12">
