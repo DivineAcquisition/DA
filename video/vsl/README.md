@@ -42,7 +42,7 @@ illustrative example.
 ## Build
 
 Needs Node, Playwright with Chromium, ffmpeg with librubberband, and Python with
-numpy and scipy.
+numpy and scipy (and faster-whisper for a new voice take).
 
 ```sh
 npm install && mkdir -p out
@@ -59,9 +59,11 @@ after changing the picture.
 
 ## Changing the voice
 
-Replace `audio/src/voice-take.mp3` and `audio/src/voice-take.words.json`
-(`[word, start, end]` in seconds), then run the build. The words must match
-`script.txt`. `mix.py` finds the drops from the picture, so the music follows.
+Replace `audio/src/voice-take.mp3`, run `python3 scripts/align.py` to time it and check
+it against `script.txt`, adjust the pauses in `edit.json`, then run the build. `mix.py`
+finds the drops from the picture, so the music follows.
+
+Making a different film: `.claude/skills/explainer-video/SKILL.md`.
 
 ## Files
 
