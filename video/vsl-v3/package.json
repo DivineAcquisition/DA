@@ -1,0 +1,6 @@
+{
+  "name": "da-vsl",
+  "private": true,
+  "type": "module",
+  "dependencies": { "gsap": "^3.13.0" }
+}

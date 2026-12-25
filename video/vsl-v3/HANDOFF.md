@@ -2,11 +2,9 @@
 
 For the Claude session finishing this film. Written 25 December 2026.
 
-**Status:** the sixth script draft is with Malik for approval. No voice recorded, no scenes
-built, nothing rendered. The live film is still v2 (2:32, Wistia `v1bn87i8fd`).
-
-Read `.claude/skills/explainer-video/SKILL.md` first: it covers the method, the tools
-and the mistakes already made. This page covers only what is different in v3.
+**Status:** Malik approved the script on 25 December 2026, with "100 proposals", and the film is
+built. See `README.md` for how it is put together. What is left is "Publishing" below. The
+sections between here and there record the brief and the plan the film was built from.
 
 ## What Malik asked for
 
@@ -44,17 +42,14 @@ additions and that one removal only.
 
 At v2's tempo of 1.04 this runs about 3:09, so leave `tempo` alone.
 
-**Open question for Malik:** the worked example still says "100 estimates", which is v2's
-wording. "Proposals" would suit these buyers better. If Malik agrees, change it in the script,
-in the cue `100 estimates` and on every estimate shown on screen (`Estimate 1047` and others).
-
 Viewers arrive from Malik's YouTube videos, which promise an acquisition system the business
 owns. That is why the film covers finding new customers and says "you own the system".
 
 **Sources.** The journey: `PRACTICES.founder` in `lib/acq/copy.ts`. What the systems do: the
 client quotes and system list in `lib/go/copy.ts`. Ownership: `BUILD_STRIP` in
 `lib/site/content.ts`. Finding new customers: "Acquisition" in `LANDING_CAPABILITIES`; it is an
-offer, not a client result. Malik has not confirmed the wording. Leave client figures out:
+offer, not a client result. Malik approved the wording and confirmed that clients own their systems.
+Leave client figures out:
 "$16K" and "41%" are credited to two different clients on two pages.
 
 ## Build

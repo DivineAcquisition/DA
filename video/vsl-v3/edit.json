@@ -1,0 +1,66 @@
+{
+ "tempo": 1.04,
+ "head": 0.7,
+ "pauses": [
+  [
+   "You have employees",
+   0.2
+  ],
+  [
+   "Meanwhile,",
+   0.1
+  ],
+  [
+   "And that's precisely",
+   0.2
+  ],
+  [
+   "At Divine",
+   1.0
+  ],
+  [
+   "My name is",
+   0.45
+  ],
+  [
+   "We begin by",
+   0.15
+  ],
+  [
+   "What happens to",
+   0.45
+  ],
+  [
+   "It connects",
+   0.35
+  ],
+  [
+   "Now, imagine",
+   0.2
+  ],
+  [
+   "That's a potential",
+   0.6
+  ],
+  [
+   "We can also",
+   0.25
+  ],
+  [
+   "So, if you're",
+   0.15
+  ],
+  [
+   "And even if",
+   0.2
+  ],
+  [
+   "That clarity",
+   0.35
+  ],
+  [
+   "So schedule your",
+   0.1
+  ]
+ ]
+}
