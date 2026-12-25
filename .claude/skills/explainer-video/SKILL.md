@@ -9,6 +9,8 @@ The first film is `video/vsl`: 2:32, 1080p60, live on acq.divineacquisition.io a
 Wistia media `v1bn87i8fd`. It is the approved reference for style.
 Reuse its system rather than copying its scenes.
 
+A longer version is in progress: see `video/vsl-v3/HANDOFF.md`.
+
 ## How it works
 
 The film is an HTML page animated with GSAP. Every movement is attached to a
