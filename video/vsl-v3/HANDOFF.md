@@ -28,23 +28,20 @@ Everything else stays as in v2: Malik's cloned voice, look, music, claims and en
 | 1:17 | "**That's why** we begin by understanding..." | Two words added |
 | 1:44 | "...system that **connects the tools you already use,** analyzes..." | Pays off the new section |
 
-Estimated length is 3:09, from v2's real pace (0.336 seconds a word, pauses included)
+Estimated length is 3:10, from v2's real pace (0.336 seconds a word, pauses included)
 plus 1.6 seconds of new pauses. That leaves almost no room. If the recording runs long,
 raise `tempo` in `edit.json` from 1.04 to at most 1.07 before cutting words.
 
-### The journey is not written yet
+### The journey: drafted, waiting for Malik's approval
 
-The founder passage uses only what the company site already says about Malik
-(`FOUNDER_SECTION` in `lib/site/corporate.ts`). It contains no journey, because none of
-the facts are in this repo. Ask Malik:
+The founder passage is drafted from the first-person founder copy on the practices page
+(`PRACTICES.founder` in `lib/acq/copy.ts`): ran ads across a few industries, leads came in
+and then sat, stopped selling traffic and built the systems underneath. Malik has not yet
+confirmed it. **Do not record until Malik does.** Keep the passage to about 40 words, or the
+film passes 3:10. Never invent years, clients, results or credentials.
 
-- What did you do before Divine Acquisition?
-- What did you see, or go through, that made you start it?
-
-Then **replace** "My work brings business strategy and engineering together" with one or
-two sentences in Malik's own words. Keep the whole passage to about 40 words, or the film
-passes 3:10. Never invent years, clients, results or credentials. If Malik gives nothing,
-the passage works as it stands.
+It replaced "My work brings business strategy and engineering together, and I built this firm
+on one belief: technology should be judged by the value it creates, not by how new it is."
 
 ## Build
 
@@ -57,7 +54,7 @@ pip install numpy scipy faster-whisper
 Then follow the skill from step 3. Leave `video/vsl` alone: it is the source of the live film.
 
 **Voice.** Record the whole script again rather than splicing new lines into the old take,
-so the tone matches throughout. It is about 540 words, roughly 750 Magnific credits a take.
+so the tone matches throughout. It is 545 words, roughly 750 Magnific credits a take.
 "DA founder (pitch)" lives in Malik's Magnific account, so the Magnific connector must be
 signed in to that same account. If the voice is not listed, stop and ask. Do not substitute
 another voice.
@@ -105,8 +102,8 @@ customer's details agree. Keep it under two seconds, then go into the existing s
 
 ### Founder, about 1:05 to 1:17
 
-- Malik's name in large type with "Founder, Divine Acquisition". Then the belief as a
-  statement: "value it creates" lit, "how new it is" dimmed.
+- Malik's name in large type with "Founder, Divine Acquisition". Then leads arriving in an
+  inbox and sitting there unanswered, and "better systems" as the statement that lights up.
 - Photo is Malik's choice. The approved portrait is `public/site/malik-sannie.webp`: black
   and white, 900 x 1002, taken in a bar with two other people behind. Crop or mask them
   out. Never retouch the face. Malik may prefer a more professional photo, so ask. Type
