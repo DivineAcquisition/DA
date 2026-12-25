@@ -15,8 +15,10 @@ and the mistakes already made. This page covers only what is different in v3.
 2. The offer, in Malik's words: "We identify opportunities for profitable growth and engineer custom AI systems to capitalize on them."
    The goal is AI for acquisition and growth. Other areas are an extension.
 3. More on scattered systems, tools and data.
-4. Malik's journey, very brief but specific, opening with "My name is Malik". It names the kind
-   of companies Malik has helped and what the systems do. Placement is left to us.
+4. Malik's journey, very brief but specific, opening with "My name is Malik". It says what
+   the systems do for the companies Malik has helped. Placement is left to us.
+   **Positioning is horizontal: name no industry, in the words or on screen.** Show relevance by
+   function (missed calls, quotes, repeat customers).
 5. The approved portrait, `public/site/malik-sannie.webp`, in the founder scene.
 6. A length of 3:00 to 3:10.
 7. To examine the exact words first. **Do not record until Malik approves the script.**
@@ -25,7 +27,7 @@ Everything else stays as in v2: Malik's cloned voice, look, music, claims and en
 
 ## Script
 
-`script.txt` is the full text to be spoken: v2 plus four added passages, 559 words. Check with
+`script.txt` is the full text to be spoken: v2 plus four added passages, 557 words. Check with
 `diff video/vsl/script.txt video/vsl-v3/script.txt`: it must show additions only.
 
 | About | Added passage | After |
@@ -39,8 +41,8 @@ At v2's tempo of 1.04 this runs about 3:15. Set `tempo` in `edit.json` to 1.07 f
 3:10. There is no room for more words.
 
 **Sources for the founder passage.** The journey: `PRACTICES.founder` in `lib/acq/copy.ts`.
-"Home service companies" and the three systems: the client quotes and system list in
-`lib/go/copy.ts`. Malik has not confirmed the wording. Med spas, roofing and other pages are
+The three systems: the client quotes and system
+list in `lib/go/copy.ts`, all from cleaning companies. Malik has not confirmed the wording. Med spas, roofing and other pages are
 markets Malik advertises to, not proof of clients, so do not name them. Leave client figures
 out: "$16K" and "41%" are credited to two different clients on two pages.
 
@@ -55,7 +57,7 @@ pip install numpy scipy faster-whisper
 Then follow the skill from step 3. Leave `video/vsl` alone: it is the source of the live film.
 
 **Voice.** Record the whole script again rather than splicing new lines into the old take,
-so the tone matches throughout. It is about 559 words, roughly 750 Magnific credits a take.
+so the tone matches throughout. It is about 557 words, roughly 750 Magnific credits a take.
 "DA founder (pitch)" lives in Malik's Magnific account, so the Magnific connector must be
 signed in to that same account. If the voice is not listed, stop and ask. Do not substitute
 another voice.
