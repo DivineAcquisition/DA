@@ -175,10 +175,10 @@ const tools = parent => TOOLS.map(([t, col, x, y, w, h, rot, dim, rows]) => ({ c
   }));
   $$('svg', svg).forEach(n => n.remove()); S('dim', tk + .4, .3);
   // the camera visits each window as it is named: same client, different details
-  const visit = (i, t, x, y) => { tl.to(w, { ...view(x, y, 1.62), duration: .8, ease: IO }, t - .42);
+  const visit = (i, t, x, y, next) => { tl.to(w, { ...view(x, y, 1.62), duration: .8, ease: IO }, t - .42).to(w, { ...view(x, y, 1.71), duration: next - t - .4, ease: LIN }, t + .38);
     win.forEach(({ n, dim }, j) => tl.to(n, { opacity: j === i ? 1 : dim ? .2 : .3, duration: .4, ease: IO2 }, t - .3));
     ft($('.hl', win[i].n), { opacity: 0 }, { opacity: 1, duration: .35, ease: 'power2.out' }, t); S('pop', t, .55); };
-  visit(0, l1w, 440, 340); visit(1, l2w, 1480, 340); visit(2, l3w, 960, 790);
+  visit(0, l1w, 440, 340, l2w); visit(1, l2w, 1480, 340, l3w); visit(2, l3w, 960, 790, gr - .03);
   // growth already paid for falls between two of them
   win.forEach(({ n, dim }) => tl.to(n, { opacity: dim ? .5 : .85, duration: .5, ease: IO2 }, gr - .35));
   tl.to(w, { ...view(1310, 610, 1.3), duration: 1.1, ease: IO }, gr - .45);
