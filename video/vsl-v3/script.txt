@@ -8,7 +8,7 @@ Because at the end of the day, you’re running a business.
 
 You have employees to manage, customers to acquire, overhead to cover and profit margins to protect.
 
-And everything you know about your customers is scattered across tools that don’t talk to each other. Your leads are in one, estimates in another, and half the history in someone’s inbox. So growth you’ve already paid for slips away.
+Meanwhile, your customer data is scattered across tools that don’t talk to each other. Leads in one, estimates in another, half the history in someone’s inbox. So growth you’ve already paid for slips away.
 
 The last thing you need is another software subscription that creates more work for your team.
 
@@ -16,7 +16,7 @@ And that’s precisely where we come in.
 
 At Divine Acquisition, we’re an AI engineering and management consulting firm that helps businesses identify and capitalize on opportunities for profitable growth.
 
-My name is Malik. I used to run ads, and I watched good leads go cold because nobody followed up. So I started building systems that do. I’ve helped companies use AI the right way: booking missed calls, following up on every quote, and turning one-time customers into regulars.
+My name is Malik. I used to run ads, and I watched good leads go cold because nobody followed up. So now I help companies use AI the right way: answering new leads, following up on every quote, and bringing past customers back.
 
 We begin by understanding the economics of your business.
 
@@ -30,7 +30,7 @@ Who’s following up with them? How frequently? Do you even know why they didn�
 
 We could engineer an intelligent system that analyzes those opportunities, identifies purchasing intent, coordinates personalized follow-ups and brings interested customers back into conversations with your sales team.
 
-It connects the tools you already use, so it knows the full history, and nobody types it twice.
+It connects the tools you already use, so it knows every customer’s history. And you own it.
 
 Now, imagine that system helped you close just 3 additional customers per month, with each generating $2,000 in gross profit.
 
@@ -39,6 +39,8 @@ That’s a potential $72,000 in additional annual gross profit before implementa
 That’s how we approach artificial intelligence.
 
 We identify the opportunity, quantify its potential financial impact and engineer the solution around your existing business.
+
+We can also find new customers showing signs they’re ready to buy, before they ever contact you.
 
 So, if you’re interested in understanding where AI could generate the greatest return within your company, schedule a discovery call with us below.
 
