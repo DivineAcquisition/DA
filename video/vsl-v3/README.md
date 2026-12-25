@@ -43,21 +43,16 @@ costs" beside the number. Reeves Group and the other names on screen are made up
 
 ## Build
 
-Two files are **not in this repository**, because the repository is public:
+Malik's voice recording, `audio/src/voice-take.mp3`, is **not in this repository**, because the
+repository is public. It is "DA founder (natural)" in Magnific: eleven_v4, stability 0.55,
+similarity 0.9, directed as "relaxed, natural, low steady voice, brisk conversational pace".
+Malik chose it over the earlier, higher "pitch" recording. The take is in Malik's Magnific
+library, 2:56 long. Leave `tempo` at 1.0: no speeding up. Without it, everything except the sound
+can still be built from the saved timings.
 
-- `audio/src/voice-take.mp3`: Malik's voice, "DA founder (natural)" in Magnific, eleven_v4,
-  stability 0.55, similarity 0.9, directed as "relaxed, natural, low steady voice, brisk
-  conversational pace". Malik chose this over the earlier, higher "pitch" recording. The take is
-  in Malik's Magnific library, 2:56 long. Leave `tempo` at 1.0: no speeding up.
-- `audio/src/music-yellow-sip.mp3`: the track Malik supplied (2:03). Ask Malik for it. The
-  licence for commercial use was not confirmed as of 25 December 2026.
-
-Without them, everything except the sound can still be built from the saved timings.
-
-**Music.** 122 BPM. `scripts/mix.py` cuts it on the beat: the first drop on the logo, a
-muffled breakdown under "the remaining 80", silence and then the second drop on $72,000, and the
-outro as the last word ends. It adds reverb into each change, bass lift on the drops, a treble
-dip under speech and a light tremolo on the quiet sections.
+The music is the same track as v2, recut by `scripts/mix.py`. A version with a track Malik
+supplied ("Yellow Sip") was made and dropped on 25 December 2026; its mix script is in this
+file's history, at commit 54a821a.
 
 ```sh
 npm install && pip install numpy scipy pocketsphinx && mkdir -p out
