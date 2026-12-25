@@ -1,6 +1,6 @@
 # Divine Acquisition VSL v3
 
-Explainer film, 3:07, 1920×1080 at 60 fps. Same system as `video/vsl`: an HTML composition
+Explainer film, 3:04, 1920×1080 at 60 fps. Same system as `video/vsl`: an HTML composition
 driven by the narration's word timings, so re-recording the voice re-times the picture.
 
 ## Script
@@ -20,33 +20,44 @@ costs" beside the number. Reeves Group and the other names on screen are made up
 | Time | Beat | Picture |
 |---|---|---|
 | 0:00 | The viewer's question | Prompt bar types "How do I implement AI in my business?" |
-| 0:09 | Where, how much, what return | Three cards, none with an answer |
-| 0:18 | You're running a business | Team, customers, overhead and margin panels |
+| 0:08 | Where, how much, what return | Three cards, none with an answer |
+| 0:17 | You're running a business | Team, customers, overhead and margin panels |
 | 0:26 | Scattered tools | One client splits into five windows that never connect; a proposal falls through the gap |
 | 0:37 | Another subscription | Software cards bury the windows |
-| 0:42 | Where we come in | It all collapses into the star, then the logo |
-| 0:54 | Malik | Portrait; three leads go cold, then get answered |
-| 1:08 | Your economics | Camera travels a driver tree, one branch per question |
-| 1:19 | 100 proposals, 20 customers | 100 tiles, 20 light up, the other 80 form the number 80 |
-| 1:27 | Who's following up? | One proposal's record: nobody, once, unknown |
-| 1:32 | The system | Reads, scores, follows up, books the call |
-| 1:43 | Connected, and yours | The same five windows join and agree; "You own the system." |
-| 1:49 | Just 3 more | 3 of the 80 come back, $2,000 each |
-| 1:57 | $72,000 | Twelve months of bars |
+| 0:41 | Where we come in | It all collapses into the star, then the logo |
+| 0:53 | Malik | Portrait; three leads go cold, then get answered |
+| 1:06 | Your economics | Camera travels a driver tree, one branch per question |
+| 1:18 | 100 proposals, 20 customers | 100 tiles, 20 light up, the other 80 form the number 80 |
+| 1:26 | Who's following up? | One proposal's record: nobody, once, unknown |
+| 1:31 | The system | Reads, scores, follows up, books the call |
+| 1:42 | Connected, and yours | The same five windows join and agree; "You own the system." |
+| 1:48 | Just 3 more | 3 of the 80 come back, $2,000 each |
+| 1:56 | $72,000 | Twelve months of bars |
 | 2:04 | The method | Identify, quantify, engineer |
-| 2:14 | New clients | Buying signals outside the pipeline are drawn into it |
-| 2:19 | Your greatest return, and booking | Heat map, then the calendar |
-| 2:27 | On the call | Examine, identify, decide |
-| 2:43 | Yours either way | The opening questions return, answered |
-| 2:58 | That clarity is yours to keep | Violet full frame |
-| 3:01 | Schedule your discovery call | The arrow opens into the button and stays to the last frame |
+| 2:13 | New clients | Buying signals outside the pipeline are drawn into it |
+| 2:18 | Your greatest return, and booking | Heat map, then the calendar |
+| 2:26 | On the call | Examine, identify, decide |
+| 2:40 | Yours either way | The opening questions return, answered |
+| 2:54 | That clarity is yours to keep | Violet full frame |
+| 2:57 | Schedule your discovery call | The arrow opens into the button and stays to the last frame |
 
 ## Build
 
-The recording is **not in this repository**, because the repository is public. Download it from
-Magnific ("DA founder (pitch)", recorded 25 December 2026, 3:07 long, starts "You're probably
-watching this") to `audio/src/voice-take.mp3`. Without it, everything except the sound can still
-be built from the saved timings.
+Two files are **not in this repository**, because the repository is public:
+
+- `audio/src/voice-take.mp3`: Malik's voice, "DA founder (natural)" in Magnific, eleven_v4,
+  stability 0.55, similarity 0.9, directed as "relaxed, natural, low steady voice, brisk
+  conversational pace". Malik chose this over the earlier, higher "pitch" recording. The take is
+  in Malik's Magnific library, 2:56 long. Leave `tempo` at 1.0: no speeding up.
+- `audio/src/music-yellow-sip.mp3`: the track Malik supplied (2:03). Ask Malik for it. The
+  licence for commercial use was not confirmed as of 25 December 2026.
+
+Without them, everything except the sound can still be built from the saved timings.
+
+**Music.** 122 BPM. `scripts/mix.py` cuts it on the beat: the first drop on the logo, a
+muffled breakdown under "the remaining 80", silence and then the second drop on $72,000, and the
+outro as the last word ends. It adds reverb into each change, bass lift on the drops, a treble
+dip under speech and a light tremolo on the quiet sections.
 
 ```sh
 npm install && pip install numpy scipy pocketsphinx && mkdir -p out

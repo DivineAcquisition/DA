@@ -35,7 +35,7 @@ for i,(t,s,e) in enumerate(ws):
     words.append([t,s+shift,e+shift])
 out.append(x[pos:]); y=np.concatenate(out)
 wavfile.write('out/vo_raw.wav',SR,y)
-if HAVE: subprocess.run(['ffmpeg','-nostdin','-v','error','-y','-i','out/vo_raw.wav','-af',f'rubberband=tempo={TEMPO}:formant=preserved:pitchq=quality,highpass=f=70,equalizer=f=240:t=q:w=1:g=-1.5,equalizer=f=3800:t=q:w=1:g=1.5,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=140:makeup=2,adelay={int(HEAD*1000)}:all=1','-ar',str(SR),'-ac','1','out/vo.wav'],check=True)
+if HAVE: subprocess.run(['ffmpeg','-nostdin','-v','error','-y','-i','out/vo_raw.wav','-af',f'rubberband=tempo={TEMPO}:formant=preserved:pitchq=quality,highpass=f=60,equalizer=f=150:t=q:w=.9:g=1.5,treble=g=-5:f=5200,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=140:makeup=2,adelay={int(HEAD*1000)}:all=1','-ar',str(SR),'-ac','1','out/vo.wav'],check=True)
 cues=[[t,round(s/TEMPO+HEAD,3),round(e/TEMPO+HEAD,3)] for t,s,e in words]
 json.dump(cues,open('cues.json','w'))
 print(len(cues),cues[-1]); 
