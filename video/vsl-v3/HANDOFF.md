@@ -27,7 +27,7 @@ Everything else stays as in v2: Malik's cloned voice, look, music, claims and en
 
 ## Script
 
-`script.txt` is the full text to be spoken: v2 plus five added passages, 561 words. Check with
+`script.txt` is the full text to be spoken: v2 plus five added passages, 558 words. Check with
 `diff video/vsl/script.txt video/vsl-v3/script.txt`: it must show additions only.
 
 | About | Added passage | After |
@@ -42,7 +42,7 @@ At v2's tempo of 1.04 this runs about 3:15. Set `tempo` in `edit.json` to 1.07 f
 3:10. There is no room for more words.
 
 Viewers arrive from Malik's YouTube videos, which promise an acquisition system the business
-owns. That is why the film covers finding new customers and says "you own it".
+owns. That is why the film covers finding new customers and says "you own the system".
 
 **Sources.** The journey: `PRACTICES.founder` in `lib/acq/copy.ts`. What the systems do: the
 client quotes and system list in `lib/go/copy.ts`. Ownership: `BUILD_STRIP` in
@@ -61,7 +61,7 @@ pip install numpy scipy faster-whisper
 Then follow the skill from step 3. Leave `video/vsl` alone: it is the source of the live film.
 
 **Voice.** Record the whole script again rather than splicing new lines into the old take,
-so the tone matches throughout. It is about 561 words, roughly 750 Magnific credits a take.
+so the tone matches throughout. It is about 558 words, roughly 750 Magnific credits a take.
 "DA founder (pitch)" lives in Malik's Magnific account, so the Magnific connector must be
 signed in to that same account. If the voice is not listed, stop and ask. Do not substitute
 another voice.
