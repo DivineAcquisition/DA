@@ -2,46 +2,43 @@
 
 For the Claude session finishing this film. Written 25 December 2026.
 
-**Status:** the script and music edit are ready. No voice recorded, no scenes built,
-nothing rendered. The live film is still v2 (2:32, Wistia `v1bn87i8fd`).
+**Status:** the second script draft is with Malik for approval. No voice recorded, no scenes
+built, nothing rendered. The live film is still v2 (2:32, Wistia `v1bn87i8fd`).
 
 Read `.claude/skills/explainer-video/SKILL.md` first: it covers the method, the tools
 and the mistakes already made. This page covers only what is different in v3.
 
 ## What Malik asked for
 
-1. A new section on scattered tools, systems and data, with nothing talking to each other.
-2. A brief part about Malik and Malik's journey.
-3. A length of 3:00 to 3:10.
-4. To examine the exact words first. **Do not record until Malik approves the script.**
+1. Mainly: more on scattered systems, tools and data, and on how AI helps with acquisition
+   and the other areas of the business.
+2. Malik's journey kept very brief. Placement is left to us.
+3. The approved portrait, `public/site/malik-sannie.webp`, in the founder scene.
+4. A length of 3:00 to 3:10.
+5. To examine the exact words first. **Do not record until Malik approves the script.**
 
 Everything else stays as in v2: Malik's cloned voice, look, music, claims and ending.
 
 ## Script
 
-`script.txt` is the full text to be spoken. Three passages are new and one line changed:
+`script.txt` is the full text to be spoken: 545 words, about 3:10 from v2's real pace. If the
+recording runs long, raise `tempo` in `edit.json` from 1.04 to at most 1.07 before cutting.
 
-| About | Passage | Change |
+| About | Section | Against v2 |
 |---|---|---|
-| 0:28 | "And the tools that were supposed to make this easier? They're scattered." to "slip through the gaps." | New |
-| 1:05 | "I'm Malik Sannie, the founder..." | New |
-| 1:17 | "**That's why** we begin by understanding..." | Two words added |
-| 1:44 | "...system that **connects the tools you already use,** analyzes..." | Pays off the new section |
+| 0:00 | Opening questions, running a business | Nearly the same |
+| 0:27 | Scattered tools, the cost to the team, why adding an AI tool does not fix it | New |
+| 1:08 | "That's precisely where we come in", then the journey in 32 words | New |
+| 1:21 | Connect the tools, put AI to work across them, four areas, one clear picture | New |
+| 2:00 | 100 estimates to $72,000, framed as "just one area" | Trimmed |
+| 2:30 | Economics first: identify, quantify, engineer | Condensed |
+| 2:40 | Discovery call and close | Trimmed |
 
-Estimated length is 3:10, from v2's real pace (0.336 seconds a word, pauses included)
-plus 1.6 seconds of new pauses. That leaves almost no room. If the recording runs long,
-raise `tempo` in `edit.json` from 1.04 to at most 1.07 before cutting words.
-
-### The journey: drafted, waiting for Malik's approval
-
-The founder passage is drafted from the first-person founder copy on the practices page
-(`PRACTICES.founder` in `lib/acq/copy.ts`): ran ads across a few industries, leads came in
-and then sat, stopped selling traffic and built the systems underneath. Malik has not yet
-confirmed it. **Do not record until Malik does.** Keep the passage to about 40 words, or the
-film passes 3:10. Never invent years, clients, results or credentials.
-
-It replaced "My work brings business strategy and engineering together, and I built this firm
-on one belief: technology should be judged by the value it creates, not by how new it is."
+The argument: AI can only work with what it can see, so connecting the systems comes first.
+The four areas are the live landing page's capabilities (`LANDING_CAPABILITIES`), with
+"sales" spoken for "conversion" and "past customers" for "retention". The journey comes from
+`PRACTICES.founder` in `lib/acq/copy.ts`; Malik has not confirmed the wording. Never invent
+years, clients, results or credentials.
 
 ## Build
 
@@ -54,13 +51,17 @@ pip install numpy scipy faster-whisper
 Then follow the skill from step 3. Leave `video/vsl` alone: it is the source of the live film.
 
 **Voice.** Record the whole script again rather than splicing new lines into the old take,
-so the tone matches throughout. It is 545 words, roughly 750 Magnific credits a take.
+so the tone matches throughout. It is about 545 words, roughly 750 Magnific credits a take.
 "DA founder (pitch)" lives in Malik's Magnific account, so the Magnific connector must be
 signed in to that same account. If the voice is not listed, stop and ask. Do not substitute
 another voice.
 
-**Pauses.** Add to `edit.json`: about 0.5 s before "And none of them", 0.6 s before
-"I'm Malik" and 0.3 s before "That's why we begin". The existing entries all still match.
+**Pauses.** Rework `edit.json`: the entries "And that's precisely" and "At Divine" no longer
+match. Add about 0.5 s before "And none of them", 0.6 s before "I'm Malik", 0.3 s before
+"In acquisition" and 0.5 s before "So, what could".
+
+**Audio in git.** Malik has not agreed to publish a new recording. Keep it out of this public
+repo unless Malik does.
 
 **Music.** `scripts/mix.py` here already differs from v2. It repeats bars to fill longer
 sections. A 3:09 dry run with moved markers had no gaps, held -14 LUFS and peaked at
@@ -68,48 +69,37 @@ sections. A 3:09 dry run with moved markers had no gaps, held -14 LUFS and peake
 
 ## Changes in `film.js`
 
-All 107 cue phrases were checked against the new script. The table lists what must change.
-Everything else re-times itself.
+The order changed, so more is rebuilt than reused, and about 44 of v2's 107 cue phrases no
+longer exist. Reuse the opening, the 100 estimates, the $72,000 and the closing scenes. Check
+every `C()` phrase once the word timings exist, and search with `after` where words repeat.
 
-| Where | Change |
-|---|---|
-| Scene `s4`, block 3 | It now has to end when the scattered section starts, at `C('And the tools that')`, and the software pile-on starts later, at `C('The last thing')`. Split it: the four panels, then the new scene, then the pile-on and the collapse into the star |
-| New scene, scattered tools | See below |
-| Scene `s5`, block 4 | `end` is `C('We begin by')`. Change it to the start of the founder passage, `C('I’m Malik')`, or the logo scene runs through it |
-| New scene, founder | See below |
-| Scene `s6`, block 5 | Starts at `C('We begin by')`. Start it at `C('That’s why we begin')` and change the lead text to match the words |
-| `an` in block 8 and the `#tag` line at the end of block 6 | `C('that analyzes')` no longer exists. Use `C('analyzes those')`. Add a short beat at `C('connects the tools')` |
-| `C('just three')` | Matches only if the transcript writes "three". If `align.py` returns "3", change the phrase |
+### Scattered tools, 0:27 to 1:08
 
-### Scattered tools, about 0:28 to 0:50
+- The four panels break into separate windows that drift apart: a lead inbox, an estimate
+  list, a calendar, invoices, a customer record. Generic windows, no real brands. The
+  **same customer** is in all of them with details that disagree.
+- "None of them talk to each other": pull back. Lines reach between windows and stop short.
+  This is the strongest frame of the section, so hold it.
+- "Copying the same information": a cursor carries one name from window to window. A lead's
+  waiting time climbs, and a follow-up passes its date.
+- "It can only work with what it can see": an AI panel lights one window, the rest stay dark.
 
-- "They're scattered": the four panels break into separate app windows that drift apart,
-  each with its own look: a lead inbox, an estimate list, a calendar, an invoice, a
-  customer record. Use generic windows, no real brands.
-- "Leads", "estimates", "schedule, invoices and customer history": the camera visits each
-  window as it is named. Show the **same customer** in all of them with details that
-  disagree: a different phone number, an old address, one marked "new lead".
-- "None of them talk to each other": pull back. Lines reach from window to window and stop
-  short. This is the strongest frame of the section, so hold it.
-- "Your team becomes the connection": a cursor copies the same name from window to window.
-- "Slip through the gaps": one estimate tile falls between two windows into the dark. It
-  should look like the tiles in the 100 estimates scene, so the viewer meets it again.
+### Founder, 1:10 to 1:21
 
-### The payoff, about 1:46
+- The portrait beside Malik's name and "Founder, Divine Acquisition". Crop or mask out the
+  two people behind and quieten the bar. Never retouch the face. Quiet and still, no violet
+  full frame. Then one lead goes cold, and lights up again on "building the systems".
 
-At "connects the tools you already use", those windows return, the broken lines join, and the
-customer's details agree. Keep it under two seconds, then go into the existing scene.
+### AI across the business, 1:21 to 2:00
 
-### Founder, about 1:05 to 1:17
-
-- Malik's name in large type with "Founder, Divine Acquisition". Then leads arriving in an
-  inbox and sitting there unanswered, and "better systems" as the statement that lights up.
-- Photo is Malik's choice. The approved portrait is `public/site/malik-sannie.webp`: black
-  and white, 900 x 1002, taken in a bar with two other people behind. Crop or mask them
-  out. Never retouch the face. Malik may prefer a more professional photo, so ask. Type
-  alone also works.
-- Quiet and still. No violet full frame: the film has three, and they belong to the logo,
-  the number and the closing promise.
+- "Connect the tools": the same windows return, the broken lines join and the customer's
+  details agree.
+- One light travels along those lines through four stops, one per area, each a real
+  interface moment: a new lead answered and booked, an open estimate followed up, a quiet
+  customer noticed, an invoice filled in. Same customer throughout, so it reads as one system.
+- "One clear picture": pull back to a single view, with an approval waiting for a person on
+  "stays in control". Then dim all but the estimates and go into the 100 tiles.
+- Label the interface moments "Illustrative example".
 
 ## Before sending it to Malik
 

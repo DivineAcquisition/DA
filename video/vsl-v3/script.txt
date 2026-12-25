@@ -2,11 +2,9 @@ You’re probably watching this because you’re interested in implementing arti
 
 But there are a few questions you want answered first.
 
-Where does AI actually make sense in your company? How much is it going to cost? And more importantly, what kind of return can you reasonably expect from investing in this technology?
+Where does AI actually make sense in your company? How much is it going to cost? And more importantly, what kind of return can you reasonably expect?
 
-Because at the end of the day, you’re running a business.
-
-You have employees to manage, customers to acquire, overhead to cover and profit margins to protect.
+Because at the end of the day, you’re running a business. You have employees to manage, customers to acquire, overhead to cover and profit margins to protect.
 
 And the tools that were supposed to make this easier? They’re scattered.
 
@@ -14,41 +12,43 @@ Your leads are in one system. Your estimates are in another. Your schedule, invo
 
 And none of them talk to each other.
 
-So your team becomes the connection, copying the same information from one screen to the next, while opportunities slip through the gaps.
+So your team becomes the connection, copying the same information from one screen to the next. Leads wait. Follow-ups get missed. And when you want to know how the business is doing, you have to ask around.
 
-The last thing you need is another software subscription that creates more work for your team.
+It’s tempting to add an AI tool and hope that fixes it. But AI can only work with what it can see. With scattered data, it only sees a piece of your business, and you’ve bought one more subscription.
 
-And that’s precisely where we come in.
+That’s precisely where we come in.
 
-At Divine Acquisition, we’re an AI engineering and management consulting firm that helps businesses identify and capitalize on opportunities for profitable growth.
+I’m Malik Sannie, founder of Divine Acquisition. I used to run ads, and I watched good leads go cold because there was no system behind them. So I started building the systems.
 
-I’m Malik Sannie, the founder. I used to run ads across several industries, and kept seeing the same thing: leads came in, then they sat. Those businesses didn’t need more leads. They needed better systems. So I started building them.
+Today, we’re an AI engineering and management consulting firm. We connect the tools you already use, so your information works as one system. Then we put AI to work across it.
 
-That’s why we begin by understanding the economics of your business.
+In acquisition, it can respond to new leads right away, qualify them and get them booked with your team.
 
-How much does it cost you to acquire a customer? How many sales opportunities are going unconverted? How much are you spending on processes that could be handled more efficiently?
+In sales, it can follow up on every open estimate, and show you who’s ready to buy.
 
-Let’s say your business sends out 100 estimates every month, but only 20 turn into paying customers.
+With past customers, it can spot who’s gone quiet, and who’s due to come back.
 
-What happens to the remaining 80?
+In operations, it can take on data entry, scheduling and paperwork.
 
-Who’s following up with them? How frequently? Do you even know why they didn’t move forward?
+And you get one clear picture of your business, while your team stays in control of the decisions that matter.
 
-We could engineer an intelligent system that connects the tools you already use, analyzes those opportunities, identifies purchasing intent, coordinates personalized follow-ups and brings interested customers back into conversations with your sales team.
+So, what could that be worth? Let’s take just one area.
+
+Say your business sends out 100 estimates every month, but only 20 turn into paying customers.
+
+What happens to the remaining 80? Who’s following up with them? Do you even know why they didn’t move forward?
 
 Now, imagine that system helped you close just 3 additional customers per month, with each generating $2,000 in gross profit.
 
 That’s a potential $72,000 in additional annual gross profit before implementation and operating costs.
 
-That’s how we approach artificial intelligence.
+And that’s only one area.
 
-We identify the opportunity, quantify its potential financial impact and engineer the solution around your existing business.
+That’s why we begin with the economics of your business, not the technology. We identify the opportunity, quantify its potential, and engineer the solution around how you already work.
 
-So, if you’re interested in understanding where AI could generate the greatest return within your company, schedule a discovery call with us below.
+Schedule a discovery call with us below. In 30 minutes, we’ll examine how you win customers, how the work gets done, and where your systems are disconnected. Then we’ll determine what’s actually worth building, what isn’t, and what to tackle first.
 
-Here’s what happens on that call. In 30 minutes, we’ll examine how your business wins customers, and how the work gets done. We’ll identify what’s holding back growth, and estimate what it’s costing you. Then we’ll determine what’s actually worth building, what isn’t, and what to tackle first.
-
-And even if we never work together, you’ll leave with something valuable. You’ll know where AI fits in your business, what kind of return it could reasonably produce, and how to use this technology the right way, so it’s built to earn a return on your investment, instead of becoming another expense.
+And even if we never work together, you’ll know where AI fits in your business, and what return it could reasonably produce.
 
 That clarity is yours to keep.
 
