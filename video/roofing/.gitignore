@@ -1,0 +1,5 @@
+node_modules
+out/
+models/
+# Recordings of the voice stay out of this public repo.
+audio/src/voice-*.mp3
