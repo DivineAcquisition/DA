@@ -24,10 +24,8 @@ the figures. Keep their
 industry out of the film, show "Individual client results. Not typical or guaranteed." with them,
 and prefer results from professional firms if Malik supplies any.
 
-**Calculator, before publishing.** The film asks viewers to enter their opportunities and win
-percentage. On the live page, a win rate of 23% or more pushes the target up to the same number, so
-the result reads $0 (`setField` in `lib/acq/opportunity.ts`). Keep the target above the current
-rate first.
+**Calculator.** Fixed on this branch on 26 December 2026: the target rate now moves with the visitor's win
+rate, so entering their own number no longer shows $0. It must be live before this film is.
 
 When it goes live, the banner "Watch 3 Min Breakdown" and `length` on the landing page both change.
 Everything else in `video/vsl-v3/HANDOFF.md` and `README.md` still applies: voice, music,
