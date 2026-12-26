@@ -5,7 +5,7 @@ Malik's scripts for roofing companies, spoken word for word in Malik's own clone
 
 | Cut | Size | Length | Script | Use |
 |---|---|---|---|---|
-| `vsl` | 1920x1080 | 1:54 | `script-vsl.txt` | Landing page video |
+| `vsl` | 1920x1080 | 2:24 | `script-vsl.txt` | Landing page video |
 | `reel` | 1080x1920 | 0:51 | `script-ad.txt` | Facebook and Instagram Reels |
 | `feed` | 1080x1350 | 0:51 | `script-ad.txt` | Facebook main feed |
 
@@ -17,7 +17,7 @@ The running picture is a house for every estimate. 2 x $15,000 x 30% = $9,000. K
 "before system costs" and "Illustrative example" on screen. Addresses and people are made up. Unlike
 the main film, home service words are right here: Malik wrote them for roofers.
 
-The recordings, `audio/src/voice-vsl.mp3` (1:46) and `voice-ad.mp3` (0:46), are not in this public
+The recordings, `audio/src/voice-vsl.mp3` (2:14) and `voice-ad.mp3` (0:46), are not in this public
 repository. Get them from Malik's Magnific library.
 
 ```sh
@@ -29,3 +29,7 @@ python3 scripts/captions.py ad && python3 scripts/mix.py ad
 node scripts/sheet.mjs reel 6 0 4 8            # contact sheet at those seconds
 node scripts/render.mjs reel                   # out/reel.mp4
 ```
+
+`node scripts/poster.mjs out/poster.png` renders `poster.html`, the landing page thumbnail
+(`public/acq/roofing-vsl-unsold-isnt-gone.webp`). The three promises in the VSL are also on the
+roofing page (`lib/acq/roofing-page.ts`), and a test keeps the wording the same in both.

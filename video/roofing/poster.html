@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="style.css">
+<body class="wide"><div id="stage"><div id="bg"><div class="glow g1"></div><div class="glow g2"></div><div class="grid"></div></div>
+<div class="abs" style="left:1010px;top:30px;width:960px;height:1060px"><div class="abs" style="left:20px;top:20px;width:900px;height:900px;border-radius:50%;background:radial-gradient(closest-side,rgba(116,70,255,.75),rgba(90,35,252,.25) 60%,transparent)"></div><img src="assets/malik.webp" style="position:absolute;left:0;top:30px;width:940px"></div>
+<div class="h abs" style="left:110px;top:150px;width:1100px;font-size:150px;line-height:1">Unsold<br>isn’t always<br><span style="color:#7ff0c6">gone.</span></div>
+<div id="hs" class="abs" style="left:110px;top:700px;width:1000px;height:240px"></div></div>
+<script>const g=new Set([1,4,8]);for(let i=0;i<10;i++){const c=g.has(i)?'#52d6a4':'#c98a3a',w=g.has(i)?'#d8fff0':'rgba(255,255,255,.12)',o=g.has(i)?1:.55;document.getElementById('hs').insertAdjacentHTML('beforeend',`<div class="hs" style="left:${(i%5)*176}px;top:${(i/5|0)*150}px;width:140px;height:126px;opacity:${o}"><svg viewBox="0 0 100 90"><rect x="16" y="40" width="68" height="46" rx="5" fill="#3b3163"/><rect x="42" y="56" width="16" height="30" rx="3" fill="${w}"/><path d="M50 5 97 45q3 5-3 5H6q-6 0-3-5Z" fill="${c}"/></svg></div>`)}</script>

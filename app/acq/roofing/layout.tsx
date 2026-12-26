@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: { absolute: ROOFING.meta.title },
   description: ROOFING.meta.description,
-  keywords: ['roofing contractors', 'lead leak audit'],
+  keywords: ['roofing companies', 'revenue opportunity assessment'],
   robots: {
     index: false,
     follow: false,

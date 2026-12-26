@@ -229,7 +229,7 @@ export function RoofingApplyForm({
         <a href={LEGAL_PRIVACY_URL} className={link}>
           Privacy Policy
         </a>
-        , and we&apos;ll email you about your audit. You can unsubscribe anytime.
+        , and we&apos;ll email you about your assessment. You can unsubscribe anytime.
       </p>
     </form>
   );

@@ -72,7 +72,7 @@ export function RoofingFooter({ links, children }: { links?: { href: string; lab
         <div className="flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <Wordmark className="h-7 w-auto" />
-            <p className="da-mono mt-5 text-[11px] tracking-[0.16em] text-white/45 uppercase">Reply · Follow up · Book the inspection</p>
+            <p className="da-mono mt-5 text-[11px] tracking-[0.16em] text-white/45 uppercase">Find · Follow up · Hand off</p>
           </div>
           <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/60">
             {(links ?? []).map((link) => (

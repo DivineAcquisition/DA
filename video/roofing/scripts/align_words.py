@@ -9,7 +9,7 @@ import numpy as np
 from pocketsphinx import Decoder, Config
 cut = sys.argv[1]                       # vsl or ad
 src, dst = f'audio/src/voice-{cut}.mp3', f'audio/src/voice-{cut}.words.json'
-SAY = {'100': 'one hundred', '20': 'twenty', '80': 'eighty', '3': 'three', '$2000': 'two thousand dollars', '$72000': 'seventy two thousand dollars', '30': 'thirty', '90': 'ninety', '2': 'two', '$15000': 'fifteen thousand dollars', '$9000': 'nine thousand dollars', '32': 'thirty two', '$50000': 'fifty thousand dollars', 'followups': 'follow ups', 'ai': 'a. i.'}
+SAY = {'100': 'one hundred', '20': 'twenty', '80': 'eighty', '3': 'three', '$2000': 'two thousand dollars', '$72000': 'seventy two thousand dollars', '30': 'thirty', '90': 'ninety', '2': 'two', '$15000': 'fifteen thousand dollars', '$9000': 'nine thousand dollars', '5': 'five', '60': 'sixty', '32': 'thirty two', '$50000': 'fifty thousand dollars', 'followups': 'follow ups', 'ai': 'a. i.'}
 EXTRA = {'crm': 'S IY AA R EH M', 'reengage': 'R IY EH N G EY JH', 'homeowner': 'HH OW M OW N ER', 'homeowners': 'HH OW M OW N ER Z', 'homeowner\'s': 'HH OW M OW N ER Z', 'malik': 'M AH L IY K', 'unconverted': 'AH N K AH N V ER T IH D', 'inbox': 'IH N B AA K S', 'personalized': 'P ER S AH N AH L AY Z D', 'a.': 'EY', 'i.': 'AY'}
 pcm = subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-i', src, '-f', 's16le', '-ac', '1', '-ar', '16000', '-'], capture_output=True, check=True).stdout
 words = [w.replace('’', "'") for w in open(f'script-{cut}.txt').read().split()]
