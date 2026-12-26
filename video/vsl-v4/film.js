@@ -833,7 +833,8 @@ const worry = (cam, words, at, off) => {
   rise(res, br - .15, { y: 50 }); count($('.n', res), 0, 72000, br, 1.1, v => '$' + (Math.round(v / 500) * 500).toLocaleString('en-US'), 'power2.out'); S('chime', br + .9, .5);
   el('<div class="abs" style="left:856px;top:806px;width:748px;font-size:25px;line-height:1.4;color:#b8b1d0">Illustrative scenario before implementation and operating costs. Actual results depend on business performance and execution.</div>', p);
   const cur = cursor(p); gsap.set(cur, { opacity: 0 }); ft(cur, { opacity: 0, x: 900, y: 700 }, { opacity: 1, x: 148, y: 276, duration: .6, ease: IO }, i1 - .3); tl.to(cur, { x: 238, duration: .9, ease: IO }, i1 + .35).to(cur, { x: 268, y: 466, duration: .5, ease: IO }, i2 - .15).to(cur, { x: 412, duration: .9, ease: IO }, i2 + .45).to(cur, { opacity: 0, duration: .25 }, br);
-  tl.fromTo(cam, { scale: 1, x: 0, y: 0 }, { scale: 1.3, x: 250, y: 150, duration: .9, ease: IO }, i1 - .6).to(cam, { scale: 1.3, x: 250, y: 60, duration: .8, ease: IO }, i2 - .25).to(cam, { scale: 1.02, x: 0, y: 0, duration: 1, ease: IO }, br - .45).to(cam, { scale: 1.05, duration: Math.max(.5, end - br - .6), ease: LIN }, br + .56);
+  tl.fromTo(cam, { scale: 1, x: 0, y: 0 }, { scale: 1.03, x: 0, y: 0, duration: i1 - .6 - sd + .3, ease: LIN }, sd - .3);
+  tl.fromTo(cam, { scale: 1.03, x: 0, y: 0 }, { scale: 1.3, x: 250, y: 150, duration: .9, ease: IO }, i1 - .6).to(cam, { scale: 1.3, x: 250, y: 60, duration: .8, ease: IO }, i2 - .25).to(cam, { scale: 1.02, x: 0, y: 0, duration: 1, ease: IO }, br - .45).to(cam, { scale: 1.05, duration: Math.max(.5, end - br - .6), ease: LIN }, br + .56);
   tl.to('#tag', { opacity: 1, duration: .4 }, sd + .6).to('#tag', { opacity: 0, duration: .3 }, end - .5); mood(.8, .7, a - .3, 1); out(cam, end - .4);
 }
 
