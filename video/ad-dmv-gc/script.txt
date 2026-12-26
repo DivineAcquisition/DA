@@ -12,6 +12,6 @@ Then it goes back through every bid you’ve sent out, and tells you who to call
 
 So what’s one more negotiated job worth to you?
 
-Give us 30 minutes. Bring your last ten bids. We’ll find where you’re losing them, and tell you what’s worth building. If AI won’t fix it, we’ll say so.
+Give us 30 minutes. Bring your last ten bids. We’ll look at where you’re losing them, and tell you what’s worth building. If AI won’t fix it, we’ll say so.
 
 Tap the button and pick a time.
