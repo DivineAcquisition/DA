@@ -18,10 +18,22 @@ describe('opportunity calculator', () => {
     expect(opportunityImpact({ ...OPPORTUNITY_DEFAULTS, targetRate: 5 }).annualProfit).toBe(0);
   });
 
+  it('moves the target rate with the current rate, so a typed win rate never shows $0', () => {
+    for (const rate of [5, 10, 23, 40, 60, 97]) {
+      const inputs = setField(OPPORTUNITY_DEFAULTS, 'currentRate', rate);
+      expect(inputs.targetRate).toBe(rate + 3);
+      expect(opportunityImpact(inputs).annualProfit).toBe(72000);
+    }
+  });
+
+  it('keeps an improvement the visitor chose, and stops the target at 100%', () => {
+    const chosen = setField(OPPORTUNITY_DEFAULTS, 'targetRate', 30);
+    expect(setField(chosen, 'currentRate', 40).targetRate).toBe(50);
+    expect(setField(OPPORTUNITY_DEFAULTS, 'currentRate', 99).targetRate).toBe(100);
+  });
+
   it('keeps the target rate at or above the current rate', () => {
-    expect(setField(OPPORTUNITY_DEFAULTS, 'currentRate', 40).targetRate).toBe(40);
     expect(setField(OPPORTUNITY_DEFAULTS, 'targetRate', 5).targetRate).toBe(20);
-    expect(setField(OPPORTUNITY_DEFAULTS, 'currentRate', 10).targetRate).toBe(23);
   });
 
   it('clamps typed values and formats dollars', () => {
