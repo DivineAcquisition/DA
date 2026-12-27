@@ -1,5 +1,6 @@
 import { TRACKING_PARAM_KEYS, type TrackingParamKey } from './config';
 import type { HeadlineVariant } from './niche-tracking';
+import type { RoofingAnswers, RoofingQuestionId } from './roofing-form';
 import type { LeadStage } from './stages';
 import { AI_FRONT_OFFICE_OFFER, QUALIFICATION_TAGS, SOURCE_TAGS, TAGS } from '@/lib/ghl/tags';
 
@@ -38,6 +39,10 @@ export type QualificationInput = {
   /** Set by the roofing (and later niche) form. Coaches leave this empty. */
   niche?: string;
   spendBand?: string;
+  /** Roofing form: one label per question in roofing-form.ts. */
+  answers?: RoofingAnswers;
+  /** Roofing form: city and state. */
+  serviceArea?: string;
   headlineVariant?: string;
   /** AI Front Office application. Coaches and the roofing audit leave this empty. */
   offerKey?: string;
@@ -78,6 +83,8 @@ export type QualificationPayload = {
   monthlyRevenue?: string;
   weeklyLeads?: string;
   biggestLeak?: string;
+  /** Roofing form answers, ready to show, in the order they were asked. */
+  answerLines?: { label: string; value: string }[];
   firstCampaign?: string;
   lastCampaign?: string;
   adName?: string;
@@ -112,7 +119,9 @@ export type QualifyErrorField =
   | 'businessType'
   | 'monthlyRevenue'
   | 'weeklyLeads'
-  | 'biggestLeak';
+  | 'biggestLeak'
+  | 'serviceArea'
+  | RoofingQuestionId;
 
 export class QualificationError extends Error {
   readonly field?: QualifyErrorField;
@@ -388,6 +397,7 @@ export function ghlWebhookBody(payload: QualificationPayload): Record<string, un
             : {}),
           ...(payload.weeklyLeads ? { weeklyLeads: payload.weeklyLeads, weekly_leads: payload.weeklyLeads } : {}),
           ...(payload.biggestLeak ? { biggestLeak: payload.biggestLeak, biggest_leak: payload.biggestLeak } : {}),
+          ...(payload.answerLines ? { answers: payload.answerLines } : {}),
           ...(payload.firstCampaign ? { firstCampaign: payload.firstCampaign, first_campaign: payload.firstCampaign } : {}),
           ...(payload.lastCampaign ? { lastCampaign: payload.lastCampaign, last_campaign: payload.lastCampaign } : {}),
           ...(payload.adName ? { adName: payload.adName, ad_name: payload.adName } : {}),
@@ -416,12 +426,13 @@ export function ghlContactNote(payload: QualificationPayload): string {
     : [];
   const frontOffice = payload.coachingNiche === AI_FRONT_OFFICE_OFFER;
   return [
-    frontOffice ? AI_FRONT_OFFICE_OFFER : payload.niche ? `${payload.niche} Lead Leak Audit` : 'Founding install qualification',
+    frontOffice ? AI_FRONT_OFFICE_OFFER : payload.niche ? 'Roofing revenue opportunity assessment' : 'Founding install qualification',
     frontOffice ? `Offer: ${payload.coachingNiche}` : `What they sell: ${payload.coachingNiche}`,
     payload.companyName ? `Company: ${payload.companyName}` : null,
     payload.niche ? `Niche: ${payload.niche}` : null,
     payload.businessLabel ? `Business: ${payload.businessLabel}` : null,
     payload.spendBand ? `Spend band: ${payload.spendBand}` : null,
+    ...(payload.answerLines ?? []).map((line) => `${line.label}: ${line.value}`),
     payload.monthlyRevenue ? `Monthly revenue: ${payload.monthlyRevenue}` : null,
     payload.weeklyLeads ? `Weekly leads: ${payload.weeklyLeads}` : null,
     payload.biggestLeak ? `Biggest leak: ${payload.biggestLeak}` : null,

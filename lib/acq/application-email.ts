@@ -27,7 +27,9 @@ export function buildApplicationAlertEmail(input: {
   const intro = frontOffice
     ? `${payload.businessLabel || payload.niche} application for the ${AI_FRONT_OFFICE_OFFER}.`
     : niche
-      ? `A ${payload.niche} owner requested the Lead Leak Audit.`
+      ? payload.nicheQualified
+        ? 'A roofing company qualified for the revenue opportunity assessment.'
+        : 'A roofing company filled out the form but is not a fit yet, so it was not offered a time.'
       : 'A coach just filled out the application.';
   const lines = [
     `Name: ${payload.fullName}`,
@@ -38,6 +40,7 @@ export function buildApplicationAlertEmail(input: {
     payload.niche ? `Niche: ${payload.niche}` : null,
     payload.businessLabel ? `Business: ${payload.businessLabel}` : null,
     payload.spendBand ? `Spend band: ${payload.spendBand}` : null,
+    ...(payload.answerLines ?? []).map((line) => `${line.label}: ${line.value}`),
     payload.monthlyRevenue ? `Monthly revenue: ${payload.monthlyRevenue}` : null,
     payload.weeklyLeads ? `Weekly leads: ${payload.weeklyLeads}` : null,
     payload.biggestLeak ? `Biggest leak: ${payload.biggestLeak}` : null,
@@ -65,7 +68,7 @@ export function buildApplicationAlertEmail(input: {
   const reason = frontOffice
     ? `You received this because someone submitted the ${AI_FRONT_OFFICE_OFFER} form.`
     : niche
-      ? `You received this because someone submitted the ${payload.niche} Lead Leak Audit form.`
+      ? 'You received this because someone submitted the roofing assessment form.'
       : 'You received this because an application was submitted on the coaches landing page.';
   const text = [
     intro,
@@ -93,6 +96,7 @@ export function buildApplicationAlertEmail(input: {
       ...(payload.niche ? [{ label: 'Niche', value: payload.niche }] : []),
       ...(payload.businessLabel ? [{ label: 'Business', value: payload.businessLabel }] : []),
       ...(payload.spendBand ? [{ label: 'Spend band', value: payload.spendBand }] : []),
+      ...(payload.answerLines ?? []),
       ...(payload.monthlyRevenue ? [{ label: 'Monthly revenue', value: payload.monthlyRevenue }] : []),
       ...(payload.weeklyLeads ? [{ label: 'Weekly leads', value: payload.weeklyLeads }] : []),
       ...(payload.biggestLeak ? [{ label: 'Biggest leak', value: payload.biggestLeak }] : []),

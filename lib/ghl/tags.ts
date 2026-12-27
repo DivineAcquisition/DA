@@ -95,6 +95,12 @@ export const SPEND_QUALIFIED_TAGS = {
   no: 'fit - spend not qualified',
 } as const;
 
+/** Roofers qualify on unsold estimates and contract value, not ad spend. */
+export const ROOFING_FIT_TAGS = {
+  yes: 'fit - roofing qualified',
+  no: 'fit - roofing not qualified',
+} as const;
+
 export const REVENUE_FIT_TAGS = {
   yes: 'fit - revenue qualified',
   no: 'fit - revenue not qualified',

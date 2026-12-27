@@ -37,10 +37,14 @@ export function clampField(field: OpportunityField, value: number): number {
   return Math.min(max, Math.max(min, Math.round(value)));
 }
 
-/** Changes one input. The target rate never sits below the current rate. */
+/**
+ * Changes one input. The target rate moves with the current rate and keeps its
+ * distance, so entering your own win rate still shows what the same improvement
+ * is worth. The target rate never sits below the current rate.
+ */
 export function setField(inputs: OpportunityInputs, field: OpportunityField, value: number): OpportunityInputs {
   const next = { ...inputs, [field]: clampField(field, value) };
-  if (field === 'currentRate' && next.targetRate < next.currentRate) next.targetRate = next.currentRate;
+  if (field === 'currentRate') next.targetRate = clampField('targetRate', next.currentRate + inputs.targetRate - inputs.currentRate);
   if (field === 'targetRate' && next.targetRate < next.currentRate) next.targetRate = next.currentRate;
   return next;
 }

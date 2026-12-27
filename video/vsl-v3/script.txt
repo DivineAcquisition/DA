@@ -8,13 +8,7 @@ Because at the end of the day, you’re running a business.
 
 You have employees to manage, customers to acquire, overhead to cover and profit margins to protect.
 
-And the tools that were supposed to make this easier? They’re scattered.
-
-Your leads are in one system. Your estimates are in another. Your schedule, invoices and customer history live somewhere else.
-
-And none of them talk to each other.
-
-So your team becomes the connection, copying the same information from one screen to the next, while opportunities slip through the gaps.
+Meanwhile, your client data is scattered across tools that don’t talk to each other. Leads in one, proposals in another, history in someone’s inbox. So growth you’ve already paid for slips away.
 
 The last thing you need is another software subscription that creates more work for your team.
 
@@ -22,19 +16,21 @@ And that’s precisely where we come in.
 
 At Divine Acquisition, we’re an AI engineering and management consulting firm that helps businesses identify and capitalize on opportunities for profitable growth.
 
-I’m Malik Sannie, the founder. My work brings business strategy and engineering together, and I built this firm on one belief: technology should be judged by the value it creates, not by how new it is.
+My name is Malik. I used to run ads, and I watched good leads go cold because nobody followed up. Now I help companies use AI the right way: answering new leads, following up on every proposal, and bringing past clients back.
 
-That’s why we begin by understanding the economics of your business.
+We begin by understanding the economics of your business.
 
 How much does it cost you to acquire a customer? How many sales opportunities are going unconverted? How much are you spending on processes that could be handled more efficiently?
 
-Let’s say your business sends out 100 estimates every month, but only 20 turn into paying customers.
+Let’s say your business sends out 100 proposals every month, but only 20 turn into paying customers.
 
 What happens to the remaining 80?
 
 Who’s following up with them? How frequently? Do you even know why they didn’t move forward?
 
-We could engineer an intelligent system that connects the tools you already use, analyzes those opportunities, identifies purchasing intent, coordinates personalized follow-ups and brings interested customers back into conversations with your sales team.
+We could engineer an intelligent system that analyzes those opportunities, identifies purchasing intent, coordinates personalized follow-ups and brings interested customers back into conversations with your sales team.
+
+It connects the tools you already use, so it knows every client’s history. And you own the system.
 
 Now, imagine that system helped you close just 3 additional customers per month, with each generating $2,000 in gross profit.
 
@@ -43,6 +39,8 @@ That’s a potential $72,000 in additional annual gross profit before implementa
 That’s how we approach artificial intelligence.
 
 We identify the opportunity, quantify its potential financial impact and engineer the solution around your existing business.
+
+We can also find new clients showing signs they’re ready to buy, before they contact you.
 
 So, if you’re interested in understanding where AI could generate the greatest return within your company, schedule a discovery call with us below.
 
@@ -53,5 +51,3 @@ And even if we never work together, you’ll leave with something valuable. You�
 That clarity is yours to keep.
 
 So schedule your discovery call below, and let’s find out what’s actually worth building.
-
-Divine Acquisition.

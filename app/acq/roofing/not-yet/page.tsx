@@ -10,7 +10,7 @@ import { RoofingBackdrop, RoofingFooter, RoofingFormHeader, roofingPaths } from 
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: { absolute: 'Lead Leak Audit | Divine Acquisition' },
+  title: { absolute: 'Revenue Opportunity Assessment | Divine Acquisition' },
   robots: { index: false, follow: false, googleBot: { index: false, follow: false } },
   alternates: { canonical: 'https://acq.divineacquisition.io/roofing/not-yet' },
 };

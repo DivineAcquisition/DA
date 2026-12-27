@@ -44,3 +44,19 @@ describe('acquisition audit email', () => {
     ).toContain('2 hours');
   });
 });
+
+describe('roofing assessment emails', () => {
+  const base = { fullName: 'Dana', startsAt: '2027-01-12T15:00:00.000Z', timeZone: 'America/New_York' };
+
+  it('calls the booking an assessment for roofers in every message', () => {
+    for (const kind of ['confirmation', 'reminder_24h', 'reminder_2h'] as const) {
+      const email = buildAcqAuditEmail({ ...base, offer: 'Roofing', kind });
+      expect(`${email.subject}${email.text}${email.html}`).not.toMatch(/\baudit\b/i);
+      expect(email.subject).toContain('assessment');
+    }
+  });
+
+  it('keeps the audit wording for everyone else', () => {
+    expect(buildAcqAuditEmail({ ...base, offer: 'Coaching', kind: 'confirmation' }).subject).toContain('your audit on');
+  });
+});

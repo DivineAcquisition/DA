@@ -7,7 +7,6 @@ import {
   renderedFaqs,
   renderedOffer,
   renderedSteps,
-  spendQualifies,
 } from './niche-content';
 import { GHL_FIELDS_TO_CREATE, parseRoofingLead } from './niche-lead';
 import { ghlContactNote, ghlWebhookBody } from './qualify';
@@ -44,7 +43,15 @@ const valid = {
   email: 'dana@roof.example',
   phone: '555-201-8890',
   companyName: 'Dana Roofing',
-  spendBand: '$2,000 to $5,000',
+  serviceArea: 'Columbus, Ohio',
+  answers: {
+    estimates: '25 to 49',
+    jobValue: '$10,000 to $20,000',
+    crm: 'JobNimbus',
+    afterEstimate: 'We follow up once or twice',
+    role: 'I own it',
+    timing: 'In the next 30 days',
+  },
   smsConsent: true,
   emailConsent: true,
   headlineVariant: 'c2',
@@ -138,24 +145,25 @@ describe('remodeling draft', () => {
 });
 
 describe('roofing lead payload', () => {
-  it('qualifies spend at or above the cutoff and keeps the band that is under it', () => {
-    expect(spendQualifies(ROOFING.form.options[0]!, ROOFING.qualificationCutoff)).toBe(false);
-    expect(spendQualifies(ROOFING.form.options[1]!, ROOFING.qualificationCutoff)).toBe(true);
-    const low = parseRoofingLead({ ...valid, spendBand: 'Under $2,000', headlineVariant: 'default' });
+  it('tags the fit, and keeps a company that is not a fit yet', () => {
+    const low = parseRoofingLead({ ...valid, answers: { ...valid.answers, estimates: 'Under 10' }, headlineVariant: 'default' });
     expect(low.nicheQualified).toBe(false);
-    expect(low.tags).toContain('fit - spend not qualified');
+    expect(low.tags).toContain('fit - roofing not qualified');
     expect(low.tags).toContain('niche - roofing');
     expect(low.monthlyAdSpend).toBe('');
+    expect(parseRoofingLead(valid).tags).toEqual(
+      expect.arrayContaining(['fit - roofing qualified', 'estimates - 25 to 49', 'job - 10000 to 20000', 'timing - in the next 30 days']),
+    );
   });
 
-  it('sends niche, spend, headline, and ad params on the webhook and the contact note', () => {
+  it('sends niche, answers, headline, and ad params on the webhook and the contact note', () => {
     const payload = parseRoofingLead(valid);
     expect(payload.nicheQualified).toBe(true);
     expect(payload.headlineVariant).toBe('c2');
     expect(payload.coachingNiche).toBe('Roofing');
     const body = ghlWebhookBody(payload);
     expect(body.niche).toBe('roofing');
-    expect(body.spend_band).toBe('$2,000 to $5,000');
+    expect(body.answers).toContainEqual({ label: 'Unsold estimates, last 90 days', value: '25 to 49' });
     expect(body.qualified).toBe('yes');
     expect(body.headline_variant).toBe('c2');
     expect(body.utm_content).toBe('roof-c2-cost');
@@ -165,7 +173,9 @@ describe('roofing lead payload', () => {
     expect(body.ad_id).toBe('333');
     expect(body.fbclid).toBe('fb.1');
     const note = ghlContactNote(payload);
-    expect(note).toContain('Spend band: $2,000 to $5,000');
+    expect(note).toContain('Unsold estimates, last 90 days: 25 to 49');
+    expect(note).toContain('Unsold work, low end: $250,000');
+    expect(note).toContain('Works in: Columbus, Ohio');
     expect(note).toContain('Qualified: yes');
     expect(note).toContain('Headline: c2');
     expect(note).toContain('placement: feed');
@@ -190,8 +200,8 @@ describe('roofing lead payload', () => {
     ]);
   });
 
-  it('routes under $2,000 to not-yet and everyone else toward booking', async () => {
-    const low = await submitLead({ ...valid, spendBand: 'Under $2,000' }, 'localhost');
+  it('routes a company that is not a fit to not-yet and everyone else toward booking', async () => {
+    const low = await submitLead({ ...valid, answers: { ...valid.answers, jobValue: 'Under $5,000' } }, 'localhost');
     expect(low.ok).toBe(true);
     if (low.ok) {
       expect(low.redirectTo.startsWith('/acq/roofing/not-yet')).toBe(true);

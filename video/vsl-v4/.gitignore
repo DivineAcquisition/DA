@@ -1,0 +1,8 @@
+node_modules
+out/
+models/
+# The new recording of the voice stays out of this public repo.
+audio/src/voice-take*.mp3
+audio/takes/
+# A track Malik supplied and then dropped: licence not confirmed.
+audio/src/music-yellow-sip.mp3

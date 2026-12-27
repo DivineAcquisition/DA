@@ -1,5 +1,9 @@
 /**
  * Niche landing copy. Layout reads this file and does not own the words.
+ * The roofing landing page has its own copy in roofing-page.ts. From ROOFING it
+ * uses the page titles, the booking step and the not-yet page; its form and who
+ * qualifies are in roofing-form.ts. The other sections, ad spend included, remain
+ * as the base of the remodeling draft.
  * Remodeling is a draft in this file. Do not add a route until it is published.
  */
 import type { HeadlineVariant } from './niche-tracking';
@@ -138,9 +142,9 @@ export const ROOFING: NicheContent = {
   published: true,
   offerLabel: 'Roofing',
   meta: {
-    title: 'Lead Leak Audit for Roofing Contractors | Divine Acquisition',
+    title: 'Revenue Opportunity Assessment for Roofing Companies | Divine Acquisition',
     description:
-      'Free 30-minute Lead Leak Audit for roofing contractors who already pay for leads. See what happens after the lead comes in.',
+      'See what your unsold roofing estimates could be worth. A free 30-minute assessment, and a demonstration of your system before you invest a dollar.',
   },
   pill: 'For roofing contractors running ads',
   headlines: {
@@ -391,11 +395,11 @@ export const ROOFING: NicheContent = {
     text: '30 minutes. Free. You keep the findings either way.',
   },
   notYet: {
-    title: 'Thanks.',
-    body: "The audit works best once you're spending at least $2,000 a month on leads. We'll keep your details and reach out when it makes sense.",
+    title: 'Thanks. It’s a little early.',
+    body: 'This works best once you have about 25 unsold estimates and your average contract is $5,000 or more. When your numbers get there, come back and book your assessment.',
   },
   qualificationCutoff: 2000,
-  bookingLead: 'Pick a time for your free 30-minute Lead Leak Audit. You keep the findings either way.',
+  bookingLead: 'Pick a time for your free 30-minute revenue opportunity assessment. Bring the number of unsold estimates you have.',
   sectionLabels: {
     stats: 'The numbers',
     need: 'The fix',
@@ -407,24 +411,24 @@ export const ROOFING: NicheContent = {
   },
   apply: {
     meta: {
-      title: 'Book Your Free Lead Leak Audit | Divine Acquisition',
-      description: 'Tell us about your roofing company, then pick a time for your free 30-minute Lead Leak Audit.',
+      title: 'Book Your Revenue Opportunity Assessment | Divine Acquisition',
+      description: 'Tell us about your roofing company, then pick a time for your free 30-minute assessment.',
     },
-    eyebrow: 'Free Lead Leak Audit',
-    lead: 'Tell us a little about your company. Next, you pick a time for your free 30-minute audit.',
+    eyebrow: 'Free, 30 minutes',
+    lead: 'Tell us a little about your company. Next, you pick a time for your assessment.',
     steps: [
       { title: 'Tell us about your company', body: 'This form. Under a minute.' },
       { title: 'Pick a time', body: '30 minutes on our calendar.' },
       {
-        title: 'Get your audit',
-        body: 'We time your reply, count the estimates with no second call, and show what they cost. You keep the findings.',
+        title: 'Bring one number',
+        body: 'How many unsold estimates you have. We model what they could be worth.',
       },
     ],
     back: 'Back to the overview',
-    nextNote: "Next, you'll pick a time for your audit.",
+    nextNote: "Next, you'll pick a time for your assessment.",
   },
   form: {
-    heading: 'Book your free Lead Leak Audit',
+    heading: 'Book your revenue opportunity assessment',
     submit: 'Continue to booking',
     firstName: 'First name',
     phone: 'Mobile phone',
@@ -504,7 +508,7 @@ export const REMODELING_DRAFT: NicheContent = (() => {
   };
   draft.apply.meta = {
     title: draft.apply.meta.title,
-    description: 'Tell us about your remodeling company, then pick a time for your free 30-minute Lead Leak Audit.',
+    description: 'Tell us about your remodeling company, then pick a time for your free 30-minute assessment.',
   };
   draft.pill = 'For remodeling companies running ads';
   draft.video = { enabled: false, url: '' };
@@ -570,17 +574,6 @@ export const REMODELING_DRAFT: NicheContent = (() => {
 
 export function headlineFor(content: NicheContent, variant: HeadlineVariant): string {
   return content.headlines[variant];
-}
-
-export function spendQualifies(option: SpendOption, cutoff = ROOFING.qualificationCutoff): boolean {
-  return option.minimum >= cutoff;
-}
-
-export function spendOptionByLabel(
-  content: NicheContent,
-  label: string,
-): SpendOption | undefined {
-  return content.form.options.find((option) => option.label === label.trim());
 }
 
 export function offerFoot(content: NicheContent): string {
