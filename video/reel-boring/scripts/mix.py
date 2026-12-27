@@ -11,7 +11,7 @@ db = lambda d: 10 ** (d / 20)
 rms = lambda x: np.sqrt((x ** 2).mean())
 cues = film['cues']; hits = [c[1] for c in cues if c[0] == 'impact']
 HIT, BAR, D2, LAST = M['hit'], 2.4, 75.9, 128.12   # second drop and final hit in the source track (100 BPM)
-FINAL = HIT + round((M['lastWord'] + .5 - HIT) / .6) * .6    # the song's last hit, on the logo
+FINAL = HIT + round((M['logo'] - HIT) / .6) * .6    # the song's last hit, on the logo
 J = FINAL - BAR                                     # jump to the last bar before it
 # (picture in, picture out, source in, open level dBFS, fade in, fade out)
 EDL = [(0, HIT, D2 - HIT, -23, .02, .02), (HIT, J, D2, -22, .004, .06), (J, DUR, LAST - BAR, -24, .06, .6)]

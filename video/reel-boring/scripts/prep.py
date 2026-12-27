@@ -10,7 +10,7 @@ def m(t):
     return o
 W=[(w.rsplit('@',1)[0],float(w.rsplit('@',1)[1])) for w in E['words'].split()]; end=m(K[-1][1])
 c=[[w,round(m(t),3),round(min(m(W[i+1][1]) if i+1<len(W) else end,m(t)+.6),3)] for i,(w,t) in enumerate(W)]
-json.dump(c,open('cues.json','w')); json.dump({'keep':K,'duration':E['length']},open('edl.json','w')); print(len(c),'words, speech ends',round(end,2))
+json.dump(c,open('cues.json','w')); json.dump({'keep':K,'duration':E['length'],'version':E.get('version','')},open('edl.json','w')); print(len(c),'words, speech ends',round(end,2))
 if os.path.exists('out/studio.wav'):
     _,x=wavfile.read('out/studio.wav'); f=int(.012*SR); seg=[]
     for a,b in K:

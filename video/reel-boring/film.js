@@ -1,13 +1,14 @@
 import { cues, C, CE, tl, el, scene, ft, rise, split, out, count, type, cursor, icon, crestPath } from './lib.js';
 const $ = (s, p = document) => p.querySelector(s), $$ = (s, p = document) => [...p.querySelectorAll(s)];
 const edl = await (await fetch('edl.json')).json(), DURATION = edl.duration, lastWord = cues.at(-1)[2];
+const OWNERS = edl.version === 'owners';   // the cut for business owners ends on an offer, not on advice for sellers
 const sfx = [], S = (n, t, g = 1) => sfx.push([n, +t.toFixed(3), g]);
 const LIN = 'none', IO = 'power3.inOut', IO2 = 'power2.inOut';
 const words = (n, at, o) => { [].concat(at).length; $$('.w', n).forEach((w, i) => rise(w, Array.isArray(at) ? at[i] : at + i * .09, { y: 70, d: .7, blur: 12, ...o })); };
 const off = (n, at, o = {}) => tl.to(n, { opacity: 0, y: '-=70', filter: 'blur(12px)', duration: .34, ease: 'power2.in', ...o }, at);
 
-tl.fromTo('#bg .grid', { x: 0, y: 0 }, { x: -96, y: -96, duration: DURATION, ease: LIN }, 0);
-tl.fromTo('.g1', { y: 140, scaleX: .85 }, { y: -80, scaleX: 1.15, duration: DURATION, ease: 'sine.inOut' }, 0);
+tl.fromTo('#bg .grid', { x: 0, y: 0 }, { x: -96, y: -96, duration: 62, ease: LIN }, 0);
+tl.fromTo('.g1', { y: 140, scaleX: .85 }, { y: -80, scaleX: 1.15, duration: 62, ease: 'sine.inOut' }, 0);
 
 /* ───────── the camera footage ───────── */
 const fb = $('#fb').getContext('2d'), ff = $('#ff').getContext('2d'); let shown = 0;
@@ -166,22 +167,24 @@ const HIT = C('in one place');
   // one record, everything on it
   const rec = el(`<div class="abs" style="left:110px;top:640px;width:860px;height:620px;border-radius:44px;background:#fff;color:#1a1530;box-shadow:0 60px 120px -30px rgba(20,0,90,.7)"><div class="av abs" style="left:44px;top:44px;width:104px;height:104px;font-size:44px;background:#5a23fc;color:#fff">JA</div><div class="abs" style="left:180px;top:44px;font-size:56px;font-weight:640;letter-spacing:-.04em">J. Allen</div><div class="abs" style="left:180px;top:108px;font-size:34px;color:#6a6288">14 Oak St</div></div>`, o); rise(rec, HIT + .08, { y: 200, d: .7 });
   [['Estimate', 'Sent'], ['Last message', 'Answered'], ['Visit', 'Thursday, 2 PM'], ['Next step', 'Follow up Friday']].forEach(([k, v], i) => { const r = el(`<div class="abs" style="left:44px;top:${186 + i * 104}px;width:772px;height:104px;border-top:2px solid #e6e0f5;line-height:104px;font-size:39px;color:#6a6288">${k}<span class="abs" style="right:0;color:#1a1530;font-weight:600">${v}</span></div>`, rec); rise(r, HIT + .3 + i * .1, { y: 30, d: .4 }); S('click', HIT + .35 + i * .1, .5); });
-  const t1 = el(`<div class="h abs" style="left:0;width:1080px;top:300px;text-align:center;font-size:206px">${split('One place')}</div>`, o), t2 = el(`<div class="h abs" style="left:0;width:1080px;top:300px;text-align:center;font-size:206px">${split('Fair price')}</div>`, o); words(t1, [C('one place') - .08, C('place for') - .08], { y: 110 }); off(t1, C('pretty fair') - .1, { duration: .24 }); words(t2, [C('fair price') - .08, C('price that') - .08], { y: 110 });
+  const t1 = el(`<div class="h abs" style="left:0;width:1080px;top:300px;text-align:center;font-size:206px">${split('One place')}</div>`, o); words(t1, [C('one place') - .08, C('one place') + .24], { y: 110 });
+  if (!OWNERS) { const t2 = el(`<div class="h abs" style="left:0;width:1080px;top:300px;text-align:center;font-size:206px">${split('Fair price')}</div>`, o); off(t1, C('pretty fair') - .1, { duration: .24 }); words(t2, [C('fair price') - .08, C('price that') - .08], { y: 110 }); }
   tl.fromTo(o, { scale: 1 }, { scale: 1.04, duration: z - HIT, ease: LIN }, HIT); tl.to(o, { opacity: 0, y: -160, filter: 'blur(12px)', duration: .3, ease: 'power2.in' }, z - .3).fromTo('#flood', { clipPath: 'inset(0% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 100% 0%)', duration: .55, ease: IO, immediateRender: false }, z - .28); S('whoosh', z - .05, .8);
 }
 
 /* ───────── 8 · one at a time ───────── */
 {
-  const a = C('And one way'), on = C('one implementation'), z = C('Start with');
+  const a = C('And one way'), on = C('one implementation'), z = OWNERS ? lastWord + .12 : C('Start with');
   show(a - .34, 210, .1); push(a - .2, on, 210, 1.05); push(on, z, 210, 1.1);
   const l0 = line(split('How I’d do it'), 300, 150); words(l0, [C('way I') - .05, C('I would') - .05, C('recommend going') - .05, C('going about') - .05].slice(0, 4)); off(l0, on - .26, { duration: .22 });
-  const l1 = line(split('One implementation'), 236, 112), l2 = line(split('at a time', 'lav'), 370, 190); words(l1, [on - .06, C('implementation at') - .06]); words(l2, [C('at a time.') - .06, C('a time.') - .06, C('time. Start') - .06]); S('impact', C('time. Start') + .06, .45);
+  const l1 = line(split('One implementation'), 236, 112), l2 = line(split('at a time', 'lav'), 370, 190); words(l1, [on - .06, C('implementation at') - .06]); words(l2, [C('at a time.') - .06, C('a time.') - .06, C('time.') - .06]); S('impact', C('time.') + .06, .45);
   hideHead(z - .3); tl.set([l0, l1, l2], { visibility: 'hidden' }, z + .1);
 }
 
 /* ───────── 9 · foot in the door, then up ───────── */
-{
-  const a = C('Start with'), ft0 = C('foot in the'), go = C('go up and'), ups = [C('up and up'), C('up and up from'), C('up from there.')], end = lastWord + .42;
+const LOGO = OWNERS ? HIT + 9.6 : lastWord + .42;
+if (!OWNERS) {
+  const a = C('Start with'), ft0 = C('foot in the'), go = C('go up and'), ups = [C('up and up'), C('up and up from'), C('up from there.')], end = LOGO;
   const c1 = scene('b10', a - .15, go + .2);
   const wall = el('<div class="abs" style="left:0;top:0;width:1080px;height:1920px;perspective:1500px"></div>', c1);
   el('<div class="abs" style="left:-200px;top:1290px;width:1480px;height:8px;border-radius:4px;background:#3a2f63"></div>', wall);
@@ -198,12 +201,30 @@ const HIT = C('in one place');
   const v = (i, s) => { const [x, y] = pos(i); return { x: 540 - (x + 280) * s, y: 760 - (y + 60) * s, scale: s }; };
   tl.fromTo(w, v(0, 1.25), { ...v(0, 1.2), duration: .2, ease: LIN }, go - .2); [1, 2, 3].forEach(i => tl.to(w, { ...v(i, 1.2 - i * .06), duration: .42, ease: 'power3.out' }, at[i] - .02)); tl.to(w, { x: 540 - 835 * .6, y: 800 - 790 * .6, scale: .6, duration: .8, ease: IO }, ups[2] + .3);
   tl.to(c2, { opacity: 0, scale: .92, filter: 'blur(14px)', duration: .28, ease: 'power2.in' }, end - .1);
+}
+
+/* ───────── 9, for owners · comment BUILD ───────── */
+if (OWNERS) {
+  const a = lastWord + .02, cam = scene('b13', a - .1, LOGO + .25), send = a + 1.55;
+  const l1 = el(`<div class="h abs" style="left:0;width:1080px;top:236px;text-align:center;font-size:108px;color:#d6cdfb">${split('Comment')}</div>`, cam), l2 = el(`<div class="h abs" style="left:0;width:1080px;top:336px;text-align:center;font-size:300px;font-weight:660">BUILD</div>`, cam), l3 = el(`<div class="h abs" style="left:0;width:1080px;top:660px;text-align:center;font-size:84px">${split('for your free plan', 'lav')}</div>`, cam);
+  words(l1, a + .02); gsap.set(l2, { opacity: 0 }); tl.fromTo(l2, { opacity: 0, scale: 2.2, filter: 'blur(16px)' }, { opacity: 1, scale: 1, filter: 'blur(0px)', duration: .34, ease: 'power3.in' }, a + .12); S('impact', a + .44, .6); words(l3, a + .6);
+  const bar = el('<div class="panel" style="left:90px;top:850px;width:900px;height:150px;border-radius:75px;background:#1d1830"><div class="av abs" style="left:26px;top:27px;width:96px;height:96px;background:#4a4166;font-size:38px">You</div><div class="abs tx" style="left:154px;top:0;line-height:150px;font-size:56px;font-weight:600;letter-spacing:-.02em"></div><div class="btn abs go" style="right:24px;top:24px;width:102px;height:102px;border-radius:51px"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></div></div>', cam);
+  rise(bar, a + .5, { y: 120, d: .6 }); type($('.tx', bar), 'BUILD', a + .95, .42); S('typing', a + .95, .6); tl.to($('.go', bar), { scale: .86, duration: .08, ease: LIN }, send - .04).to($('.go', bar), { scale: 1, duration: .25 }, send + .05); S('click', send, 1.2);
+  // what they get: the same three verdicts as the plan page
+  [['Build', 'linear-gradient(180deg,#8a63ff,#5a23fc)', '#fff', 'What’s worth building'], ['Buy', '#52d6a4', '#07291c', 'What a ready tool can do'], ['Skip', '#3a3450', '#e6e0f7', 'What to leave alone']].forEach(([v, bg, fg, t], i) => { const q = el(`<div class="panel" style="left:90px;top:${1040 + i * 150}px;width:900px;height:134px;border-radius:38px;background:#1a1530"><div class="abs" style="left:26px;top:27px;width:168px;height:80px;border-radius:24px;background:${bg};color:${fg};text-align:center;line-height:80px;font-size:43px;font-weight:660;letter-spacing:-.03em">${v}</div><div class="abs" style="left:226px;top:0;line-height:134px;font-size:47px;font-weight:540;letter-spacing:-.03em">${t}</div></div>`, cam); rise(q, send + .22 + i * .15, { y: 90, s: .94, d: .5 }); S('pop', send + .27 + i * .15, 1); });
+  tl.fromTo(cam, { scale: 1 }, { scale: 1.025, duration: LOGO - a, ease: LIN }, a); tl.to(cam, { opacity: 0, scale: .92, filter: 'blur(14px)', duration: .28, ease: 'power2.in' }, LOGO - .16);
+}
+
+/* ───────── 10 · logo ───────── */
+{
+  const end = LOGO;
   const e = scene('b12', end, DURATION + 1);
   const cr = el(`<svg class="abs" style="left:415px;top:540px" width="250" height="336" viewBox="0 0 620 833"><defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#9a88fc"/></linearGradient></defs><path fill="url(#cg)" fill-rule="evenodd" d="${crestPath}"/></svg>`, e); rise(cr, end, { y: 60, d: .7 });
   const wm = el('<div class="abs" style="left:140px;top:930px;width:800px;height:138px"><img src="assets/wordmark.png" style="width:800px"></div>', e); rise(wm, end + .1, { y: 50, d: .7 }); S('impact', end + .1, .28);
   tl.fromTo(e, { scale: 1 }, { scale: 1.04, duration: DURATION - end, ease: LIN }, end); tl.to('#black', { opacity: 1, duration: .35, ease: LIN }, DURATION - .35);
 }
-const HIDE = [[C('one implementation') - .05, C('Start with') - .04]];
+const HIDE = [[C('one implementation') - .05, lastWord + (OWNERS ? 9 : 0)]];
+if (!OWNERS) HIDE[0][1] = C('Start with') - .04;
 
 /* ───────── captions ───────── */
 {
@@ -217,6 +238,6 @@ const HIDE = [[C('one implementation') - .05, C('Start with') - .04]];
 
 await Promise.all(['500 40px ID', '500 40px GM'].map(f => document.fonts.load(f))); await document.fonts.ready;
 await Promise.all([...document.images].map(i => i.decode()));
-window.sfx = { duration: DURATION, marks: { hit: HIT, lastWord }, cues: sfx };
+window.sfx = { duration: DURATION, marks: { hit: HIT, lastWord, logo: LOGO }, cues: sfx };
 window.seek = async t => { tl.time(t); await footage(t); };
 await window.seek(0); window.ready = true;
