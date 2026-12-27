@@ -6,8 +6,8 @@ const LIN = 'none', IO = 'power3.inOut', IO2 = 'power2.inOut';
 const words = (n, at, o) => { [].concat(at).length; $$('.w', n).forEach((w, i) => rise(w, Array.isArray(at) ? at[i] : at + i * .09, { y: 70, d: .7, blur: 12, ...o })); };
 const off = (n, at, o = {}) => tl.to(n, { opacity: 0, y: '-=70', filter: 'blur(12px)', duration: .34, ease: 'power2.in', ...o }, at);
 
-tl.fromTo('#bg .grid', { x: 0, y: 0 }, { x: -96, y: -96, duration: DURATION, ease: LIN }, 0);
-tl.fromTo('.g1', { y: 140, scaleX: .85 }, { y: -80, scaleX: 1.15, duration: DURATION, ease: 'sine.inOut' }, 0);
+tl.fromTo('#bg .grid', { x: 0, y: 0 }, { x: -96, y: -96, duration: 42, ease: LIN }, 0);
+tl.fromTo('.g1', { y: 140, scaleX: .85 }, { y: -80, scaleX: 1.15, duration: 42, ease: 'sine.inOut' }, 0);
 
 /* ───────── the camera footage ───────── */
 const fb = $('#fb').getContext('2d'), ff = $('#ff').getContext('2d'); let shown = 0;

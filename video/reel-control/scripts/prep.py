@@ -3,13 +3,19 @@ import json,subprocess,sys,numpy as np,os
 from scipy.io import wavfile
 E=json.load(open('edit.json')); SRC=sys.argv[1]; K=E['keep']; SR=48000
 ff=lambda *a:subprocess.run(['ffmpeg','-nostdin','-v','error','-y',*a],check=True)
-ff('-i',SRC,'-af','highpass=f=75,afftdn=nr=11:nf=-48,equalizer=f=250:t=q:w=1:g=-2,equalizer=f=3600:t=q:w=1:g=2.5,acompressor=threshold=-26dB:ratio=3:attack=6:release=140:makeup=6','-ac','1','-ar',str(SR),'-c:a','pcm_f32le','out/full.wav')
-_,x=wavfile.read('out/full.wav'); f=int(.012*SR); seg=[]
+# run scripts/studio.py first: out/studio.wav is the finished voice, out/word.wav the one added word
+_,x=wavfile.read('out/studio.wav'); _,wd=wavfile.read('out/word.wav'); I=E['insert']; X=int(.006*SR)
+def join(*p):
+    y=p[0].copy()
+    for q in p[1:]: r=np.sin(np.linspace(0,np.pi/2,X)); z=y[-X:]*r[::-1]+q[:X]*r; y=np.concatenate([y[:-X],z,q[X:]])
+    return y
+at=lambda t:int(t*SR); f=int(.012*SR); seg=[]; extra=len(join(x[at(I['at']-1):at(I['at'])],wd,x[at(I['resume']):at(I['at']+1)]))/SR-2
 for a,b in K:
-    s=x[int(a*SR):int(b*SR)].copy(); s[:f]*=np.linspace(0,1,f); s[-f:]*=np.linspace(1,0,f); seg.append(s)
-y=np.concatenate(seg+[np.zeros(int(E['tail']*SR),np.float32)]); wavfile.write('out/vo.wav',SR,y)
+    s=join(x[at(a):at(I['at'])],wd,x[at(I['resume']):at(b)]) if a<I['at']<b else x[at(a):at(b)].copy()
+    s[:f]*=np.linspace(0,1,f); s[-f:]*=np.linspace(1,0,f); seg.append(s)
+y=np.concatenate(seg); n=int(E['length']*SR); y=np.pad(y,(0,n-len(y))); wavfile.write('out/vo.wav',SR,y.astype(np.float32)); print('added %.3f s'%extra)
 def m(t):
-    o=0
+    o=extra if t>I['at']+.001 else 0
     for a,b in K:
         if t<b: return o+max(0,t-a)
         o+=b-a

@@ -8,6 +8,7 @@ The clip and anything made from it (frames, cutouts, audio) stay out of git, bec
 repository is public. Ask Malik for `IMG_2450.mp4`.
 
 ```sh
+python3 scripts/studio.py                          # finished voice, see its header
 python3 scripts/prep.py IMG_2450.mp4 modnet.onnx   # voice, word cues, frames, cutouts
 node scripts/sfx.mjs && python3 scripts/mix.py     # effects, music, -14 LUFS
 scripts/sheet.sh out/check 1 5 12                  # stills at given seconds
@@ -22,5 +23,18 @@ times in the source clip. `video/vsl` must have run `npm install` first.
 - `#head` is the footage. `toFull` and `toCard` move it between full screen and a card.
   Text in `#behind` sits between the background and the cutout.
 - The cutout is only used above the chest. Below that it blends into the original frame.
-- The clip says "very people talk about". The caption reads "very few people".
+- The clip says "very people talk about". "Few" was added at Malik's request with the cloned
+  voice (`insert` in `edit.json`). The rest of the voice is the original recording.
 - Token count, cost bars, alerts and times are invented for illustration.
+
+## Voice
+
+`studio.py` reads three files from `out/au`: `orig.wav` (the clip's audio), `iso.wav` (the same
+after Magnific's `audio_isolate`) and `b.wav` (a take that contains "few"). It sets the tone,
+compresses, lowers breaths and noise in the gaps, and matches the added word to its neighbours.
+
+- Pick an added word by pitch. Malik says that line at about 85 Hz, and normal takes stress
+  "few" at 220 Hz. Eleven v3 with `[deep, tired, monotone]` and stability 1 matched.
+- Check the gaps after compressing: breaths came up 10 dB while transcript and loudness
+  both still looked right.
+- Do not boost above 8 kHz on phone clips. It lifts compression noise, not detail.
