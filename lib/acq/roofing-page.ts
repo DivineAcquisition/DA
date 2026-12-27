@@ -9,9 +9,13 @@ import type { HeadlineVariant } from './niche-tracking';
 
 export const ROOFING_CTA = 'Book my assessment';
 
-/** The film is in video/roofing. Upload it to Wistia and put its id here before this page goes live. */
+/**
+ * The film from video/roofing, served from public/acq. To move it to Wistia,
+ * replace `src` and `captions` with `mediaId`.
+ */
 export const ROOFING_VIDEO = {
-  mediaId: 'yupkdnlhly',
+  src: '/acq/roofing-vsl.mp4',
+  captions: '/acq/roofing-vsl.vtt',
   poster: '/acq/roofing-vsl-unsold-isnt-gone.webp',
   posterAlt: 'Malik Sannie beside the words: Unsold isn’t always gone.',
   length: '2:24',
