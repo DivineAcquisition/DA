@@ -1,0 +1,60 @@
+{
+ "keep": [
+  [
+   1.06,
+   6.6
+  ],
+  [
+   6.84,
+   9.12
+  ],
+  [
+   9.36,
+   13.16
+  ],
+  [
+   14.86,
+   21.86
+  ],
+  [
+   22.1,
+   24.08
+  ],
+  [
+   24.36,
+   27.04
+  ],
+  [
+   27.22,
+   34.46
+  ],
+  [
+   34.62,
+   36.86
+  ],
+  [
+   37.06,
+   44.3
+  ]
+ ],
+ "matte": [
+  [
+   1.06,
+   3.6
+  ],
+  [
+   8.6,
+   11.9
+  ],
+  [
+   23.5,
+   27.6
+  ]
+ ],
+ "words": "So,@1.12 if@1.22 you're@1.42 a@1.74 business@1.82 owner@2.00 and@2.24 you're@2.39 considering@2.57 canceling@2.85 your@3.46 traditional@3.84 enterprise@4.35 software@4.76 to@5.20 essentially@5.54 build@6.00 a@6.46 custom@7.20 application@7.66 or@8.20 toolset,@8.53 there@9.40 are@9.53 a@9.62 few@9.70 things@9.80 you@10.04 want@10.19 to@10.30 keep@10.40 in@10.53 mind,@10.72 and@11.10 that@11.26 is@11.41 the@11.55 accruing@11.67 cost@12.04 that@12.36 comes@12.66 with@12.90 hosting@14.90 your@15.28 own@15.57 custom@15.87 application,@16.28 the@17.50 computing@17.60 cost,@18.00 not@18.70 even@18.78 to@18.98 take@19.25 into@19.54 consideration@19.70 the@20.21 AI@20.48 consumption@20.73 cost,@21.20 all@22.18 of@22.34 that@22.48 stuff@22.63 for@22.97 control.@23.42 So@24.44 you're@24.63 essentially@24.86 taking@25.12 on@25.45 the@25.65 burden@25.80 of@25.97 control,@26.37 not@27.28 to@27.46 mention@27.67 what@28.00 happens@28.39 when@28.65 integrations@28.88 go@29.36 down,@29.59 or@29.90 they@30.09 don't@30.23 work,@30.50 or@30.73 an@30.94 API@31.07 fails,@31.44 you're@32.10 responsible@32.34 for@32.80 keeping@33.18 all@33.43 of@33.79 that@33.93 up.@34.06 You're@34.72 essentially@34.84 building@35.06 in-house@35.43 software.@36.07 Yes,@37.10 it's@37.45 very@37.69 easy@37.90 to@38.19 build@38.42 a@38.62 front@38.81 end,@39.08 but@39.42 very@39.49 few@39.722 people@39.76 talk@39.97 about@40.21 the@40.45 security@40.63 and@41.05 the@41.25 backend@41.38 components@41.66 of@42.18 making@42.41 these@42.70 systems@43.01 work@43.38 in@43.65 the@43.81 first@43.94 place.@44.09",
+ "length": 42.25,
+ "insert": {
+  "at": 39.722,
+  "resume": 39.738
+ }
+}

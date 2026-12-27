@@ -23,6 +23,19 @@ there.
 | Booking | HighLevel calendar `DA \| Acquisition Assessment (30 min)` (`hfI5zqJTXRxrq3hGnnDg`), embedded from `https://link.msgsndr.divineacquisition.io/widget/bookings/da-acquisition-assessment`, with a direct link underneath. The page calls it a discovery call; the name inside the widget is set in HighLevel. Override only with `ACQ_ASSESSMENT_CALENDAR_URL` (`lib/acq/assessment-calendar.ts`); `SITE_DIAGNOSTIC_CALENDAR_URL` and `SITE_AI_PROJECT_CALENDAR_URL` do not affect it |
 | Attribution | `da_attr` first-party cookie shared across `*.divineacquisition.io` (`lib/attribution/`): first touch, last touch, ordered deduplicated YouTube video journey. The calendar iframe and fallback link carry the UTMs |
 
+## The free plan: Build, Buy or Skip (December 2026)
+
+| | |
+|---|---|
+| URL | `acq.divineacquisition.io/plan`. `/plan?industry=roofing` opens with that industry picked (ids in `PLAN_INDUSTRIES`) |
+| Files | `app/acq/plan/` (form, result page), `app/api/acq/plan/route.ts`. Questions, words, math and rules: `lib/acq/plan.ts`. Email: `lib/acq/plan-email.ts` |
+| Questions | Industry sets the words and the usual way of selling. How customers buy (estimate, proposal, sales call, consultation, inquiry, or online and walk-in) sets every question after it |
+| Add an industry | One entry in `PLAN_INDUSTRIES`, one icon in `plan-form.tsx`. The tests cover every industry with every way of selling |
+| Dollar figure | Low end of each answer, and 1 in 20 of the ones that said no comes back. Hidden when an answer is missing or too small |
+| Build | Only at $50,000 a year potential, or $25,000 when their tools don't share information. Every plan has one thing to skip |
+| Result | `/plan/result?…` carries the answers as short codes, never a name or email. Noindex, with the discovery call calendar |
+| Where leads go | `recordPlanRequest` (`lib/site/inquiry.ts`): pipeline in Manual Review (stored as `sales_review`, first answer names the form), HighLevel tags `source - build buy skip plan` and `industry - …`, a team alert, and the plan emailed to the person. No text message consent is collected |
+
 ## The former homepage: Custom AI Engineering (December 2026)
 
 Replaced on `acq.divineacquisition.io/` by the discovery call landing. Still served at `divineacquisition.io/ai-engineering`.
