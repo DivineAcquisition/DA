@@ -11,7 +11,9 @@ import { idempotencyKey } from '@/lib/email/policy';
 import { sendAppEmail } from '@/lib/email/service';
 import { recordSiteContact } from '@/lib/go/contact';
 import { captureInquiry, type InquiryCapture } from '@/lib/pipeline/capture';
-import { SOURCE_TAGS, TAGS } from '@/lib/ghl/tags';
+import { industryTag, SOURCE_TAGS, TAGS } from '@/lib/ghl/tags';
+import { buildPlan, planDollars, planSummary, type PlanRequest } from '@/lib/acq/plan';
+import { planEmail } from '@/lib/acq/plan-email';
 
 import {
   aiProjectBookable,
@@ -190,6 +192,71 @@ export async function recordAiProjectRequest(
     },
   );
   return { ...result, inquiryId, bookable };
+}
+
+/** Emails someone the plan they asked for. The same plan asked for twice in a day is sent once. */
+async function sendPlan(request: PlanRequest): Promise<boolean> {
+  const mail = planEmail(request);
+  const day = new Date().toISOString().slice(0, 10);
+  const result = await sendAppEmail({
+    purpose: 'client',
+    to: request.email,
+    ...mail,
+    template: 'acq.build-plan',
+    idempotencyKey: idempotencyKey(['acq.build-plan', day, createHash('sha256').update(`${request.email}|${mail.text}`).digest('hex')]),
+    event: 'acq.build-plan',
+    payload: { industry: request.answers.industry },
+  });
+  if (!result.ok) throw new Error(result.error ?? `email ${result.status}`);
+  return true;
+}
+
+/**
+ * The Build, Buy or Skip plan (acq.divineacquisition.io/plan). It is stored as a
+ * `sales_review` inquiry because that kind lands in Manual Review: a plan request is
+ * not yet a qualified lead. The first answer names the form.
+ */
+export async function recordPlanRequest(
+  request: PlanRequest,
+  destinations: Destinations = LIVE_DESTINATIONS,
+  send: (request: PlanRequest) => Promise<boolean> = sendPlan,
+): Promise<{ ok: boolean; emailed: boolean }> {
+  const inquiryId = randomUUID();
+  const plan = buildPlan(request.answers);
+  const industry = request.otherIndustry || plan.industry.label;
+  const rows = [...planSummary(request), ...(await attributionJourneyRowsFromRequest())];
+  const potential = plan.estimate ? `, ${planDollars(plan.estimate.annual)} a year potential` : '';
+  const [result, emailed] = await Promise.all([
+    deliver(
+      destinations,
+      request.email,
+      { kind: 'sales_review', email: request.email, fullName: request.fullName, company: request.company, phone: request.phone || null, answers: rows, inquiryId },
+      {
+        email: request.email,
+        fullName: request.fullName,
+        phone: request.phone || undefined,
+        company: request.company,
+        source: 'build buy skip plan',
+        note: summaryText('Build, Buy or Skip plan', rows),
+        tags: [SOURCE_TAGS.buildPlan, industryTag(request.answers.industry)],
+      },
+      {
+        subject: `New plan request: ${request.company} (${industry}${potential})`,
+        title: request.fullName,
+        intro: `${request.fullName} at ${request.company} filled out the Build, Buy or Skip plan.`,
+        rows,
+        replyTo: request.email,
+        key: inquiryId,
+        event: 'acq.build-plan-request',
+        eyebrow: 'Build, Buy or Skip plan',
+      },
+    ),
+    send(request).catch(async (error: unknown) => {
+      await destinations.logFailure('plan-email', request.email, error);
+      return false;
+    }),
+  ]);
+  return { ok: result.ok, emailed };
 }
 
 /** A listener's 1-on-1 request from divineacquisition.io/biv/pod. */

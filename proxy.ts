@@ -302,6 +302,8 @@ const SURFACES: Surface[] = [
       pathname.startsWith('/leak/') ||
       pathname === '/operations' ||
       pathname.startsWith('/operations/') ||
+      pathname === '/plan' ||
+      pathname.startsWith('/plan/') ||
       pathname === '/api/meta/acq-capi' ||
       pathname === '/api/submit-lead' ||
       pathname === '/api/meta/capi' ||

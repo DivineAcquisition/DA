@@ -51,6 +51,7 @@ export const SOURCE_TAGS = {
   aiFrontOffice: 'source - ai front office',
   aiProject: 'source - ai project consultation',
   corporateWebsite: 'source - corporate website',
+  buildPlan: 'source - build buy skip plan',
 } as const;
 
 /** Stored on the lead and in DA - Offer. Not a tag. */
@@ -108,6 +109,11 @@ export const REVENUE_FIT_TAGS = {
 
 export function nicheTag(niche: string): string {
   return `niche - ${niche.trim().toLowerCase()}`;
+}
+
+/** Industry picked on the Build, Buy or Skip plan. Separate from `niche - …`, which the ad funnels own. */
+export function industryTag(id: string): string {
+  return `industry - ${id.trim().toLowerCase().replace(/[^a-z0-9]+/g, ' ')}`;
 }
 
 export function headlineTag(variant: string): string {
