@@ -5,6 +5,7 @@ import {
   LEGACY_TAGS,
   QUALIFICATION_TAGS,
   REVENUE_FIT_TAGS,
+  ROOFING_FIT_TAGS,
   SOURCE_TAGS,
   SPEND_QUALIFIED_TAGS,
   STAGE_TAGS,
@@ -22,6 +23,7 @@ const ALL = [
   ...Object.values(TAGS),
   ...Object.values(SPEND_QUALIFIED_TAGS),
   ...Object.values(REVENUE_FIT_TAGS),
+  ...Object.values(ROOFING_FIT_TAGS),
   ...Object.values(LEGACY_TAGS),
 ];
 

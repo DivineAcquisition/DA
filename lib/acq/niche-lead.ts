@@ -1,10 +1,5 @@
 import { acqPublicPath } from './config';
-import {
-  ROOFING,
-  spendOptionByLabel,
-  spendQualifies,
-  type NicheContent,
-} from './niche-content';
+import { ROOFING, type NicheContent } from './niche-content';
 import {
   headlineVariantFromUtm,
   isHeadlineVariant,
@@ -20,7 +15,14 @@ import {
   type QualificationInput,
   type QualificationPayload,
 } from './qualify';
-import { SOURCE_TAGS, SPEND_QUALIFIED_TAGS, TAGS, headlineTag, nicheTag } from '@/lib/ghl/tags';
+import {
+  firstUnanswered,
+  ROOFING_FORM_QUESTIONS,
+  roofingAnswerLines,
+  roofingAnswerTags,
+  roofingQualifies,
+} from './roofing-form';
+import { ROOFING_FIT_TAGS, SOURCE_TAGS, TAGS, headlineTag, nicheTag } from '@/lib/ghl/tags';
 
 export type { HeadlineVariant, NicheVisit };
 
@@ -126,12 +128,19 @@ function asVariant(value: string | undefined, utmContent: string | undefined): H
 
 export function parseRoofingLead(input: QualificationInput): QualificationPayload {
   const content = ROOFING;
+  const answers = input.answers ?? {};
+  const missing = firstUnanswered(answers);
+  if (missing) {
+    const question = ROOFING_FORM_QUESTIONS.find((item) => item.id === missing);
+    throw new QualificationError(`Choose an answer: ${question?.title}`, missing);
+  }
+
   const fullName = (input.fullName ?? '').trim();
   if (fullName.length < 2) {
-    throw new QualificationError('Enter your first name.', 'fullName');
+    throw new QualificationError('Enter your name.', 'fullName');
   }
   if (fullName.length > 80) {
-    throw new QualificationError('Keep your first name under 80 characters.', 'fullName');
+    throw new QualificationError('Keep your name under 80 characters.', 'fullName');
   }
 
   const email = (input.email ?? '').trim().toLowerCase();
@@ -152,9 +161,12 @@ export function parseRoofingLead(input: QualificationInput): QualificationPayloa
     throw new QualificationError('Keep the company name under 200 characters.', 'companyName');
   }
 
-  const option = spendOptionByLabel(content, input.spendBand ?? '');
-  if (!option) {
-    throw new QualificationError('Select about how much you spend on paid leads.', 'spendBand');
+  const serviceArea = (input.serviceArea ?? '').trim();
+  if (serviceArea.length < 2) {
+    throw new QualificationError('Enter the city and state you work in.', 'serviceArea');
+  }
+  if (serviceArea.length > 120) {
+    throw new QualificationError('Keep the city and state under 120 characters.', 'serviceArea');
   }
 
   if (!input.smsConsent) {
@@ -165,7 +177,7 @@ export function parseRoofingLead(input: QualificationInput): QualificationPayloa
   }
 
   const visit = sanitizeNicheVisit(input.tracking);
-  const qualified = spendQualifies(option, content.qualificationCutoff);
+  const qualified = roofingQualifies(answers);
   const headlineVariant = asVariant(input.headlineVariant, visit.utm_content);
   const { firstName, lastName } = splitName(fullName);
 
@@ -184,7 +196,6 @@ export function parseRoofingLead(input: QualificationInput): QualificationPayloa
 
   const attribution: Record<string, string> = {
     niche: content.id,
-    spend_band: option.label,
     qualified: qualified ? 'yes' : 'no',
     headline_variant: headlineVariant,
   };
@@ -217,13 +228,13 @@ export function parseRoofingLead(input: QualificationInput): QualificationPayloa
       APP_COMPLETE_TAG,
       TAGS.smsConsent,
       nicheTag(content.id),
-      option.tag,
-      qualified ? SPEND_QUALIFIED_TAGS.yes : SPEND_QUALIFIED_TAGS.no,
+      ...roofingAnswerTags(answers),
+      qualified ? ROOFING_FIT_TAGS.yes : ROOFING_FIT_TAGS.no,
       headlineTag(headlineVariant),
     ],
     tracking,
     niche: content.id,
-    spendBand: option.label,
+    answerLines: roofingAnswerLines(answers, serviceArea),
     nicheQualified: qualified,
     headlineVariant,
     attribution,

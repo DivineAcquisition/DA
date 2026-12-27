@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
 import { ROOFING } from './niche-content';
+import { ROOFING_FORM, ROOFING_FORM_QUESTIONS } from './roofing-form';
 import { ROOFING_CLOSE, ROOFING_HERO, ROOFING_PROMISES, ROOFING_QUESTIONS, ROOFING_STEPS, ROOFING_SYSTEM } from './roofing-page';
 
 const page = JSON.stringify([ROOFING_HERO, ROOFING_STEPS, ROOFING_SYSTEM, ROOFING_PROMISES, ROOFING_QUESTIONS, ROOFING_CLOSE]);
@@ -14,10 +15,10 @@ describe('roofing landing page', () => {
   });
 
   it('uses one name for the offer from the page to the booking step', () => {
-    const steps = JSON.stringify([ROOFING.meta, ROOFING.apply, ROOFING.form, ROOFING.bookingLead, ROOFING.notYet]);
+    const steps = JSON.stringify([ROOFING.meta, ROOFING.apply, ROOFING.bookingLead, ROOFING.notYet, ROOFING_FORM, ROOFING_FORM_QUESTIONS]);
     expect(`${page}${steps}`).not.toMatch(/lead leak|\baudit\b/i);
     expect(ROOFING_CLOSE.lead).toContain('revenue opportunity assessment');
-    expect(ROOFING.form.heading).toContain('revenue opportunity assessment');
+    expect(ROOFING_FORM.offer).toBe('Revenue opportunity assessment');
   });
 
   it('never promises jobs, and points to the refund terms', () => {

@@ -1,8 +1,9 @@
 /**
  * Niche landing copy. Layout reads this file and does not own the words.
  * The roofing landing page has its own copy in roofing-page.ts. From ROOFING it
- * uses the page title, the form, the booking step and the lead settings; the
- * other sections remain as the base of the remodeling draft.
+ * uses the page titles, the booking step and the not-yet page; its form and who
+ * qualifies are in roofing-form.ts. The other sections, ad spend included, remain
+ * as the base of the remodeling draft.
  * Remodeling is a draft in this file. Do not add a route until it is published.
  */
 import type { HeadlineVariant } from './niche-tracking';
@@ -394,8 +395,8 @@ export const ROOFING: NicheContent = {
     text: '30 minutes. Free. You keep the findings either way.',
   },
   notYet: {
-    title: 'Thanks.',
-    body: "The assessment works best once you're spending at least $2,000 a month on leads. We'll keep your details and reach out when it makes sense.",
+    title: 'Thanks. It’s a little early.',
+    body: 'This works best once you have about 25 unsold estimates and your average contract is $5,000 or more. When your numbers get there, come back and book your assessment.',
   },
   qualificationCutoff: 2000,
   bookingLead: 'Pick a time for your free 30-minute revenue opportunity assessment. Bring the number of unsold estimates you have.',
@@ -573,17 +574,6 @@ export const REMODELING_DRAFT: NicheContent = (() => {
 
 export function headlineFor(content: NicheContent, variant: HeadlineVariant): string {
   return content.headlines[variant];
-}
-
-export function spendQualifies(option: SpendOption, cutoff = ROOFING.qualificationCutoff): boolean {
-  return option.minimum >= cutoff;
-}
-
-export function spendOptionByLabel(
-  content: NicheContent,
-  label: string,
-): SpendOption | undefined {
-  return content.form.options.find((option) => option.label === label.trim());
 }
 
 export function offerFoot(content: NicheContent): string {

@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 
-import { Eyebrow, shell } from '@/app/site/components/primitives';
+import { shell } from '@/app/site/components/primitives';
 import { ROOFING } from '@/lib/acq/niche-content';
 import { nicheTrackingFromSearch } from '@/lib/acq/niche-tracking';
+import { ROOFING_FORM } from '@/lib/acq/roofing-form';
 
 import { RoofingBackdrop, RoofingFooter, RoofingFormHeader, roofingPaths } from '../chrome';
 import { RoofingApplyForm } from './RoofingApplyForm';
@@ -30,31 +31,14 @@ export default async function RoofingApplyPage({
       <div className="relative min-h-screen overflow-hidden">
         <RoofingBackdrop />
         <RoofingFormHeader home={landing} back={content.apply.back} />
-        <main className={`${shell} relative pt-8 pb-24 sm:pt-14`}>
-          <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
-            <aside className="lg:sticky lg:top-10 lg:self-start">
-              <Eyebrow>{content.apply.eyebrow}</Eyebrow>
-              <h1 className="da-display da-gradient-text mt-5 text-[2.2rem] leading-[1.05] font-semibold text-balance sm:text-5xl">
-                {content.form.heading}
-              </h1>
-              <p className="mt-6 text-[15px] leading-relaxed text-white/85 sm:text-base">{content.apply.lead}</p>
-              <ol className="mt-8 space-y-3">
-                {content.apply.steps.map((step, index) => (
-                  <li key={step.title} className="flex gap-4 rounded-xl border border-[#9a88fc]/15 bg-[#16131f] p-4">
-                    <span
-                      className={`da-mono flex size-7 shrink-0 items-center justify-center rounded-full text-[11px] ${index === 0 ? 'bg-[#5a23fc] text-white' : 'bg-[#251f36] text-white/55'}`}
-                    >
-                      {index + 1}
-                    </span>
-                    <span>
-                      <span className="block text-sm font-medium text-white">{step.title}</span>
-                      <span className="mt-0.5 block text-[13px] leading-snug text-white/50">{step.body}</span>
-                    </span>
-                  </li>
-                ))}
-              </ol>
-            </aside>
-            <RoofingApplyForm niche={content.id} form={content.form} tracking={tracking} nextNote={content.apply.nextNote} />
+        <main className={`${shell} relative pt-1 pb-24 sm:pt-10`}>
+          <div className="mx-auto max-w-3xl">
+            <div className="mb-6 text-center sm:mb-10">
+              <p className="text-[15px] text-[#c3b6fe]">{ROOFING_FORM.offer}</p>
+              <h1 className="da-display da-gradient-text mt-2 text-[2.1rem] leading-[1.08] font-semibold text-balance sm:text-5xl">{ROOFING_FORM.title}</h1>
+              <p className="mt-3 text-base text-white/80 sm:mt-4 sm:text-lg">{ROOFING_FORM.lead}</p>
+            </div>
+            <RoofingApplyForm tracking={tracking} />
           </div>
         </main>
       </div>

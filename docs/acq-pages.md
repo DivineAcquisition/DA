@@ -84,7 +84,7 @@ remove its metadata block, and move the AI engineering page to another path.
 | `/leak` | `app/acq/leak/page.tsx` | Free AI Revenue Leak Audit (`lib/acq/revenue-leak-content.ts`): "You don't have a lead problem. You have a gap problem." Noindex while `REVENUE_LEAK_NOINDEX` |
 | `/leak/not-yet` | `app/acq/leak/not-yet/page.tsx` | Revenue Leak: not a fit yet. Noindex |
 | `/roofing` | `app/acq/roofing/page.tsx` | Roofing revenue opportunity assessment (`lib/acq/roofing-page.ts`), with the Wistia VSL from `video/roofing`. Ads page, noindex |
-| `/roofing/apply` | `app/acq/roofing/apply/page.tsx` | Roofing assessment form (`lib/acq/niche-content.ts`) |
+| `/roofing/apply` | `app/acq/roofing/apply/page.tsx` | Roofing qualification form: six questions, then contact details. Questions, copy and who gets to book are in `lib/acq/roofing-form.ts` |
 | `/roofing/not-yet` | `app/acq/roofing/not-yet/page.tsx` | Roofing: not a fit yet |
 | `/practices` | `app/acq/practices/page.tsx` | "We'll Run Your Meta Ads" for practices (`PRACTICES` in `lib/acq/copy.ts`) |
 | `/operations` | `app/acq/operations/page.tsx` | Sales Operations Review (`lib/acq/sales-review.ts`): "Revenue doesn't only leak at the point of sale." Form posts to `/api/acq/sales-review` |
