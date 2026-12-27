@@ -38,3 +38,10 @@ compresses, lowers breaths and noise in the gaps, and matches the added word to 
 - Check the gaps after compressing: breaths came up 10 dB while transcript and loudness
   both still looked right.
 - Do not boost above 8 kHz on phone clips. It lifts compression noise, not detail.
+
+## Covers
+
+`node covers/render.mjs` writes three 1080x1920 covers to `out/covers`. Text, face and labels stay
+between y 240 and 1680, the part Instagram's grid shows. The cutouts belong in `out/th`:
+`me436c.png` (frame 436 of the clip), `hoodie.png` and `beanie.png` (see the explainer-video
+skill). Check skin tone against the source after any color change: brightening lightens it.
