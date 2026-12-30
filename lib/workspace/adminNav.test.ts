@@ -28,9 +28,10 @@ describe('normalizePath', () => {
 
 describe('the sidebar', () => {
   it('is the delivery loop, in order', () => {
-    expect(full.map((section) => section.heading)).toEqual(['Seat', 'Pipeline', 'Client', 'Review', 'Billing', 'Account']);
+    expect(full.map((section) => section.heading)).toEqual(['Seat', 'Acquisition', 'Pipeline', 'Client', 'Review', 'Billing', 'Account']);
     expect(full.flatMap((section) => railRows(section).map((row) => row.label))).toEqual([
       'Seat',
+      'Acquisition',
       'Pipeline',
       'Client',
       'Review',
