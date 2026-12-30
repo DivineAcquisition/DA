@@ -16,7 +16,17 @@ import {
 } from './ui';
 
 /** The dashboard body, below the access gate. Pure presentation over DashboardResult. */
-export function DashboardView({ result }: { result: DashboardResult }) {
+export function DashboardView({
+  result,
+  basePath = '/workspace/acquisition',
+  banner,
+}: {
+  result: DashboardResult;
+  /** Where the range links submit — the preview route passes itself. */
+  basePath?: string;
+  /** Overrides the illustrative banner wording. */
+  banner?: string;
+}) {
   const { data, source, warnings } = result;
 
   return (
@@ -29,8 +39,8 @@ export function DashboardView({ result }: { result: DashboardResult }) {
 
       {source === 'illustrative' ? (
         <div className="mb-5 rounded-xl border border-flag-warning/40 bg-flag-warning/10 px-4 py-3 text-sm text-flag-warning">
-          Illustrative example — this deploy has no HighLevel credential (GHL_PIT_TOKEN), so every figure below is
-          made up to show the layout. Nothing here is a real lead or a real dollar.
+          {banner ??
+            'Illustrative example — this deploy has no HighLevel credential (GHL_PIT_TOKEN), so every figure below is made up to show the layout. Nothing here is a real lead or a real dollar.'}
         </div>
       ) : null}
       {warnings.map((warning) => (
@@ -39,7 +49,7 @@ export function DashboardView({ result }: { result: DashboardResult }) {
         </p>
       ))}
 
-      <RangePicker preset={data.range.preset} from={data.range.from} to={data.range.to} />
+      <RangePicker preset={data.range.preset} from={data.range.from} to={data.range.to} basePath={basePath} />
 
       <KpiRow data={data} />
 

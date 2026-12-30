@@ -28,7 +28,17 @@ const whenAt = (iso: string) =>
     timeZoneName: 'short',
   });
 
-export function RangePicker({ preset, from, to }: { preset: string; from: string; to: string }) {
+export function RangePicker({
+  preset,
+  from,
+  to,
+  basePath = '/workspace/acquisition',
+}: {
+  preset: string;
+  from: string;
+  to: string;
+  basePath?: string;
+}) {
   const input =
     'h-9 rounded-lg border border-white/[0.12] bg-[#100f18] px-2.5 text-sm text-white focus:border-brand-400/60 focus:outline-none';
   return (
@@ -37,7 +47,7 @@ export function RangePicker({ preset, from, to }: { preset: string; from: string
         {RANGE_PRESETS.map((candidate) => (
           <Link
             key={candidate.preset}
-            href={`/workspace/acquisition?range=${candidate.preset}`}
+            href={`${basePath}?range=${candidate.preset}`}
             aria-current={preset === candidate.preset ? 'page' : undefined}
             className={`rounded-lg px-3 py-1.5 ${preset === candidate.preset ? 'bg-brand-500/20 text-white' : 'text-neutral-400 hover:text-white'}`}
           >
@@ -45,7 +55,7 @@ export function RangePicker({ preset, from, to }: { preset: string; from: string
           </Link>
         ))}
       </nav>
-      <form method="GET" action="/workspace/acquisition" className="flex flex-wrap items-center gap-2">
+      <form method="GET" action={basePath} className="flex flex-wrap items-center gap-2">
         <input type="hidden" name="range" value="custom" />
         <label className="flex items-center gap-1.5 text-xs text-neutral-500">
           From
