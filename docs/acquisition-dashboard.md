@@ -65,6 +65,11 @@ page renders a clearly-bannered "Illustrative example" with made-up figures,
 the same convention as the landing page demonstrations, so the layout can be
 reviewed. No live data is ever mixed into that view.
 
+Preview deploys carry no Supabase credentials, so the workspace login cannot
+run there. For design review, `/acq-dashboard-preview` renders the dashboard
+with the illustrative dataset only — it never calls HighLevel or YouTube and
+is a 404 everywhere except preview deploys and local dev.
+
 ## Later
 
 The "Apollo / LinkedIn outreach" section is a reserved placeholder for the
