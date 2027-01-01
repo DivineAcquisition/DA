@@ -32,7 +32,7 @@ export default async function BookPodcastPage({ searchParams }: Props) {
         ) : (
           <p className="text-base text-[#c3b6fe]">From the podcast</p>
         )}
-        <h1 className="da-display da-gradient-text mt-6 text-[2.2rem] leading-[1.05] text-balance sm:text-5xl">
+        <h1 className="da-display da-gradient-text mt-6 text-[1.75rem] leading-[1.05] text-balance sm:text-[2.5rem]">
           Choose a Time for Your <span className="whitespace-nowrap">1-on-1</span>
         </h1>
         <p className="mx-auto mt-5 max-w-2xl text-[15px] leading-relaxed text-[#aaa4c4] sm:text-base">

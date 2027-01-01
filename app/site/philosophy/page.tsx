@@ -12,7 +12,7 @@ export default function PhilosophyPage() {
     name,
     body: (
       <>
-        <p className="da-serif text-xl leading-snug text-[#dcd3ff] italic">{interpretation}</p>
+        <p className="text-lg leading-snug text-[#dcd3ff]">{interpretation}</p>
         <p className="mt-2">{body}</p>
       </>
     ),
@@ -25,7 +25,7 @@ export default function PhilosophyPage() {
         <div className="grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
           <Plate art={PAGE_ART.teacher} caption={PHILOSOPHY_PAGE.artCaption} />
           <div>
-            <PageHeading id="belief-title" label="What we believe" className="lg:text-[2.8rem]">
+            <PageHeading id="belief-title" label="What we believe" className="lg:text-[2.35rem]">
               {PHILOSOPHY_PAGE.central}
             </PageHeading>
             <div className={`${bodyText} mt-6 space-y-4`}>
@@ -33,7 +33,7 @@ export default function PhilosophyPage() {
                 <p key={paragraph}>{paragraph}</p>
               ))}
             </div>
-            <p className="da-serif mt-8 text-2xl leading-snug text-pretty text-white italic">{ABOUT.measure}</p>
+            <p className="mt-8 text-xl leading-snug text-pretty text-white">{ABOUT.measure}</p>
           </div>
         </div>
       </PageSection>

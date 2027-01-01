@@ -398,7 +398,7 @@ export function FunctionExplorer() {
             <p className="da-mono text-[11px] tracking-[0.18em] text-[#c3b6fe]/80 uppercase">
               {current.label}
             </p>
-            <h3 className="da-display da-gradient-text-soft mt-3 max-w-xl text-2xl leading-tight font-semibold sm:text-[2rem]">
+            <h3 className="da-display da-gradient-text-soft mt-3 max-w-xl text-2xl leading-tight font-semibold sm:text-[1.7rem]">
               {current.headline}
             </h3>
             <ul className="mt-7 grid gap-2.5 sm:grid-cols-2">

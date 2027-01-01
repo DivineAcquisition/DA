@@ -74,7 +74,7 @@ export default function HiringPage() {
         <PageSection id="philosophy" labelledBy="philosophy-title" className="border-t border-[#9a88fc]/10 py-16 sm:py-24">
           <div className="grid items-center gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
             <div>
-              <PageHeading id="philosophy-title" label="Who we look for" className="sm:text-4xl lg:text-[2.8rem]">
+              <PageHeading id="philosophy-title" label="Who we look for" className="sm:text-4xl lg:text-[2.35rem]">
                 {PHILOSOPHY.headline}
               </PageHeading>
               <p className={`${bodyText} mt-5 max-w-xl`}>{PHILOSOPHY.lead}</p>
@@ -101,7 +101,7 @@ export default function HiringPage() {
         <PageSection id="faq" labelledBy="faq-title" className="border-t border-[#9a88fc]/10 py-16 sm:py-24">
           <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
             <div>
-              <PageHeading id="faq-title" label="FAQ" className="sm:text-4xl lg:text-[2.8rem]">
+              <PageHeading id="faq-title" label="FAQ" className="sm:text-4xl lg:text-[2.35rem]">
                 What candidates ask us.
               </PageHeading>
               <Plate art={PAGE_ART.measure} className="mt-10 hidden max-w-[340px] lg:block lg:max-w-[340px]" />

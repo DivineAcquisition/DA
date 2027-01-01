@@ -245,7 +245,7 @@ function PositionPage({ position }: { position: Position }) {
         <PageSection id="apply" labelledBy="apply-title" className="border-t border-[#9a88fc]/10">
           <div className="mx-auto max-w-3xl">
             <div className="text-center">
-              <PageHeading id="apply-title" label={meta.accepts === 'application' ? 'Application' : meta.accepts ? 'Talent Network' : meta.label} className="mx-auto lg:text-[2.8rem]">
+              <PageHeading id="apply-title" label={meta.accepts === 'application' ? 'Application' : meta.accepts ? 'Talent Network' : meta.label} className="mx-auto lg:text-[2.35rem]">
                 {meta.accepts === 'expression_of_interest'
                   ? 'Register your interest.'
                   : meta.accepts === 'application'

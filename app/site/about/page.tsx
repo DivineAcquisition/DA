@@ -16,7 +16,7 @@ export default function AboutPage() {
         <div className="grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
           <Plate art={HOME_ART.veil} />
           <div>
-            <PageHeading id="how-we-think-title" label="How we think" className="lg:text-[2.8rem]">
+            <PageHeading id="how-we-think-title" label="How we think" className="lg:text-[2.35rem]">
               {how.headline}
             </PageHeading>
             <NumberedRows rows={how.rows} className="mt-9" />
@@ -26,7 +26,7 @@ export default function AboutPage() {
 
       <PageSection id="what-we-are" labelledBy="what-we-are-title" className="border-t border-[#9a88fc]/10">
         <div className="mx-auto max-w-4xl text-center">
-          <PageHeading id="what-we-are-title" label="Our position" className="mx-auto max-w-4xl lg:text-[2.8rem]">
+          <PageHeading id="what-we-are-title" label="Our position" className="mx-auto max-w-4xl lg:text-[2.35rem]">
             {position.headline}
           </PageHeading>
           <p className={`${bodyText} mx-auto mt-6 max-w-2xl`}>{position.body}</p>

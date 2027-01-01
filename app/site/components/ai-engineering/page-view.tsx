@@ -113,7 +113,7 @@ function Hero({ videoUrl }: { videoUrl: string | null }) {
               </span>
             </span>
           </p>
-          <h1 className="da-display da-gradient-text mt-7 text-[2.5rem] leading-[1.03] font-semibold text-balance sm:text-6xl lg:text-[4.6rem]">
+          <h1 className="da-display da-gradient-text mt-7 text-[1.75rem] leading-[1.03] font-semibold text-balance sm:text-[2.9rem] lg:text-[4.6rem]">
             {AI_HERO.headline}
           </h1>
           <p className="mt-7 max-w-2xl text-lg leading-relaxed text-white/85 sm:text-xl">
@@ -286,7 +286,7 @@ function Methodology() {
             <p className="da-display mt-5 text-lg font-medium text-[#c3b6fe] sm:text-xl">
               {AI_METHOD.name}
             </p>
-            <h2 className="da-display da-gradient-text-soft mt-2 text-[2rem] leading-[1.06] font-semibold text-balance sm:text-5xl">
+            <h2 className="da-display da-gradient-text-soft mt-2 text-[1.7rem] leading-[1.06] font-semibold text-balance sm:text-[2.5rem]">
               {AI_METHOD.headline}
             </h2>
           </div>
@@ -466,7 +466,7 @@ function Investment() {
               <p className="da-mono text-[11px] tracking-[0.18em] text-[#c3b6fe]/80 uppercase">
                 0{AI_INVESTMENT.tiers.indexOf(tier) + 1}
               </p>
-              <p className="da-display da-gradient-text mt-4 text-[1.7rem] leading-tight font-semibold sm:text-[2rem]">
+              <p className="da-display da-gradient-text mt-4 text-[1.7rem] leading-tight font-semibold sm:text-[1.7rem]">
                 {tier.name}
               </p>
               <p className="mt-5 flex-1 text-[15px] leading-relaxed text-[#aaa4c4]">
@@ -617,7 +617,7 @@ function FinalCta() {
             className="h-16 w-auto opacity-90 drop-shadow-[0_0_24px_rgba(154,136,252,0.6)]"
           />
           <Eyebrow className="mt-8 justify-center">{AI_FINAL.eyebrow}</Eyebrow>
-          <h2 className="da-display da-gradient-text mt-5 text-[2.5rem] leading-[1.04] font-semibold text-balance sm:text-6xl">
+          <h2 className="da-display da-gradient-text mt-5 text-[1.75rem] leading-[1.04] font-semibold text-balance sm:text-[2.9rem]">
             {AI_FINAL.headline}
           </h2>
           <p className="mt-7 text-[15px] leading-relaxed text-[#aaa4c4] sm:text-lg">

@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react';
-import { garamond, geistMono } from '@/app/fonts/brand';
-import { interDisplay } from '@/app/workspace/(staff)/components/fonts';
+import { geistMono } from '@/app/fonts/brand';
 import { PageHeading, PageSection, Questions } from '@/app/site/components/page-parts';
 import { SiteFooter } from '@/app/site/components/site-footer';
 import { BorderBeam } from '@/components/ui/border-beam';
@@ -24,7 +23,7 @@ export { CareersHeader } from './careers-nav';
 
 export function CareersShell({ children }: { children: ReactNode }) {
   return (
-    <div className={cn('careers da-site min-h-screen overflow-x-clip bg-c-page text-c-ink antialiased', interDisplay.variable, geistMono.variable, garamond.variable)}>
+    <div className={cn('careers da-site da-type min-h-screen overflow-x-clip bg-c-page text-c-ink antialiased', geistMono.variable)}>
       <a
         href="#main"
         className="sr-only z-[60] rounded-md bg-c-elevated px-4 py-2 text-sm text-c-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
@@ -44,7 +43,7 @@ export function CareersFooter() {
 export function Block({ id, label, headline, lead, anchors, children }: { id: string; label?: string; headline: string; lead?: string; anchors?: readonly string[]; children: ReactNode }) {
   return (
     <PageSection id={id} labelledBy={`${id}-title`} anchors={anchors} className="border-t border-[#9a88fc]/10 py-16 sm:py-24">
-      <PageHeading id={`${id}-title`} label={label} className="sm:text-4xl lg:text-[2.8rem]">
+      <PageHeading id={`${id}-title`} label={label} className="sm:text-4xl lg:text-[2.35rem]">
         {headline}
       </PageHeading>
       {lead ? <p className="mt-5 max-w-2xl text-base leading-relaxed text-pretty text-[#b9b3d2] sm:text-lg">{lead}</p> : null}
@@ -82,7 +81,7 @@ export function StepCards({ steps, columns, label }: { steps: ReadonlyArray<{ na
       {steps.map((step, index) => (
         <li key={step.name} className={cn(surface, 'p-5 sm:p-6')}>
           <div className="flex items-center justify-between">
-            <span aria-hidden className="da-serif text-3xl leading-none text-[#9a88fc] italic">
+            <span aria-hidden className="da-display text-2xl leading-none text-[#9a88fc]">
               {NUMERALS[index]}
             </span>
             {step.icon ? <span className="flex size-11 items-center justify-center rounded-xl border border-[#9a88fc]/25 bg-c-elevated text-[#c3b6fe] [&>svg]:size-5">{step.icon}</span> : null}

@@ -36,7 +36,7 @@ export function FounderAndFaq() {
           <div className="size-28 overflow-hidden rounded-2xl shadow-[0_0_0_1px_rgba(154,136,252,0.35)] sm:size-36">
             <Image src={photo.src} width={photo.width} height={photo.height} alt={photo.alt} sizes="280px" className="size-full origin-[54%_16%] scale-[1.75] object-cover object-top" />
           </div>
-          <blockquote className="da-serif mt-7 text-2xl leading-[1.35] text-pretty text-white italic sm:text-[1.9rem]">“{FOUNDER_NOTE.quote}”</blockquote>
+          <blockquote className="mt-7 text-lg leading-relaxed text-pretty text-white sm:text-xl">“{FOUNDER_NOTE.quote}”</blockquote>
           <figcaption className="mt-5 text-base text-[#b9b3d2]">
             <span className="font-medium text-white">{FOUNDER.name}</span>, Founder
           </figcaption>

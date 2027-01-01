@@ -18,7 +18,7 @@ export default function ApplicationsPage() {
 
       <PageSection id="who-we-serve" labelledBy="who-we-serve-title" className="border-t border-[#9a88fc]/10">
         <div className="text-center">
-          <PageHeading id="who-we-serve-title" label="Who we serve" className="mx-auto lg:text-[2.8rem]">
+          <PageHeading id="who-we-serve-title" label="Who we serve" className="mx-auto lg:text-[2.35rem]">
             {close.headline}
           </PageHeading>
           <p className={`${bodyText} mx-auto mt-6 max-w-2xl`}>{close.body}</p>

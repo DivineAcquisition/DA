@@ -41,7 +41,7 @@ export default async function AiEngineerBookPage({ searchParams }: { searchParam
         <p className="inline-flex items-center gap-2 rounded-full border border-[#52d6a4]/30 bg-[#52d6a4]/10 px-4 py-1.5 text-sm text-[#a7f3d0]">
           Application received
         </p>
-        <h1 className="da-display da-gradient-text mt-6 text-[2.1rem] leading-[1.05] font-semibold text-balance sm:text-5xl">
+        <h1 className="da-display da-gradient-text mt-6 text-[1.75rem] leading-[1.05] font-semibold text-balance sm:text-[2.5rem]">
           Pick a time for your AI Solution Discovery Call
         </h1>
         <p className="mx-auto mt-5 max-w-2xl text-[15px] leading-relaxed text-[#aaa4c4] sm:text-base">

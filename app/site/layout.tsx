@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 
-import { garamond, geistMono } from '@/app/fonts/brand';
-import { interDisplay } from '@/app/fonts/inter-display';
+import { geistMono } from '@/app/fonts/brand';
 import { SITE } from '@/lib/site/content';
 import { SHARE_IMAGE } from '@/lib/site/chrome';
 import { HOME_META } from '@/lib/site/home';
@@ -52,7 +51,7 @@ export const metadata: Metadata = {
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className={`${interDisplay.variable} ${geistMono.variable} ${garamond.variable} da-site min-h-screen`}>
+    <div className={`${geistMono.variable} da-site da-type min-h-screen`}>
       <SiteAnalytics />
       <AttributionCapture />
       {children}

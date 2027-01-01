@@ -6,7 +6,7 @@ body:has(.careers) {
 }
 
 .careers {
-  font-family: var(--font-careers);
+  font-family: inherit;
   font-feature-settings: 'liga' 1, 'calt' 1;
   scroll-behavior: smooth;
 }
