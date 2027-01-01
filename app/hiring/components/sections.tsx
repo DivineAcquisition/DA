@@ -3,6 +3,7 @@ import { ArrowRight } from 'lucide-react';
 import type { RoleListing } from '@/lib/careers/listings';
 import { SELECTION_PROCESS, STATUS_META, type Position } from '@/lib/careers/positions';
 import { ButtonLink } from '@/app/site/components/primitives';
+import { labelText } from '@/app/site/components/page-parts';
 import { cn } from '@/lib/utils';
 import { GlowFrame, StatusBadge, StepCards, surfaceLink } from './careers-ui';
 
@@ -14,7 +15,7 @@ export function submitLabel(position: Position): string | null {
 /** Four bars and a label: how senior the role is. */
 function LevelMeter({ rank, label }: { rank: number; label: string }) {
   return (
-    <span className="inline-flex items-center gap-2 text-sm text-[#b9b3d2]">
+    <span className="inline-flex items-center gap-2 da-mono text-[13px] text-[#b9b3d2]">
       <span className="flex items-end gap-[3px]" aria-hidden>
         {[1, 2, 3, 4].map((step) => (
           <span key={step} style={{ height: `${5 + step * 2.5}px` }} className={cn('w-[3px] rounded-full', step <= rank ? 'bg-[#9a88fc]' : 'bg-white/20')} />
@@ -30,7 +31,7 @@ function Tags({ tags }: { tags: readonly string[] }) {
   return (
     <ul className="flex flex-wrap gap-2">
       {tags.map((tag) => (
-        <li key={tag} className="rounded-full border border-[#9a88fc]/25 bg-c-elevated px-3 py-1 text-[13px] text-[#d5d0e6]">
+        <li key={tag} className="rounded-full border border-[#9a88fc]/25 bg-c-elevated px-3 py-1 da-mono text-[12px] text-[#d5d0e6]">
           {tag}
         </li>
       ))}
@@ -57,7 +58,7 @@ export function FeaturedRoleCard({ role }: { role: RoleListing }) {
           </div>
         </div>
         <div className="rounded-xl border border-[#9a88fc]/25 bg-c-page/70 p-5">
-          <p className="text-sm text-[#c3b6fe]">Pay</p>
+          <p className={labelText}>Pay</p>
           <p className="mt-1 text-xl font-medium tracking-tight text-white">{role.pay}</p>
           <div className="mt-5 grid gap-2.5">
             <ButtonLink href={role.href} className="w-full">
@@ -92,7 +93,7 @@ export function RoleCard({ role }: { role: RoleListing }) {
         <Tags tags={role.tags} />
         <div className="mt-5 flex items-end justify-between gap-4 border-t border-[#9a88fc]/20 pt-4">
           <div>
-            <p className="text-sm text-[#c3b6fe]">Pay</p>
+            <p className={labelText}>Pay</p>
             <p className="mt-0.5 text-[15px] font-medium text-white">{role.pay}</p>
             <p className="text-sm text-[#aaa4c4]">{role.payBasis}</p>
           </div>

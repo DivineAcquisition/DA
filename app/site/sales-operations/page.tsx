@@ -4,7 +4,7 @@ import { Check } from 'lucide-react';
 import { pageMetadata } from '@/lib/site/chrome';
 import { DIAGNOSTIC_PATH, SALES_OPS, SALES_OPS_PATH } from '@/lib/site/content';
 
-import { bodyText, NumberedRows, PageHeading, PageIntro, PageSection, SitePage } from '../components/page-parts';
+import { bodyText, labelText, NumberedRows, PageHeading, PageIntro, PageSection, SitePage } from '../components/page-parts';
 import { ButtonLink } from '../components/primitives';
 
 export const metadata: Metadata = {
@@ -31,7 +31,9 @@ export default function SalesOperationsPage() {
   return (
     <SitePage>
       <PageIntro
+        label="Service"
         headline={SALES_OPS.name}
+        accent="Build Out"
         lead={SALES_OPS.positioningBody}
         action={
           <ButtonLink href={DIAGNOSTIC_PATH} className="mt-8 w-full sm:w-auto">
@@ -43,7 +45,7 @@ export default function SalesOperationsPage() {
       <PageSection id={SALES_OPS.id} labelledBy="builds-title" className="pt-4 sm:pt-4">
         <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
           <div className="lg:sticky lg:top-28 lg:self-start">
-            <PageHeading id="builds-title" className="lg:text-[2.8rem]">
+            <PageHeading id="builds-title" label="What we build" className="lg:text-[2.8rem]">
               {SALES_OPS.headline}
             </PageHeading>
             <div className={`${bodyText} mt-6 space-y-4`}>
@@ -61,7 +63,7 @@ export default function SalesOperationsPage() {
         <div className="grid gap-5 lg:grid-cols-2">
           {SALES_OPS.markets.map((market) => (
             <article id={market.id} key={market.id} className="da-panel scroll-mt-28 rounded-[24px] p-6 sm:p-8">
-              <p className="text-base text-[#c3b6fe]">{market.label}</p>
+              <p className={labelText}>{market.label}</p>
               <h3 className="da-display mt-3 text-2xl leading-snug font-semibold tracking-tight text-balance text-white">{market.headline}</h3>
               <div className="mt-4 mb-7 space-y-3 text-base leading-relaxed text-pretty text-[#b9b3d2]">
                 {market.body.map((paragraph) => (
@@ -77,7 +79,7 @@ export default function SalesOperationsPage() {
       <PageSection id="scope" labelledBy="scope-title" className="border-t border-[#9a88fc]/10">
         <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
           <div>
-            <PageHeading id="scope-title">{SALES_OPS.scopeTitle}</PageHeading>
+            <PageHeading id="scope-title" label="Included">{SALES_OPS.scopeTitle}</PageHeading>
             <p className={`${bodyText} mt-5`}>{SALES_OPS.scopeIntro}</p>
             <p className="mt-4 text-sm leading-relaxed text-[#aaa4c4]">{SALES_OPS.scopeNote}</p>
           </div>

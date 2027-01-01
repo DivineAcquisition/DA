@@ -3,7 +3,7 @@ import Image from 'next/image';
 import { FOUNDER } from '@/lib/site/content';
 import { FOUNDER_NOTE, HOME_ART, HOME_FAQ, PROCESS } from '@/lib/site/home';
 
-import { NumberedRows, PageHeading, Questions, quietLink } from '../page-parts';
+import { NumberedRows, PageHeading, Questions, labelText, quietLink } from '../page-parts';
 import { HomeSection } from './parts';
 
 export function ProcessSection() {
@@ -16,7 +16,7 @@ export function ProcessSection() {
           <Image src={art.src} width={art.width} height={art.height} alt={art.alt} sizes="(min-width: 1024px) 620px, 420px" className="relative h-auto w-full max-w-none select-none lg:w-[116%]" />
         </div>
         <div>
-          <PageHeading id="process-title">{PROCESS.headline}</PageHeading>
+          <PageHeading id="process-title" label="How we work">{PROCESS.headline}</PageHeading>
           <NumberedRows rows={PROCESS.steps} className="mt-9 mb-3" />
           <a href={PROCESS.link.href} className={quietLink}>
             {PROCESS.link.label}
@@ -36,7 +36,7 @@ export function FounderAndFaq() {
           <div className="size-28 overflow-hidden rounded-2xl shadow-[0_0_0_1px_rgba(154,136,252,0.35)] sm:size-36">
             <Image src={photo.src} width={photo.width} height={photo.height} alt={photo.alt} sizes="280px" className="size-full origin-[54%_16%] scale-[1.75] object-cover object-top" />
           </div>
-          <blockquote className="da-display mt-7 text-[1.35rem] leading-[1.45] text-pretty text-white sm:text-2xl sm:leading-[1.42]">“{FOUNDER_NOTE.quote}”</blockquote>
+          <blockquote className="da-serif mt-7 text-2xl leading-[1.35] text-pretty text-white italic sm:text-[1.9rem]">“{FOUNDER_NOTE.quote}”</blockquote>
           <figcaption className="mt-5 text-base text-[#b9b3d2]">
             <span className="font-medium text-white">{FOUNDER.name}</span>, Founder
           </figcaption>
@@ -45,6 +45,7 @@ export function FounderAndFaq() {
           </a>
         </figure>
         <div id={HOME_FAQ.id} className="scroll-mt-28">
+          <p className={`${labelText} mb-3`}>FAQ</p>
           <h2 className="da-display text-[1.75rem] leading-tight font-semibold text-white sm:text-4xl">{HOME_FAQ.headline}</h2>
           <Questions items={HOME_FAQ.items} className="mt-6" />
         </div>

@@ -317,7 +317,7 @@ export default function ApplicationForm({ position, kind, privacyUrl }: Props) {
               error={error}
               label={
                 <span className="flex gap-3">
-                  <span className="text-c-violet">{index + 1}.</span>
+                  <span className="da-mono text-c-violet">{index + 1}.</span>
                   <span>
                     {question.prompt}
                     <span className="text-c-violet" aria-hidden>

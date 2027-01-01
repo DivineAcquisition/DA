@@ -45,16 +45,39 @@ export function PageSection({
   );
 }
 
-export function PageHeading({ id, children, className }: { id?: string; children: ReactNode; className?: string }) {
+/** The small line above a heading, in Geist Mono. Two or three words. */
+export const labelText = 'da-mono text-[13px] leading-relaxed tracking-[0.12em] text-[#c3b6fe] uppercase';
+
+/** A headline with one phrase set in lavender italic. */
+export function Accented({ text, phrase }: { text: string; phrase?: string }) {
+  const at = phrase ? text.indexOf(phrase) : -1;
+  if (!phrase || at < 0) return text;
   return (
+    <>
+      {text.slice(0, at)}
+      <em className="da-accent">{phrase}</em>
+      {text.slice(at + phrase.length)}
+    </>
+  );
+}
+
+export function PageHeading({ id, label, children, className }: { id?: string; label?: string; children: ReactNode; className?: string }) {
+  const heading = (
     <h2 id={id} className={cn('da-display da-gradient-text-soft max-w-3xl pb-1 text-[2rem] leading-[1.08] font-semibold text-balance sm:text-5xl lg:text-[3.2rem]', className)}>
       {children}
     </h2>
   );
+  if (!label) return heading;
+  return (
+    <div>
+      <p className={cn(labelText, 'mb-4')}>{label}</p>
+      {heading}
+    </div>
+  );
 }
 
 /** The opening of a page: its h1, one paragraph and, usually, the call to action. */
-export function PageIntro({ headline, lead, placement, action, above, children }: { headline: string; lead?: string; placement?: string; action?: ReactNode; above?: ReactNode; children?: ReactNode }) {
+export function PageIntro({ label, headline, accent, lead, placement, action, above, children }: { label?: string; headline: string; accent?: string; lead?: string; placement?: string; action?: ReactNode; above?: ReactNode; children?: ReactNode }) {
   return (
     <header className="relative overflow-hidden pt-32 pb-14 sm:pt-40 sm:pb-20">
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[760px]">
@@ -63,7 +86,10 @@ export function PageIntro({ headline, lead, placement, action, above, children }
       </div>
       <div className={`${shell} relative text-center`}>
         {above}
-        <h1 className="da-display da-gradient-text mx-auto max-w-4xl pb-1 text-[clamp(2rem,10vw,2.6rem)] leading-[1.05] font-semibold text-balance sm:text-6xl lg:text-[3.85rem]">{headline}</h1>
+        {label ? <p className={cn(labelText, 'mb-5')}>{label}</p> : null}
+        <h1 className="da-display da-gradient-text mx-auto max-w-4xl pb-1 text-[clamp(2rem,10vw,2.6rem)] leading-[1.05] font-semibold text-balance sm:text-6xl lg:text-[3.85rem]">
+          <Accented text={headline} phrase={accent} />
+        </h1>
         {lead ? <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-balance text-[#b9b3d2] sm:text-xl">{lead}</p> : null}
         {action ??
           (placement ? (
@@ -148,7 +174,7 @@ export function Invitation() {
         <div className="absolute inset-x-0 bottom-0 h-full bg-[radial-gradient(46%_70%_at_50%_100%,rgba(90,35,252,0.6)_0%,rgba(90,35,252,0.12)_50%,transparent_78%)]" />
       </div>
       <div className="relative flex flex-col items-center text-center">
-        <PageHeading id="engage-title" className="mx-auto sm:text-6xl lg:text-6xl">
+        <PageHeading id="engage-title" label="Start here" className="mx-auto sm:text-6xl lg:text-6xl">
           {INVITATION.headline}
         </PageHeading>
         <p className="mt-6 max-w-2xl text-base leading-relaxed text-pretty text-[#c9c3e0] sm:text-lg">{INVITATION.body}</p>

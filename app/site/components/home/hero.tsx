@@ -3,6 +3,7 @@ import { HOME_INTRO, HOME_VIDEO } from '@/lib/site/home';
 import { LANDING_VIDEO } from '@/lib/acq/landing-content';
 
 import { ButtonLink, shell } from '../primitives';
+import { Accented } from '../page-parts';
 import { HomeVideo } from './home-video';
 
 /** The offer. Nothing here waits for a script, so it reads even if none of them load. */
@@ -22,7 +23,7 @@ export function HomeIntro() {
             </span>
           </p>
           <h1 className="da-display da-gradient-text mx-auto mt-6 max-w-[48rem] pb-1 text-[clamp(2rem,10.2vw,2.6rem)] leading-[1.05] font-semibold text-balance sm:mt-7 sm:text-6xl lg:text-[3.85rem] lg:leading-[1.03]">
-            {HOME_INTRO.headline}
+            <Accented text={HOME_INTRO.headline} phrase="Custom AI Systems" />
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-pretty text-[#b9b3d2] sm:mt-6 sm:text-xl">{HOME_INTRO.lead}</p>
           <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:mt-8 sm:flex-row">

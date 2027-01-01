@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ButtonLink } from '@/app/site/components/primitives';
-import { bodyText, PageHeading, PageIntro, PageSection, quietLink } from '@/app/site/components/page-parts';
+import { bodyText, PageHeading, PageIntro, PageSection, labelText, quietLink } from '@/app/site/components/page-parts';
 import { CAREERS_ORIGIN } from '@/lib/careers/content';
 import { jobPostingJsonLd, serializeJsonLd } from '@/lib/careers/jobposting';
 import { roleListings } from '@/lib/careers/listings';
@@ -164,7 +164,7 @@ function PositionPage({ position }: { position: Position }) {
                   <dl className="mt-5 grid gap-3.5 border-t border-[#9a88fc]/20 pt-5 max-lg:sm:grid-cols-2">
                     {facts.map((fact) => (
                       <div key={fact.label}>
-                        <dt className="text-sm text-[#c3b6fe]">{fact.label}</dt>
+                        <dt className="da-mono text-[13px] text-[#c3b6fe]">{fact.label}</dt>
                         <dd className="mt-0.5 text-[15px] leading-snug text-white">{fact.value}</dd>
                       </div>
                     ))}
@@ -183,7 +183,7 @@ function PositionPage({ position }: { position: Position }) {
                 <ol className={cn(outline, 'grid gap-px overflow-hidden bg-[#9a88fc]/20')}>
                   {position.responsibilities.map((item, index) => (
                     <li key={item} className="grid grid-cols-[1.75rem_minmax(0,1fr)] gap-2 bg-c-card px-4 py-3.5 text-base leading-relaxed text-white sm:px-5">
-                      <span aria-hidden className="text-[#9a88fc] tabular-nums">
+                      <span aria-hidden className="da-mono text-[15px] text-[#9a88fc]">
                         {index + 1}
                       </span>
                       {item}
@@ -214,7 +214,7 @@ function PositionPage({ position }: { position: Position }) {
 
               <Panel id="engagement" title="Engagement and compensation">
                 <div className="rounded-xl border border-[#9a88fc]/35 bg-[radial-gradient(120%_90%_at_50%_0%,rgba(90,35,252,0.2),transparent_70%)] p-5">
-                  <p className="text-sm text-[#c3b6fe]">Compensation</p>
+                  <p className={labelText}>Compensation</p>
                   {compensation.kind === 'range' ? (
                     <>
                       <p className="mt-1 text-xl font-medium tracking-tight text-white">
@@ -238,14 +238,14 @@ function PositionPage({ position }: { position: Position }) {
           </div>
         </PageSection>
 
-        <Block id="process" headline="How we hire." lead="The same six steps for every position, with an evaluation designed for this one. We do not promise a fixed timeline; we tell you where you stand.">
+        <Block id="process" label="Selection process" headline="How we hire." lead="The same six steps for every position, with an evaluation designed for this one. We do not promise a fixed timeline; we tell you where you stand.">
           <SelectionSteps position={position} columns="sm:grid-cols-2 lg:grid-cols-3" />
         </Block>
 
         <PageSection id="apply" labelledBy="apply-title" className="border-t border-[#9a88fc]/10">
           <div className="mx-auto max-w-3xl">
             <div className="text-center">
-              <PageHeading id="apply-title" className="mx-auto lg:text-[2.8rem]">
+              <PageHeading id="apply-title" label={meta.accepts === 'application' ? 'Application' : meta.accepts ? 'Talent Network' : meta.label} className="mx-auto lg:text-[2.8rem]">
                 {meta.accepts === 'expression_of_interest'
                   ? 'Register your interest.'
                   : meta.accepts === 'application'
@@ -279,7 +279,7 @@ function PositionPage({ position }: { position: Position }) {
         </PageSection>
 
         {others.length > 0 ? (
-          <Block id="others" headline="Other positions.">
+          <Block id="others" label="Roles" headline="Other positions.">
             <RoleCards roles={others} className="md:grid-cols-2" />
           </Block>
         ) : null}

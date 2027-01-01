@@ -13,7 +13,7 @@ export function InsightCard({ insight }: { insight: Insight }) {
       data-placement={insight.slug}
       className="da-panel group flex h-full flex-col rounded-[24px] p-6 outline-none focus-visible:ring-2 focus-visible:ring-[#9a88fc] sm:p-7"
     >
-      <p className="text-sm text-[#c3b6fe]">
+      <p className="da-mono text-[13px] text-[#c3b6fe]">
         {topicLabel(insight.topic)}, {insight.format === 'video' ? 'video' : insight.format === 'note' ? 'note' : 'essay'}
       </p>
       <h3 className="da-display mt-4 text-xl leading-snug font-semibold tracking-tight text-white sm:text-2xl">{insight.title}</h3>

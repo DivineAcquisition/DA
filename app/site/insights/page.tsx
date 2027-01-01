@@ -17,7 +17,7 @@ export default async function InsightsPage({ searchParams }: { searchParams: Pro
 
   return (
     <SitePage>
-      <PageIntro headline={INSIGHTS_PAGE.headline} lead={INSIGHTS_PAGE.lead} />
+      <PageIntro label="Insights" headline={INSIGHTS_PAGE.headline} accent="intelligence and enterprise." lead={INSIGHTS_PAGE.lead} />
       <PageSection labelledBy="insights-list" className="pt-0 sm:pt-0">
         <h2 id="insights-list" className="sr-only">
           {topic ? topicLabel(topic) : 'All insights'}

@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { headers } from 'next/headers';
 import { ArrowLeft } from 'lucide-react';
 
+import { labelText } from './page-parts';
 import { shell } from './primitives';
 
 /**
@@ -17,7 +18,7 @@ export async function homeHref(): Promise<string> {
 export function FormIntro({ label, headline, center = false, children }: { label?: string; headline: ReactNode; center?: boolean; children?: ReactNode }) {
   return (
     <div className={center ? 'text-center' : undefined}>
-      {label ? <p className="mb-3 text-base text-[#c3b6fe]">{label}</p> : null}
+      {label ? <p className={`${labelText} mb-4`}>{label}</p> : null}
       <h1 className="da-display da-gradient-text pb-1 text-[2.2rem] leading-[1.05] font-semibold text-balance sm:text-5xl">{headline}</h1>
       {children ? <div className={`mt-5 max-w-2xl space-y-3 text-base leading-relaxed text-pretty text-[#b9b3d2] sm:text-lg ${center ? 'mx-auto' : ''}`}>{children}</div> : null}
     </div>

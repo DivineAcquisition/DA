@@ -14,7 +14,7 @@ export function CareersHeader({ action = { href: '/hiring#opportunities', label:
         <>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/site/brand/da-wordmark.png" alt="Divine Acquisition" width={900} height={138} className="h-[22px] w-auto sm:h-6" />
-          <span className="border-l border-[#9a88fc]/30 pl-2.5 text-sm text-[#c3b6fe]">Careers</span>
+          <span className="border-l border-[#9a88fc]/30 pl-2.5 da-mono text-[13px] text-[#c3b6fe]">Careers</span>
         </>
       }
       menus={[]}

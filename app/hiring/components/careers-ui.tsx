@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { garamond, geistMono } from '@/app/fonts/brand';
 import { interDisplay } from '@/app/workspace/(staff)/components/fonts';
 import { PageHeading, PageSection, Questions } from '@/app/site/components/page-parts';
 import { SiteFooter } from '@/app/site/components/site-footer';
@@ -23,7 +24,7 @@ export { CareersHeader } from './careers-nav';
 
 export function CareersShell({ children }: { children: ReactNode }) {
   return (
-    <div className={cn('careers da-site min-h-screen overflow-x-clip bg-c-page text-c-ink antialiased', interDisplay.variable)}>
+    <div className={cn('careers da-site min-h-screen overflow-x-clip bg-c-page text-c-ink antialiased', interDisplay.variable, geistMono.variable, garamond.variable)}>
       <a
         href="#main"
         className="sr-only z-[60] rounded-md bg-c-elevated px-4 py-2 text-sm text-c-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
@@ -40,10 +41,10 @@ export function CareersFooter() {
 }
 
 /** A homepage-level section: heading, one paragraph, then its boxes. */
-export function Block({ id, headline, lead, anchors, children }: { id: string; headline: string; lead?: string; anchors?: readonly string[]; children: ReactNode }) {
+export function Block({ id, label, headline, lead, anchors, children }: { id: string; label?: string; headline: string; lead?: string; anchors?: readonly string[]; children: ReactNode }) {
   return (
     <PageSection id={id} labelledBy={`${id}-title`} anchors={anchors} className="border-t border-[#9a88fc]/10 py-16 sm:py-24">
-      <PageHeading id={`${id}-title`} className="sm:text-4xl lg:text-[2.8rem]">
+      <PageHeading id={`${id}-title`} label={label} className="sm:text-4xl lg:text-[2.8rem]">
         {headline}
       </PageHeading>
       {lead ? <p className="mt-5 max-w-2xl text-base leading-relaxed text-pretty text-[#b9b3d2] sm:text-lg">{lead}</p> : null}
@@ -136,7 +137,7 @@ export function StatusBadge({ status, className }: { status: RecruitmentStatus; 
   const meta = STATUS_META[status];
   const tone = TONE[meta.tone];
   return (
-    <span className={cn('inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[13px] leading-none font-medium whitespace-nowrap', tone.box, className)}>
+    <span className={cn('inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 da-mono text-[12px] leading-none font-medium whitespace-nowrap', tone.box, className)}>
       <span aria-hidden className={cn('size-1.5 rounded-full', tone.dot)} />
       {meta.label}
     </span>

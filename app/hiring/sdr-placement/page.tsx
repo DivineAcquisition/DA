@@ -3,7 +3,7 @@ import Link from 'next/link';
 import Script from 'next/script';
 import { BadgeCheck, CheckCircle2, GraduationCap, Mail, Send, Store, UserCheck } from 'lucide-react';
 import { ButtonLink } from '@/app/site/components/primitives';
-import { bodyText, PageHeading, PageIntro, PageSection, quietLink } from '@/app/site/components/page-parts';
+import { bodyText, PageHeading, PageIntro, PageSection, labelText, quietLink } from '@/app/site/components/page-parts';
 import { cn } from '@/lib/utils';
 import { SDR_MONTHLY_BASE } from '@/lib/careers/legacy';
 import OperatorApplicationForm from '../components/OperatorApplicationForm';
@@ -75,11 +75,12 @@ export default function SdrPlacementPage() {
         <PageIntro
           above={
             <div className="mb-6 flex flex-wrap items-center justify-center gap-3">
-              <p className="text-[15px] text-[#c3b6fe]">SDR Placement Role</p>
+              <p className={labelText}>SDR Placement Role</p>
               <StatusBadge status="open" />
             </div>
           }
           headline="We’re hiring operators. Not virtual assistants."
+          accent="Not virtual assistants."
           lead={`We train you, certify you, and place you inside a real business where one job is yours: nobody who reaches out ever gets ignored. ${BASE} a month base, plus commission on every appointment you book.`}
           action={
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
@@ -99,33 +100,33 @@ export default function SdrPlacementPage() {
           </GlowFrame>
           <ul className="mt-6 flex flex-wrap items-center justify-center gap-2.5">
             {facts.map((fact) => (
-              <li key={fact} className="rounded-full border border-[#9a88fc]/25 bg-c-elevated px-4 py-1.5 text-[15px] text-white">
+              <li key={fact} className="rounded-full border border-[#9a88fc]/25 bg-c-elevated px-4 py-1.5 da-mono text-[13px] text-white">
                 {fact}
               </li>
             ))}
           </ul>
         </PageIntro>
 
-        <Block id="how" headline="Trained, certified, then placed. In that order.">
+        <Block id="how" label="How placement works" headline="Trained, certified, then placed. In that order.">
           <StepCards label="How placement works" steps={steps} columns="md:grid-cols-3" />
         </Block>
 
-        <Block id="pay" headline="A base you can count on, plus upside you control.">
+        <Block id="pay" label="What you earn" headline="A base you can count on, plus upside you control.">
           <dl className="grid gap-4 md:grid-cols-3">
             {pay.map((item, index) => (
               <div key={item.label} className={cn(surface, 'flex flex-col-reverse justify-end p-6', index === 0 && 'border-[#9a88fc]/50 shadow-[0_0_70px_-28px_rgba(126,92,252,0.9)]')}>
-                <dt className="mt-2 text-[15px] text-[#b9b3d2]">{item.label}</dt>
+                <dt className="mt-2 da-mono text-[13px] text-[#b9b3d2]">{item.label}</dt>
                 <dd className={cn('da-display text-3xl font-semibold', index === 0 ? 'text-[#c3b6fe]' : 'text-white')}>{item.value}</dd>
               </div>
             ))}
           </dl>
         </Block>
 
-        <Block id="after" headline="What happens next." lead="A person reads every application, and nothing reaches a client until you are trained and certified.">
+        <Block id="after" label="After you apply" headline="What happens next." lead="A person reads every application, and nothing reaches a client until you are trained and certified.">
           <StepCards label="What happens after you apply" steps={after} columns="sm:grid-cols-2 lg:grid-cols-5" />
         </Block>
 
-        <Block id="faq" headline="Questions about the role.">
+        <Block id="faq" label="FAQ" headline="Questions about the role.">
           <QuestionPanel items={faqs} />
         </Block>
 
@@ -134,7 +135,7 @@ export default function SdrPlacementPage() {
         <PageSection id="apply" labelledBy="apply-title" className="border-t border-[#9a88fc]/10">
           <div className="mx-auto max-w-3xl">
             <div className="text-center">
-              <PageHeading id="apply-title" className="mx-auto lg:text-[2.8rem]">
+              <PageHeading id="apply-title" label="Application" className="mx-auto lg:text-[2.8rem]">
                 One job is yours: nobody gets ignored.
               </PageHeading>
               <p className={`${bodyText} mx-auto mt-5 max-w-2xl`}>If that sounds like the standard you want to be held to, start your application.</p>

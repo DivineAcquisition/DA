@@ -31,6 +31,7 @@ export default function HiringPage() {
       <main id="main">
         <PageIntro
           headline={HERO.headline}
+          accent="exceptional minds."
           lead={HERO.lead}
           action={
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
@@ -47,14 +48,14 @@ export default function HiringPage() {
           <dl className={`${outline} relative mx-auto mt-10 grid max-w-3xl grid-cols-2 gap-px overflow-hidden bg-[#9a88fc]/20 sm:grid-cols-4`}>
             {facts.map((fact) => (
               <div key={fact.label} className="flex flex-col-reverse bg-c-card px-4 py-5">
-                <dt className="mt-1 text-sm text-[#b9b3d2]">{fact.label}</dt>
+                <dt className="mt-1.5 da-mono text-[13px] text-[#b9b3d2]">{fact.label}</dt>
                 <dd className="da-display text-2xl font-semibold text-white">{fact.value}</dd>
               </div>
             ))}
           </dl>
         </PageIntro>
 
-        <Block id="opportunities" anchors={['positions']} headline={OPPORTUNITIES_COPY.headline} lead={OPPORTUNITIES_COPY.lead}>
+        <Block id="opportunities" label="Roles" anchors={['positions']} headline={OPPORTUNITIES_COPY.headline} lead={OPPORTUNITIES_COPY.lead}>
           <div className="grid gap-4">
             {roles.filter((role) => role.featured).map((role) => (
               <FeaturedRoleCard key={role.key} role={role} />
@@ -73,7 +74,7 @@ export default function HiringPage() {
         <PageSection id="philosophy" labelledBy="philosophy-title" className="border-t border-[#9a88fc]/10 py-16 sm:py-24">
           <div className="grid items-center gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
             <div>
-              <PageHeading id="philosophy-title" className="sm:text-4xl lg:text-[2.8rem]">
+              <PageHeading id="philosophy-title" label="Who we look for" className="sm:text-4xl lg:text-[2.8rem]">
                 {PHILOSOPHY.headline}
               </PageHeading>
               <p className={`${bodyText} mt-5 max-w-xl`}>{PHILOSOPHY.lead}</p>
@@ -85,22 +86,22 @@ export default function HiringPage() {
           </div>
         </PageSection>
 
-        <Block id="architecture" headline={ARCHITECTURE_COPY.headline} lead={ARCHITECTURE_COPY.lead}>
+        <Block id="architecture" label="How the roles fit" headline={ARCHITECTURE_COPY.headline} lead={ARCHITECTURE_COPY.lead}>
           <OrganizationArchitecture roles={POSITIONS.map(({ slug, title }) => ({ slug, title }))} />
         </Block>
 
-        <Block id="standards" headline={STANDARDS.headline} lead={STANDARDS.lead}>
+        <Block id="standards" label="Standards" headline={STANDARDS.headline} lead={STANDARDS.lead}>
           <CellGrid columns="sm:grid-cols-2 lg:grid-cols-3 sm:max-lg:[&>li:last-child]:col-span-2" items={STANDARDS.items} />
         </Block>
 
-        <Block id="process" headline={PROCESS_COPY.headline} lead={PROCESS_COPY.lead}>
+        <Block id="process" label="Selection process" headline={PROCESS_COPY.headline} lead={PROCESS_COPY.lead}>
           <SelectionSteps columns="sm:grid-cols-2 lg:grid-cols-3" />
         </Block>
 
         <PageSection id="faq" labelledBy="faq-title" className="border-t border-[#9a88fc]/10 py-16 sm:py-24">
           <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
             <div>
-              <PageHeading id="faq-title" className="sm:text-4xl lg:text-[2.8rem]">
+              <PageHeading id="faq-title" label="FAQ" className="sm:text-4xl lg:text-[2.8rem]">
                 What candidates ask us.
               </PageHeading>
               <Plate art={PAGE_ART.measure} className="mt-10 hidden max-w-[340px] lg:block lg:max-w-[340px]" />

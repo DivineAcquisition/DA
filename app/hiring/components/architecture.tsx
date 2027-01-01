@@ -141,7 +141,7 @@ export function OrganizationArchitecture({ roles: chips }: { roles: RoleChip[] }
               >
                 <span
                   className={cn(
-                    'flex size-9 items-center justify-center rounded-full border text-sm font-medium transition-colors',
+                    'flex size-9 items-center justify-center rounded-full border da-mono text-[13px] transition-colors',
                     selected ? 'border-[#9a88fc] bg-[#5a23fc] text-white' : 'border-c-tint-line bg-c-page text-c-violet',
                   )}
                 >
@@ -173,7 +173,7 @@ export function OrganizationArchitecture({ roles: chips }: { roles: RoleChip[] }
           className="relative mt-4 grid gap-4 rounded-2xl border border-[#9a88fc]/25 bg-c-card p-5 sm:p-7 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-8"
         >
           <div className="min-w-0">
-            <p className="text-sm text-c-violet">
+            <p className="da-mono text-[13px] text-c-violet">
               Stage {active + 1} of {ARCHITECTURE.length}
             </p>
             <h3 className="mt-2 text-2xl font-medium tracking-tight text-c-ink">{stage.label}</h3>
@@ -203,7 +203,7 @@ export function OrganizationArchitecture({ roles: chips }: { roles: RoleChip[] }
           </div>
           <div className="flex flex-col justify-between gap-4 rounded-xl border border-c-tint-line bg-[radial-gradient(120%_80%_at_50%_0%,rgba(90,35,252,0.16),transparent_70%)] p-5">
             <div>
-              <p className="text-sm text-c-violet">Hands forward</p>
+              <p className="da-mono text-[13px] text-c-violet">Hands forward</p>
               <p className="mt-3 text-[15px] leading-relaxed text-c-ink">{stage.output}</p>
             </div>
             {active < ARCHITECTURE.length - 1 ? (

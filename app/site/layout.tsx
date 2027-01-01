@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
-import { Geist_Mono } from 'next/font/google';
 
+import { garamond, geistMono } from '@/app/fonts/brand';
 import { interDisplay } from '@/app/fonts/inter-display';
 import { SITE } from '@/lib/site/content';
 import { SHARE_IMAGE } from '@/lib/site/chrome';
@@ -11,13 +11,6 @@ import { AttributionCapture } from '@/app/components/attribution-capture';
 import { SiteAnalytics } from './components/site-analytics';
 
 import './site.css';
-
-/** Vistrial's pairing: Inter Display for everything, Geist Mono for the small labels. */
-const geistMono = Geist_Mono({
-  subsets: ['latin'],
-  variable: '--font-geist-mono',
-  display: 'swap',
-});
 
 const { title, description } = HOME_META;
 
@@ -59,7 +52,7 @@ export const metadata: Metadata = {
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className={`${interDisplay.variable} ${geistMono.variable} da-site min-h-screen`}>
+    <div className={`${interDisplay.variable} ${geistMono.variable} ${garamond.variable} da-site min-h-screen`}>
       <SiteAnalytics />
       <AttributionCapture />
       {children}

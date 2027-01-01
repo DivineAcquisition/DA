@@ -80,7 +80,7 @@ export function KickoffDemo() {
             </button>
           ))}
         </div>
-        <p className="text-sm text-[#c3b6fe]">{KICKOFF.label}</p>
+        <p className="da-mono text-[13px] text-[#c3b6fe]">{KICKOFF.label}</p>
       </div>
 
       <div id={`${base}-panel`} role="tabpanel" aria-labelledby={`${base}-tab-${modeIndex}`} className="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">

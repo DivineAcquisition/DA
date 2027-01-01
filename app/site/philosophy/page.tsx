@@ -19,13 +19,13 @@ export default function PhilosophyPage() {
   }));
   return (
     <SitePage>
-      <PageIntro headline={PHILOSOPHY_PAGE.headline} lead={PHILOSOPHY_PAGE.lead} />
+      <PageIntro label="Philosophy" headline={PHILOSOPHY_PAGE.headline} accent="built to endure." lead={PHILOSOPHY_PAGE.lead} />
 
       <PageSection id="belief" labelledBy="belief-title" className="pt-0 sm:pt-0">
         <div className="grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
           <Plate art={PAGE_ART.teacher} caption={PHILOSOPHY_PAGE.artCaption} />
           <div>
-            <PageHeading id="belief-title" className="lg:text-[2.8rem]">
+            <PageHeading id="belief-title" label="What we believe" className="lg:text-[2.8rem]">
               {PHILOSOPHY_PAGE.central}
             </PageHeading>
             <div className={`${bodyText} mt-6 space-y-4`}>
@@ -40,9 +40,11 @@ export default function PhilosophyPage() {
 
       <PageSection id="principles" labelledBy="principles-title" className="border-t border-[#9a88fc]/10">
         <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
-          <PageHeading id="principles-title" className="lg:sticky lg:top-28 lg:self-start">
-            {PHILOSOPHY_PAGE.principlesHeadline}
-          </PageHeading>
+          <div className="lg:sticky lg:top-28 lg:self-start">
+            <PageHeading id="principles-title" label="Principles">
+              {PHILOSOPHY_PAGE.principlesHeadline}
+            </PageHeading>
+          </div>
           <NumberedRows rows={rows} />
         </div>
       </PageSection>

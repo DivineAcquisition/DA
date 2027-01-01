@@ -22,7 +22,7 @@ function SolutionCard({ solution }: { solution: Solution }) {
       </div>
       <p className="mt-4 text-base leading-relaxed text-pretty text-[#b9b3d2]">{solution.capability}</p>
       <div className="mt-7 rounded-2xl border border-[#9a88fc]/15 bg-[#0f0d16] p-5">
-        <p className="text-sm font-medium text-[#c3b6fe]">Example</p>
+        <p className="da-mono text-[13px] text-[#c3b6fe]">Example</p>
         <ol className="mt-4">
           {solution.example.map((step, index) => {
             const Icon = icons[index];
@@ -63,9 +63,11 @@ export function SolutionsSection() {
         </figure>
       </div>
       <HomeSection id="solutions" labelledBy="solutions-title" className="pt-12 sm:pt-16">
-        <PageHeading id="solutions-title" className="mx-auto text-center">
-          {SOLUTIONS.headline}
-        </PageHeading>
+        <div className="text-center">
+          <PageHeading id="solutions-title" label="What we build" className="mx-auto">
+            {SOLUTIONS.headline}
+          </PageHeading>
+        </div>
         <div className="mt-10 grid gap-5 sm:mt-14 lg:grid-cols-2 lg:grid-rows-[auto_auto_auto_auto] lg:gap-y-0">
           {SOLUTIONS.items.map((solution) => (
             <SolutionCard key={solution.id} solution={solution} />

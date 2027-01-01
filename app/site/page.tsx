@@ -69,14 +69,14 @@ export default function SiteHome() {
         <HomeIntro />
         <SolutionsSection />
         <HomeSection id="industries" labelledBy="industries-title" className="border-t border-[#9a88fc]/10">
-          <PageHeading id="industries-title">{INDUSTRY_SECTION.headline}</PageHeading>
+          <PageHeading id="industries-title" label="Industries">{INDUSTRY_SECTION.headline}</PageHeading>
           <div className="mt-10 sm:mt-12">
             <IndustryPicker />
           </div>
           <p className="mt-7 text-base text-[#b9b3d2] sm:text-lg">{INDUSTRY_SECTION.close}</p>
         </HomeSection>
         <HomeSection id="how-it-works" labelledBy="how-it-works-title" className="border-t border-[#9a88fc]/10">
-          <PageHeading id="how-it-works-title">{KICKOFF.headline}</PageHeading>
+          <PageHeading id="how-it-works-title" label="Example">{KICKOFF.headline}</PageHeading>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-pretty text-[#b9b3d2] sm:text-lg">{KICKOFF.lead}</p>
           <div className="mt-10 sm:mt-12">
             <KickoffDemo />

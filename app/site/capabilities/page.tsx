@@ -13,7 +13,7 @@ export default function CapabilitiesPage() {
   const { lab, technical } = CAPABILITIES_PAGE;
   return (
     <SitePage>
-      <PageIntro headline={CAPABILITIES_PAGE.headline} lead={CAPABILITIES_PAGE.lead} placement="capabilities-intro" />
+      <PageIntro label="Capabilities" headline={CAPABILITIES_PAGE.headline} accent="intelligence." lead={CAPABILITIES_PAGE.lead} placement="capabilities-intro" />
 
       <PageSection className="pt-4 sm:pt-4">
         <div className="grid gap-5 md:grid-cols-2">
@@ -35,7 +35,7 @@ export default function CapabilitiesPage() {
       </PageSection>
 
       <PageSection id={lab.id} labelledBy="lab-title" className="border-t border-[#9a88fc]/10">
-        <PageHeading id="lab-title">{lab.headline}</PageHeading>
+        <PageHeading id="lab-title" label="Live demonstrations">{lab.headline}</PageHeading>
         <p className={`${bodyText} mt-5 max-w-2xl`}>{lab.lead}</p>
         <IntelligenceLab className="mt-10" />
         <div className="mt-16">

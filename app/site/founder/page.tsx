@@ -14,7 +14,7 @@ export default function FounderPage() {
   const { photo } = FOUNDER;
   return (
     <SitePage>
-      <PageIntro headline={FOUNDER.headline} />
+      <PageIntro label="Founder" headline={FOUNDER.headline} accent="a Responsibility." />
       <PageSection id={FOUNDER.id} className="pt-0 sm:pt-0">
         <div className="mx-auto grid max-w-5xl items-start gap-10 md:grid-cols-[0.75fr_1.25fr] lg:gap-16">
           <figure className="md:sticky md:top-28">
