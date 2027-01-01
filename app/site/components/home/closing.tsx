@@ -1,10 +1,9 @@
 import Image from 'next/image';
-import { Plus } from 'lucide-react';
 
 import { FOUNDER } from '@/lib/site/content';
 import { FOUNDER_NOTE, HOME_ART, HOME_FAQ, PROCESS } from '@/lib/site/home';
 
-import { NumberedRows, PageHeading, quietLink } from '../page-parts';
+import { NumberedRows, PageHeading, Questions, quietLink } from '../page-parts';
 import { HomeSection } from './parts';
 
 export function ProcessSection() {
@@ -47,17 +46,7 @@ export function FounderAndFaq() {
         </figure>
         <div id={HOME_FAQ.id} className="scroll-mt-28">
           <h2 className="da-display text-[1.75rem] leading-tight font-semibold text-white sm:text-4xl">{HOME_FAQ.headline}</h2>
-          <div className="mt-6 border-b border-[#9a88fc]/20">
-            {HOME_FAQ.items.map((item) => (
-              <details key={item.q} className="group border-t border-[#9a88fc]/20">
-                <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-6 rounded py-4 text-[17px] font-medium text-white outline-none focus-visible:ring-2 focus-visible:ring-[#9a88fc] [&::-webkit-details-marker]:hidden">
-                  {item.q}
-                  <Plus className="size-5 shrink-0 text-[#9a88fc] transition-transform group-open:rotate-45" aria-hidden />
-                </summary>
-                <p className="max-w-xl pr-10 pb-6 text-base leading-relaxed text-pretty text-[#b9b3d2]">{item.a}</p>
-              </details>
-            ))}
-          </div>
+          <Questions items={HOME_FAQ.items} className="mt-6" />
         </div>
       </div>
     </HomeSection>

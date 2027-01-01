@@ -4,7 +4,7 @@ import { useState, useTransition } from 'react';
 import type { ActionResult } from '@/lib/ad/rpc';
 import { submitApplicationAction } from '@/lib/careers/actions';
 import { btnPrimary } from './tokens';
-import { SubmittingLine } from './agentic';
+import { SubmittingLine } from './submitting';
 
 /**
  * The careers application. It submits to submit_role_application, so every

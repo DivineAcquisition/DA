@@ -7,8 +7,8 @@ The careers site (`hiring.divineacquisition.io`, and `/hiring` on the app host) 
 | What | Where |
 | --- | --- |
 | Positions: mission, responsibilities, competencies, questions, status, compensation, engagement | `lib/careers/positions.ts` |
-| Homepage copy, FAQ, standards | `lib/careers/content.ts` |
-| Organizational architecture (the interactive diagram's data) | `lib/careers/architecture.ts` |
+| Homepage copy, header and footer links, FAQ, standards | `lib/careers/content.ts` |
+| How the roles work together (the list behind a click on the homepage) | `lib/careers/architecture.ts` |
 | Images and their licences | `lib/careers/imagery.ts`, shown at `/hiring/credits` |
 | Retired roles (old slugs that still resolve) | `lib/careers/legacy.ts` |
 | Form validation (shared by browser and server) | `lib/careers/submission.ts` |
@@ -17,6 +17,10 @@ The careers site (`hiring.divineacquisition.io`, and `/hiring` on the app host) 
 | JobPosting structured data | `lib/careers/jobposting.ts` |
 | Talent desk (admin) | `app/workspace/(staff)/talent`, `lib/careers/desk.ts`, `lib/careers/deskActions.ts` |
 | Stages | `lib/careers/pipeline.ts`, enforced by `supabase/migrations/20261211145918_careers_talent_pipeline.sql` |
+
+## Design
+
+The careers site uses the company site's page kit (`app/site/components/page-parts.tsx`, `site-footer.tsx`, and the shared header), so the two sites share one look. `app/hiring/components/careers-ui.tsx` adds only the page shell, the two-column section and the status badge. Keep one idea per section, plain ruled rows instead of cards, and secondary detail behind a click (`Disclosure`). Recruitment status, pay and the pay notes always stay in view.
 
 ## Recruitment status
 
@@ -52,7 +56,7 @@ Every stage change and note is append-only and audited. No stage change emails t
 
 ## Sales Operator program
 
-`/hiring/sdr-placement` and `setter` are the Sales Operator placement program. They still submit to `submit_role_application` and appear on the Applicants desk, where advancing opens an operator file. The homepage lists it as a fourth row on the roles board (`SDR_PROGRAM` in `lib/careers/legacy.ts`), with its published base and commission in the Pay column, and the page is indexed. Only those two slugs can create an operator: the `role_application_advance` trigger now checks `app.is_sales_operator_role`, so an engineering candidate marked Engaged never becomes an operator.
+`/hiring/sdr-placement` and `setter` are the Sales Operator placement program. They still submit to `submit_role_application` and appear on the Applicants desk, where advancing opens an operator file. The homepage lists it first among the roles (`SDR_PROGRAM` in `lib/careers/legacy.ts`), with its published base and commission, and the page is indexed. Only those two slugs can create an operator: the `role_application_advance` trigger now checks `app.is_sales_operator_role`, so an engineering candidate marked Engaged never becomes an operator.
 
 ## Deploying
 
@@ -62,4 +66,4 @@ Every stage change and note is append-only and audited. No stage change emails t
 
 ## Images
 
-Every artwork is public domain. The museum works are from the Smithsonian Open Access release (Cooper Hewitt, Smithsonian Design Museum), designated CC0, and were downloaded from the Smithsonian Open Access dataset, cropped, converted to light line work on a transparent ground and saved as WebP. The bust of Marcus Aurelius is shared with the company website. Full credits, accession numbers and museum records are in `lib/careers/imagery.ts` and on `/hiring/credits`. The social image `public/careers/og.png` is composed from the Athena drawing and the site's own type.
+The homepage shows two engravings drawn by `scripts/site-art/engrave.py`: The Dialogue (`python3 scripts/site-art/engrave.py dialogue`) and The Measure, shared with the company site's Approach page. Sources are in `docs/site-image-manifest.md`. The social image `public/careers/og.png` is composed from a Smithsonian Open Access drawing of Athena (CC0). Full credits and museum records are in `lib/careers/imagery.ts` and on `/hiring/credits`.

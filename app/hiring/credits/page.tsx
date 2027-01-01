@@ -1,10 +1,8 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import Link from 'next/link';
-import { ArrowLeft } from 'lucide-react';
-import { cn } from '@/lib/utils';
+import { PageIntro, PageSection } from '@/app/site/components/page-parts';
 import { CAREER_IMAGES, type CareerImage } from '@/lib/careers/imagery';
-import { CareersFooter, CareersHeader, CareersShell, eyebrow, gutter, heroTitle, shell } from '../components/careers-ui';
+import { CareersFooter, CareersHeader, CareersShell } from '../components/careers-ui';
 
 export const metadata: Metadata = {
   title: 'Image credits',
@@ -17,58 +15,50 @@ export default function CreditsPage() {
   return (
     <CareersShell>
       <CareersHeader />
-      <main id="main" className={cn(gutter, 'py-16 sm:py-24')}>
-        <div className={cn(shell, 'max-w-4xl')}>
-          <Link href="/hiring" className="inline-flex items-center gap-2 text-sm text-c-muted hover:text-c-ink">
-            <ArrowLeft className="size-4" aria-hidden />
-            Careers
-          </Link>
-          <p className={cn(eyebrow, 'mt-10')}>Image credits</p>
-          <h1 className={cn(heroTitle, 'mt-4')}>The works on this site</h1>
-          <p className="mt-6 max-w-2xl text-[15px] leading-relaxed text-c-muted">
-            Every artwork on the careers site is in the public domain. The museum works come from the Smithsonian Open Access release and are designated CC0 by
-            the Smithsonian; credit is not required, and we give it anyway. Each file was adapted for this site as noted.
-          </p>
-          <ul className="mt-12 grid gap-6">
-            {images.map((image) => (
-              <li key={image.key} className="grid gap-6 rounded-xl border border-c-line bg-c-card p-5 sm:grid-cols-[160px_minmax(0,1fr)] sm:p-6">
-                <div className="flex items-start justify-center rounded-lg bg-c-page p-3">
-                  <Image src={image.src} alt={image.alt} width={image.width} height={image.height} sizes="160px" className="h-auto max-h-48 w-auto" />
-                </div>
-                <div>
-                  <p className="text-lg font-medium tracking-tight text-c-ink">{image.title}</p>
-                  <dl className="mt-3 grid gap-x-6 gap-y-2 text-[13px] sm:grid-cols-[8rem_minmax(0,1fr)]">
-                    <dt className="text-c-muted">Creator</dt>
-                    <dd className="text-c-ink">{image.creator}</dd>
-                    <dt className="text-c-muted">Date</dt>
-                    <dd className="text-c-ink">{image.date}</dd>
-                    <dt className="text-c-muted">Medium</dt>
-                    <dd className="text-c-ink">{image.medium}</dd>
-                    <dt className="text-c-muted">Collection</dt>
-                    <dd className="text-c-ink">
-                      {image.institution}
-                      {image.accession !== '—' ? `, ${image.accession}` : ''}
-                    </dd>
-                    <dt className="text-c-muted">License</dt>
-                    <dd className="text-c-ink">{image.license === 'CC0 1.0' ? 'CC0 1.0 (public domain dedication)' : 'Public domain'}</dd>
-                    <dt className="text-c-muted">Adaptation</dt>
-                    <dd className="text-c-ink">{image.treatment}</dd>
-                    {image.recordUrl ? (
-                      <>
-                        <dt className="text-c-muted">Museum record</dt>
-                        <dd>
-                          <a href={image.recordUrl} className="break-all text-c-violet underline underline-offset-2 hover:text-c-ink">
-                            {image.recordUrl}
+      <main id="main">
+        <PageIntro
+          headline="The works on this site."
+          lead="Every artwork on the careers site begins with a work in the public domain. The museums ask for no credit, and we give it anyway."
+        />
+        <PageSection className="pt-4 sm:pt-6">
+          <ul className="mx-auto max-w-4xl">
+            {images.map((image) => {
+              const facts = [
+                ['Creator', image.creator],
+                ['Date', image.date],
+                ['Medium', image.medium],
+                ['Collection', `${image.institution}${image.accession !== '—' ? `, ${image.accession}` : ''}`],
+                ['License', image.license === 'CC0 1.0' ? 'CC0 1.0 (public domain dedication)' : 'Public domain'],
+                ['Adaptation', image.treatment],
+                ['Used for', image.use],
+              ];
+              return (
+                <li key={image.key} className="grid gap-8 border-t border-[#9a88fc]/20 py-10 last:border-b sm:grid-cols-[220px_minmax(0,1fr)]">
+                  <Image src={image.src} alt={image.alt} width={image.width} height={image.height} sizes="220px" className="mx-auto h-auto max-h-60 w-auto" />
+                  <div>
+                    <h2 className="text-xl font-medium tracking-tight text-white">{image.title}</h2>
+                    <dl className="mt-4 grid gap-x-6 gap-y-1 text-[15px] leading-relaxed sm:grid-cols-[7rem_minmax(0,1fr)] sm:gap-y-2">
+                      {facts.map(([label, value]) => (
+                        <div key={label} className="contents">
+                          <dt className="text-[#c3b6fe] max-sm:mt-2">{label}</dt>
+                          <dd className="text-[#b9b3d2]">{value}</dd>
+                        </div>
+                      ))}
+                      <dt className="text-[#c3b6fe] max-sm:mt-2">Museum record</dt>
+                      <dd>
+                        {image.recordUrls.map((url) => (
+                          <a key={url} href={url} className="block py-0.5 break-all text-white! underline! decoration-[#9a88fc]/60! underline-offset-4">
+                            {url}
                           </a>
-                        </dd>
-                      </>
-                    ) : null}
-                  </dl>
-                </div>
-              </li>
-            ))}
+                        ))}
+                      </dd>
+                    </dl>
+                  </div>
+                </li>
+              );
+            })}
           </ul>
-        </div>
+        </PageSection>
       </main>
       <CareersFooter />
     </CareersShell>

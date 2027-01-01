@@ -8,7 +8,7 @@ photo into the page: it reads the marble's light and form, grows evenly spaced
 lines that follow that form, and cuts each line wider where the stone is lit.
 
     pip install numpy opencv-python-headless pillow
-    python3 scripts/site-art/engrave.py janus|veil|measure|teacher [out_dir]
+    python3 scripts/site-art/engrave.py janus|veil|dialogue|measure|teacher [out_dir]
 """
 import os, sys, urllib.request
 import cv2
@@ -317,6 +317,25 @@ def lay(band, ba, rgb, a, drop=22, soft=14, depth=0.7):
     return over(band, ba, GROUND + (rgb - GROUND) * shade[..., None], a)
 
 
+def dialogue(out):
+    """The Dialogue: the philosopher and the youth face to face, joined at the brow by one violet band."""
+    W, H = 2760, 1760
+    old = [paste(a, W, H, 20, 60) for a in plate("248475/2.jpg", 1700, (.12, .13, .88, .84), (.03, .03, .99, .985), .985, seed=4)]
+    young = [paste(a, W, H, 1400, 60) for a in plate("250675/2.jpg", 1700, (.12, .13, 1, .95), (.03, .02, 1, 1))]
+    lines, tone, mask = [np.maximum(a, b) for a, b in zip(young, old)]
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    fade = 1 - smooth(yy + 0.08 * np.abs(xx - W / 2), 1230, 1640)
+    rgb, a = on_ground(lines, tone, mask, fade)
+    k = 2760 / 1400
+    pts = [(x * k, y * k) for x, y in [(96, 352), (210, 340), (400, 298), (600, 262), (690, 296), (764, 282), (900, 266), (1040, 280), (1180, 296), (1350, 278)]]
+    band, ba, _ = ribbon((H, W), pts, [92, 104, 112, 112, 92, 110, 114, 112, 104, 92], relief=blur(tone, 2), rag=0.10, seed=11)
+    # Bound around each head, loose in the air between them.
+    bound = np.clip(blur(mask, 9) * 2 - 1, 0, 1)
+    ba = ba * np.where((xx > 1200) & (xx < 1530), 1, bound)
+    rgb, a = lay(band, ba, rgb, a)
+    save(rgb[100:1560, 90:2680], a[100:1560, 90:2680], os.path.join(out, "the-dialogue.webp"), 1400)
+
+
 def measure(out):
     """The Measure: a profile with the arc that sets its proportion drawn first."""
     W, H = 2000, 1800
@@ -348,7 +367,7 @@ def teacher(out):
     save(rgb[20:1760, 30:], a[20:1760, 30:], os.path.join(out, "the-teacher.webp"), 1040)
 
 
-PLATES = {"janus": janus, "veil": veil, "measure": measure, "teacher": teacher}
+PLATES = {"dialogue": dialogue, "janus": janus, "veil": veil, "measure": measure, "teacher": teacher}
 
 if __name__ == "__main__":
     which = sys.argv[1]

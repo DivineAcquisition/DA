@@ -1,67 +1,79 @@
-import { ABOUT } from '@/lib/site/content';
-
 /**
- * Copy for the careers homepage. Position copy lives in positions.ts; the four
- * founding principles are the company site's own (lib/site/content.ts), so the
- * two sites cannot describe them differently.
+ * Copy for the careers homepage, its header and its footer. Position copy lives
+ * in positions.ts. The page is drawn with the company site's kit, so the same
+ * rule holds here: one idea per section, and detail behind a click.
  */
 
 export const CAREERS_ORIGIN = 'https://hiring.divineacquisition.io';
 
+/** Four homepage sections; role pages link back to them. */
+export const CAREERS_NAV = [
+  { label: 'Roles', section: 'opportunities' },
+  { label: 'How we work', section: 'philosophy' },
+  { label: 'How we hire', section: 'process' },
+  { label: 'Questions', section: 'faq' },
+] as const;
+
+export const CAREERS_FOOTER = [
+  { label: 'Roles', href: '/hiring#opportunities' },
+  { label: 'How we hire', href: '/hiring#process' },
+  { label: 'Questions', href: '/hiring#faq' },
+  { label: 'Image credits', href: '/hiring/credits' },
+  { label: 'Divine Acquisition', href: 'https://divineacquisition.io' },
+] as const;
+
+/** Drawn for this page by scripts/site-art/engrave.py. Sources: docs/site-image-manifest.md. */
+export const CAREERS_ART = {
+  dialogue: {
+    src: '/site/art/the-dialogue.webp',
+    width: 1400,
+    height: 789,
+    alt: 'Engraving of a bearded marble philosopher and a marble youth face to face, one violet band bound around both their heads.',
+    caption: 'The philosopher and the student, joined by one line of thought.',
+  },
+} as const;
+
 export const HERO = {
-  eyebrow: 'Intelligence · Engineering · Enterprise',
   headline: 'The pursuit of intelligence requires exceptional minds.',
   lead: 'Join a new generation of thinkers, engineers and strategists devoted to advancing enterprise through artificial intelligence.',
-  primary: { href: '#opportunities', label: 'Explore Opportunities' },
-  secondary: { href: '#philosophy', label: 'Our Philosophy' },
+  primary: { href: '#opportunities', label: 'See the Roles' },
+  secondary: { href: '#process', label: 'How We Hire' },
 } as const;
 
 export const PHILOSOPHY = {
-  eyebrow: 'Philosophy',
   headline: 'We seek thinkers who build.',
-  lead: 'Divine Acquisition works at the intersection of artificial intelligence, business strategy, systems engineering and enterprise value creation. We design and implement custom intelligent applications, agentic systems and connected business infrastructure. The work asks for people who can reason about a problem and then make something that solves it.',
+  lead: 'We design and implement custom AI applications, agentic systems and the infrastructure they run on. The work asks for people who can reason about a problem and then make something that solves it.',
   theses: [
     {
-      numeral: 'i',
       name: 'Intellectual curiosity',
       body: 'You want to know how a business actually works before deciding what it needs. Questions come before answers.',
     },
     {
-      numeral: 'ii',
       name: 'Independent reasoning',
       body: 'You think from first principles, form your own view, and can defend it with evidence or change it when the evidence does.',
     },
     {
-      numeral: 'iii',
       name: 'Disciplined execution',
       body: 'Ideas are cheap. You finish, test, document and own what you ship, including the parts nobody sees.',
     },
     {
-      numeral: 'iv',
       name: 'Meaningful value',
       body: 'You measure your work by what it makes possible for the people who depend on it, not by its novelty.',
     },
   ],
-  principlesLabel: 'Four foundational principles',
-  principles: ABOUT.principles,
+  link: { label: 'Read our philosophy', href: 'https://divineacquisition.io/philosophy' },
 } as const;
 
-export const ARCHITECTURE_COPY = {
-  eyebrow: 'Organizational architecture',
-  headline: 'Three disciplines. One system.',
-  lead: 'Every engagement moves from understanding to implementation. Each position owns part of that path and hands the next stage something it can trust. Choose a stage, or a role, to see who does what.',
-} as const;
+export const ARCHITECTURE_COPY = { label: 'How the roles work together' } as const;
 
 export const OPPORTUNITIES_COPY = {
-  eyebrow: 'Opportunities',
   headline: 'A small number of positions, deliberately.',
-  lead: 'Three engineering and consulting positions and the SDR Placement program: what each one is, what it pays as far as it has been set, and its genuine recruitment status.',
+  lead: 'Each one shows its real status. “Hiring” is an active vacancy. “Talent Network” means you can register interest in a role we are not hiring for today.',
+  payNote: 'Where pay is not yet published, it is agreed with each candidate and confirmed in writing before any offer. When a role opens as a vacancy, its pay range is published with it.',
 } as const;
 
 export const STANDARDS = {
-  eyebrow: 'Engineering standards',
-  headline: 'How we expect the work to be done.',
-  lead: 'These standards apply to every position, commercial and technical. They are what we hold ourselves to, and what we look for in the people we work with.',
+  label: 'The standards we work to',
   items: [
     { name: 'Understand before building.', body: 'Learn the business, the people and the constraint before proposing a system.' },
     { name: 'Think from first principles.', body: 'Reason from what is true about the problem, not from what is fashionable.' },
@@ -76,27 +88,14 @@ export const STANDARDS = {
 } as const;
 
 export const PROCESS_COPY = {
-  eyebrow: 'Selection process',
   headline: 'Six steps, each one considered.',
-  lead: 'The same order for every position, with an evaluation designed for the role. We do not publish a fixed timeline: the pace depends on the position’s status and the conversations involved, and we tell you where you stand.',
+  lead: 'The same order for every position. We do not publish a fixed timeline, because the pace depends on the role and the conversations involved. We tell you where you stand.',
 } as const;
 
 export const FAQS = [
   {
-    q: 'What does Divine Acquisition do?',
-    a: 'We design and implement custom AI engineering for businesses: intelligent applications, agentic systems and the connected infrastructure they run on, from discovery and architecture through validation and implementation.',
-  },
-  {
     q: 'What does “Talent Network” mean?',
     a: 'A Talent Network position is one we have defined but are not actively hiring for today. You can register your interest; it is recorded against the position and read by a person. If the position is authorized for recruitment, we contact people in the network first. It is not an offer or a commitment to hire.',
-  },
-  {
-    q: 'Are these positions open right now?',
-    a: 'Each position shows its genuine status: Talent Network, Hiring, Paused or Closed. Only a position marked Hiring is an active vacancy. The status on the role page is always the current one.',
-  },
-  {
-    q: 'Is the AI Solutions Consultant an SDR or appointment-setting role?',
-    a: 'No. Opportunities reach the consultant from our acquisition infrastructure. The role is consultative: discovery, qualification, scoping with engineering, proposals and closing. Final pricing, scope and contractual commitments are approved by the founder.',
   },
   {
     q: 'Do I need experience with every technology listed?',
@@ -107,12 +106,8 @@ export const FAQS = [
     a: 'It is a practical exercise designed for the position: a discovery scenario for the consultant, a system design and technical review for the engineers. It is built for assessment, and we explain its scope before it starts.',
   },
   {
-    q: 'Are engagements full-time, part-time or project-based?',
-    a: 'We consider each of these. The arrangement, hours and start date are agreed with each candidate and confirmed in writing before any work begins. Nothing on this site is an offer of employment.',
-  },
-  {
-    q: 'Is the work remote?',
-    a: 'Yes. We collaborate remotely, with working overlap in U.S. Eastern business hours. Confidential client work is covered by a written confidentiality agreement.',
+    q: 'Is the work remote, and is it full-time?',
+    a: 'It is remote, with working overlap in U.S. Eastern business hours. We consider full-time, part-time and project-based arrangements for the engineering and consulting roles. The arrangement, hours and start date are agreed with each candidate and confirmed in writing before any work begins. Nothing on this site is an offer of employment.',
   },
   {
     q: 'Why is no salary listed?',

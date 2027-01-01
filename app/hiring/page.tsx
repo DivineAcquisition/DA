@@ -1,36 +1,12 @@
-import Image from 'next/image';
-import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
-import { cn } from '@/lib/utils';
-import { CAREER_IMAGES } from '@/lib/careers/imagery';
-import { listedPositions, resolvePositions } from '@/lib/careers/positions';
-import {
-  ARCHITECTURE_COPY,
-  CLOSING,
-  FAQS,
-  OPPORTUNITIES_COPY,
-  PHILOSOPHY,
-  PROCESS_COPY,
-  STANDARDS,
-} from '@/lib/careers/content';
-import { OrganizationArchitecture } from './components/architecture';
-import { FaqList } from './components/faq';
+import { ButtonLink } from '@/app/site/components/primitives';
+import { bodyText, Disclosure, NumberedRows, PageHeading, PageIntro, PageSection, Plate, Questions, quietLink } from '@/app/site/components/page-parts';
+import { ARCHITECTURE } from '@/lib/careers/architecture';
+import { ARCHITECTURE_COPY, CAREERS_ART, CLOSING, FAQS, HERO, OPPORTUNITIES_COPY, PHILOSOPHY, PROCESS_COPY, STANDARDS } from '@/lib/careers/content';
 import { roleListings } from '@/lib/careers/listings';
-import { RolesExplorer } from './components/roles-explorer';
-import { CareersHero, FeaturedRoleCard, PayNotes, RoleCard, SelectionSteps } from './components/sections';
-import {
-  CareersFooter,
-  CareersHeader,
-  CareersShell,
-  Plate,
-  Section,
-  btnPrimary,
-  btnSecondary,
-  eyebrow,
-  gutter,
-  sectionTitle,
-  shell,
-} from './components/careers-ui';
+import { POSITIONS, listedPositions, resolvePositions } from '@/lib/careers/positions';
+import { PAGE_ART } from '@/lib/site/corporate';
+import { CareersFooter, CareersHeader, CareersShell, Split } from './components/careers-ui';
+import { RoleList, SelectionSteps, statusLine } from './components/sections';
 
 /*
  * The careers homepage, served at hiring.divineacquisition.io/ and /hiring.
@@ -38,145 +14,111 @@ import {
  * CAREERS_POSITION_STATUS override, so a status change ships with a deploy.
  */
 
+const titleOf = (slug: string) => POSITIONS.find((position) => position.slug === slug)?.title ?? slug;
+
 export default function HiringPage() {
-  const positions = listedPositions(resolvePositions(process.env));
+  const roles = roleListings(listedPositions(resolvePositions(process.env)));
 
   return (
     <CareersShell>
       <CareersHeader home />
       <main id="main">
-        <CareersHero positions={positions} />
+        <PageIntro
+          headline={HERO.headline}
+          lead={HERO.lead}
+          action={
+            <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+              <ButtonLink href={HERO.primary.href} className="w-full sm:w-auto">
+                {HERO.primary.label}
+              </ButtonLink>
+              <ButtonLink href={HERO.secondary.href} variant="ghost" className="w-full sm:w-auto">
+                {HERO.secondary.label}
+              </ButtonLink>
+            </div>
+          }
+        >
+          <p className="mt-4 text-sm text-[#aaa4c4]">{statusLine(roles)}</p>
+          <Plate art={CAREERS_ART.dialogue} caption={CAREERS_ART.dialogue.caption} sizes="(min-width: 1024px) 760px, 92vw" eager className="mt-10 max-w-[760px] lg:max-w-[760px]" />
+        </PageIntro>
 
-        {/* Philosophy */}
-        <Section id="philosophy" index="01" eyebrow={PHILOSOPHY.eyebrow} headline={PHILOSOPHY.headline}>
-          <div className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
-            <div>
-              <p className="max-w-2xl text-lg leading-relaxed text-white/80">{PHILOSOPHY.lead}</p>
-              <dl className="mt-10 grid gap-px overflow-hidden rounded-xl border border-c-line bg-c-line sm:grid-cols-2">
-                {PHILOSOPHY.theses.map((thesis) => (
-                  <div key={thesis.name} className="bg-c-card p-5 sm:p-6">
-                    <dt className="flex items-baseline gap-3">
-                      <span className="c-mono text-[12px] text-c-violet">{thesis.numeral}.</span>
-                      <span className="text-[17px] font-medium tracking-tight text-c-ink">{thesis.name}</span>
-                    </dt>
-                    <dd className="mt-2 text-[15px] leading-relaxed text-c-muted">{thesis.body}</dd>
-                  </div>
+        <PageSection id="opportunities" anchors={['positions']} labelledBy="opportunities-title" className="pt-8 sm:pt-10">
+          <PageHeading id="opportunities-title">{OPPORTUNITIES_COPY.headline}</PageHeading>
+          <p className={`${bodyText} mt-5 max-w-2xl`}>{OPPORTUNITIES_COPY.lead}</p>
+          <div className="mt-10">
+            <RoleList roles={roles} />
+          </div>
+          <p className="mt-6 max-w-2xl text-[15px] leading-relaxed text-[#aaa4c4]">{OPPORTUNITIES_COPY.payNote}</p>
+        </PageSection>
+
+        <Split id="philosophy" headline={PHILOSOPHY.headline} lead={PHILOSOPHY.lead}>
+          <NumberedRows rows={PHILOSOPHY.theses} />
+          <a href={PHILOSOPHY.link.href} className={`${quietLink} mt-3`}>
+            {PHILOSOPHY.link.label}
+          </a>
+          <div className="mt-8">
+            <Disclosure id="architecture" label={ARCHITECTURE_COPY.label}>
+              <ol>
+                {ARCHITECTURE.map((stage) => (
+                  <li key={stage.key} className="border-t border-[#9a88fc]/15 py-5 first:border-t-0 first:pt-1">
+                    <h3 className="text-lg font-medium text-white">{stage.label}</h3>
+                    <p className="da-serif mt-1 text-lg text-[#dcd3ff] italic">{stage.question}</p>
+                    <ul className="mt-3 space-y-2 text-base leading-relaxed text-[#b9b3d2]">
+                      {stage.duties.map((duty) => (
+                        <li key={duty.role}>
+                          <span className="text-white">
+                            {titleOf(duty.role)}
+                            {duty.lead ? ' (leads)' : ''}:
+                          </span>{' '}
+                          {duty.duty}
+                        </li>
+                      ))}
+                    </ul>
+                  </li>
                 ))}
-              </dl>
-            </div>
-            <Plate image={CAREER_IMAGES.academy} figure="Fig. II" className="mx-auto w-full max-w-[380px]" sizes="(min-width: 1024px) 380px, 80vw" />
+              </ol>
+            </Disclosure>
+            <Disclosure id="standards" label={STANDARDS.label}>
+              <ul>
+                {STANDARDS.items.map((item) => (
+                  <li key={item.name} className="border-t border-[#9a88fc]/15 py-4 text-base leading-relaxed text-[#b9b3d2] first:border-t-0 first:pt-1">
+                    <span className="text-white">{item.name}</span> {item.body}
+                  </li>
+                ))}
+              </ul>
+            </Disclosure>
           </div>
+        </Split>
 
-          <div className="mt-20">
-            <p className={cn(eyebrow, 'flex items-center gap-3')}>
-              <span aria-hidden className="h-px w-8 bg-c-tint-line" />
-              {PHILOSOPHY.principlesLabel}
-            </p>
-            <ol className="mt-6 grid gap-4 md:grid-cols-4" aria-label={PHILOSOPHY.principlesLabel}>
-              {PHILOSOPHY.principles.map((principle, index) => (
-                <li key={principle.name} className="relative rounded-xl border border-c-line bg-c-card p-6">
-                  <div className="flex items-center justify-between">
-                    <span className="font-careers text-3xl font-medium tracking-tight text-c-violet">{principle.numeral}</span>
-                    {index < PHILOSOPHY.principles.length - 1 ? (
-                      <ArrowRight aria-hidden className="hidden size-4 text-c-tint-line md:block" />
-                    ) : null}
-                  </div>
-                  <p className="mt-6 text-xl font-medium tracking-tight text-c-ink">{principle.name}</p>
-                  <p className="mt-2 text-[15px] leading-relaxed text-c-muted">{principle.body}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </Section>
-
-        {/* Organizational architecture */}
-        <Section id="architecture" index="02" eyebrow={ARCHITECTURE_COPY.eyebrow} headline={ARCHITECTURE_COPY.headline} lead={ARCHITECTURE_COPY.lead}>
-          <OrganizationArchitecture roles={positions.map(({ slug, number, title }) => ({ slug, number, title }))} />
-        </Section>
-
-        {/* Opportunities */}
-        <Section id="opportunities" index="03" eyebrow={OPPORTUNITIES_COPY.eyebrow} headline={OPPORTUNITIES_COPY.headline} lead={OPPORTUNITIES_COPY.lead}>
-          <RolesExplorer
-            items={roleListings(positions).map((role) => ({
-              key: role.key,
-              number: role.number,
-              department: role.department,
-              status: role.status,
-              statusLabel: role.statusLabel,
-              levelRank: role.levelRank,
-              featured: role.featured,
-              card: role.featured ? <FeaturedRoleCard role={role} /> : <RoleCard role={role} />,
-            }))}
-          />
-          <PayNotes />
-        </Section>
-
-        {/* Engineering standards */}
-        <Section id="standards" index="04" eyebrow={STANDARDS.eyebrow} headline={STANDARDS.headline} lead={STANDARDS.lead}>
-          <div className="grid gap-12 lg:grid-cols-[1.25fr_0.75fr] lg:gap-14">
-            <ol className="grid gap-px overflow-hidden rounded-xl border border-c-line bg-c-line sm:grid-cols-2">
-              {STANDARDS.items.map((item, index) => (
-                <li key={item.name} className={cn('bg-c-card p-5 sm:p-6', index === STANDARDS.items.length - 1 && 'sm:col-span-2')}>
-                  <span className="c-mono text-[11px] text-c-violet">{String(index + 1).padStart(2, '0')}</span>
-                  <p className="mt-2 text-[16px] font-medium tracking-tight text-c-ink">{item.name}</p>
-                  <p className="mt-1.5 text-[14px] leading-relaxed text-c-muted">{item.body}</p>
-                </li>
-              ))}
-            </ol>
-            <div className="grid content-start gap-10">
-              <Plate image={CAREER_IMAGES.machines} figure="Fig. III" sizes="(min-width: 1024px) 400px, 90vw" />
-              <Plate image={CAREER_IMAGES.polyhedra} figure="Fig. IV" sizes="(min-width: 1024px) 400px, 90vw" />
-            </div>
-          </div>
-        </Section>
-
-        {/* Selection process */}
-        <Section id="process" index="05" eyebrow={PROCESS_COPY.eyebrow} headline={PROCESS_COPY.headline} lead={PROCESS_COPY.lead}>
-          <div className="grid gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">
-            <SelectionSteps />
-            <Plate image={CAREER_IMAGES.staircase} figure="Fig. V" className="mx-auto w-full max-w-[360px]" sizes="(min-width: 1024px) 360px, 80vw" />
-          </div>
-        </Section>
-
-        {/* FAQ */}
-        <Section id="faq" index="06" eyebrow="Questions" headline="What candidates ask us.">
-          <div className="max-w-3xl">
-            <FaqList items={[...FAQS]} />
-          </div>
-        </Section>
-
-        {/* Closing */}
-        <section aria-labelledby="closing-title" className={cn(gutter, 'relative overflow-hidden border-t border-c-line py-24 sm:py-32')}>
-          <div aria-hidden className="c-glow pointer-events-none absolute inset-0 opacity-70" />
-          <div className={cn(shell, 'relative grid items-center gap-12 lg:grid-cols-[1.3fr_0.7fr]')}>
+        <PageSection id="process" labelledBy="process-title" className="border-t border-[#9a88fc]/10">
+          <div className="grid items-start gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
             <div>
-              <h2 id="closing-title" className={cn(sectionTitle, 'text-balance')}>
-                {CLOSING.headline}
-              </h2>
-              <p className="mt-5 max-w-xl text-lg leading-relaxed text-c-muted">{CLOSING.lead}</p>
-              <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-                <a href="#opportunities" className={btnPrimary}>
-                  View the positions
-                  <ArrowRight className="size-4" aria-hidden />
-                </a>
-                <Link href="https://divineacquisition.io" className={btnSecondary}>
-                  About Divine Acquisition
-                </Link>
-              </div>
+              <PageHeading id="process-title">{PROCESS_COPY.headline}</PageHeading>
+              <p className={`${bodyText} mt-5 max-w-xl`}>{PROCESS_COPY.lead}</p>
+              <SelectionSteps className="mt-9" />
             </div>
-            <figure className="mx-auto w-full max-w-[300px]">
-              <Image
-                src={CAREER_IMAGES.marcus.src}
-                alt={CAREER_IMAGES.marcus.alt}
-                width={CAREER_IMAGES.marcus.width}
-                height={CAREER_IMAGES.marcus.height}
-                sizes="300px"
-                className="c-plate-fade h-auto w-full opacity-90"
-              />
-              <figcaption className="mt-3 text-[12px] leading-relaxed text-c-muted">{CAREER_IMAGES.marcus.caption}</figcaption>
-            </figure>
+            <Plate art={PAGE_ART.measure} className="hidden lg:sticky lg:top-28 lg:block" />
           </div>
-        </section>
+        </PageSection>
+
+        <Split id="faq" headline="What candidates ask us.">
+          <Questions items={FAQS} />
+        </Split>
+
+        <PageSection labelledBy="closing-title" className="overflow-hidden pt-24 pb-28 sm:pt-32 sm:pb-36">
+          <div aria-hidden className="pointer-events-none absolute inset-0 -z-0">
+            <div className="da-grid absolute inset-0" />
+            <div className="absolute inset-x-0 bottom-0 h-full bg-[radial-gradient(46%_70%_at_50%_100%,rgba(90,35,252,0.6)_0%,rgba(90,35,252,0.12)_50%,transparent_78%)]" />
+          </div>
+          <div className="relative flex flex-col items-center text-center">
+            <PageHeading id="closing-title" className="mx-auto">
+              {CLOSING.headline}
+            </PageHeading>
+            <p className="mt-6 max-w-2xl text-base leading-relaxed text-pretty text-[#c9c3e0] sm:text-lg">{CLOSING.lead}</p>
+            <ButtonLink href="#opportunities" className="mt-9 w-full sm:w-auto">
+              {HERO.primary.label}
+            </ButtonLink>
+          </div>
+        </PageSection>
       </main>
       <CareersFooter />
     </CareersShell>

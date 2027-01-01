@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import Image from 'next/image';
+import { Plus } from 'lucide-react';
 
 import { INVITATION, SITE_CTA } from '@/lib/site/chrome';
 import { cn } from '@/lib/utils';
@@ -11,7 +12,8 @@ import { SiteNav } from './site-nav';
 /*
  * The company site's page kit, shared by the homepage and every page under it:
  * quiet sections that are never hidden before a script runs, one heading
- * style, numbered rows, a plate, and the closing invitation.
+ * style, numbered rows, questions that open, a plate, and the closing
+ * invitation. The careers site (app/hiring) uses the same pieces.
  */
 
 export const quietLink =
@@ -52,7 +54,7 @@ export function PageHeading({ id, children, className }: { id?: string; children
 }
 
 /** The opening of a page: its h1, one paragraph and, usually, the call to action. */
-export function PageIntro({ headline, lead, placement, action, children }: { headline: string; lead?: string; placement?: string; action?: ReactNode; children?: ReactNode }) {
+export function PageIntro({ headline, lead, placement, action, above, children }: { headline: string; lead?: string; placement?: string; action?: ReactNode; above?: ReactNode; children?: ReactNode }) {
   return (
     <header className="relative overflow-hidden pt-32 pb-14 sm:pt-40 sm:pb-20">
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[760px]">
@@ -60,6 +62,7 @@ export function PageIntro({ headline, lead, placement, action, children }: { hea
         <div className="absolute inset-0 bg-[radial-gradient(46%_62%_at_50%_0%,rgba(90,35,252,0.34)_0%,rgba(90,35,252,0.08)_52%,transparent_80%)]" />
       </div>
       <div className={`${shell} relative text-center`}>
+        {above}
         <h1 className="da-display da-gradient-text mx-auto max-w-4xl pb-1 text-[clamp(2rem,10vw,2.6rem)] leading-[1.05] font-semibold text-balance sm:text-6xl lg:text-[3.85rem]">{headline}</h1>
         {lead ? <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-balance text-[#b9b3d2] sm:text-xl">{lead}</p> : null}
         {action ??
@@ -98,15 +101,41 @@ export function NumberedRows({ rows, heading: Heading = 'h3', className }: { row
   );
 }
 
+/** A question, or a detail most people skip, closed until someone opens it. */
+export function Disclosure({ id, label, children }: { id?: string; label: string; children: ReactNode }) {
+  return (
+    <details id={id} className="group scroll-mt-28 border-t border-[#9a88fc]/20 last:border-b">
+      <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-6 rounded py-4 text-[17px] font-medium text-white outline-none focus-visible:ring-2 focus-visible:ring-[#9a88fc] [&::-webkit-details-marker]:hidden">
+        {label}
+        <Plus className="size-5 shrink-0 text-[#9a88fc] transition-transform group-open:rotate-45" aria-hidden />
+      </summary>
+      <div className="pb-6">{children}</div>
+    </details>
+  );
+}
+
+/** Questions and answers. */
+export function Questions({ items, className }: { items: ReadonlyArray<{ q: string; a: string }>; className?: string }) {
+  return (
+    <div className={className}>
+      {items.map((item) => (
+        <Disclosure key={item.q} label={item.q}>
+          <p className="max-w-xl pr-10 text-base leading-relaxed text-pretty text-[#b9b3d2]">{item.a}</p>
+        </Disclosure>
+      ))}
+    </div>
+  );
+}
+
 export type PlateArt = { src: string; width: number; height: number; alt: string };
 
 /** One of the site's own engravings on its violet glow. */
-export function Plate({ art, caption, sizes = '(min-width: 1024px) 520px, 420px', className }: { art: PlateArt; caption?: string; sizes?: string; className?: string }) {
+export function Plate({ art, caption, sizes = '(min-width: 1024px) 520px, 420px', eager = false, className }: { art: PlateArt; caption?: string; sizes?: string; eager?: boolean; className?: string }) {
   return (
     <figure className={cn('relative mx-auto w-full max-w-[420px] lg:max-w-none', className)}>
       <div aria-hidden className="pointer-events-none absolute inset-[12%] rounded-full bg-[#5a23fc]/25 blur-[90px]" />
-      <Image src={art.src} width={art.width} height={art.height} alt={art.alt} sizes={sizes} className="relative h-auto w-full select-none" />
-      {caption ? <figcaption className="relative mx-auto max-w-sm text-center text-sm leading-relaxed text-pretty text-[#aaa4c4]">{caption}</figcaption> : null}
+      <Image src={art.src} width={art.width} height={art.height} alt={art.alt} sizes={sizes} loading={eager ? 'eager' : 'lazy'} className="relative h-auto w-full select-none" />
+      {caption ? <figcaption className="relative mx-auto max-w-sm text-center text-sm leading-relaxed text-balance text-[#aaa4c4]">{caption}</figcaption> : null}
     </figure>
   );
 }

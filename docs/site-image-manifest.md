@@ -40,10 +40,11 @@ Drawn for the site by `scripts/site-art/engrave.py` and saved in `public/site/ar
 |---|---|---|---|
 | `two-faces.webp` | **Two Faces.** Janus, one face toward who is arriving (acquisition), one toward the work inside (operations), joined by one band | [Marble bust of a youth](https://www.metmuseum.org/art/collection/search/250675), Roman, ca. 140 CE, and [Marble head of Epikouros](https://www.metmuseum.org/art/collection/search/248475), acc. 11.90, Roman, 2nd century CE | Home, Solutions; share image `public/site/og-home.jpg` |
 | `the-veil.webp` | **The Veil.** A philosopher whose blindfold is slipping from one eye, beside "See what we would build before you commit." | Marble head of Epikouros, as above | Home, Our process; About |
-| `the-measure.webp` | **The Measure.** A youth in profile inside one drawn arc | Marble bust of a youth, as above | Approach |
+| `the-dialogue.webp` | **The Dialogue.** The philosopher and the youth face to face, joined at the brow by one band | Marble head of Epikouros and Marble bust of a youth, as above | Careers homepage |
+| `the-measure.webp` | **The Measure.** A youth in profile inside one drawn arc | Marble bust of a youth, as above | Approach, careers homepage |
 | `the-teacher.webp` | **The Teacher.** Antoninus Pius, whom Marcus Aurelius thanks in Meditations, book 1 | [Marble portrait of the emperor Antoninus Pius](https://www.metmuseum.org/art/collection/search/253386), acc. 33.11.3, Roman, ca. 138–161 CE | Philosophy |
 
-The photographs came from the Met's public bucket (`gcs-public-data--met`), where every image of these objects is marked `isOasc: true` (checked 2027-01-01). To redraw: `python3 scripts/site-art/engrave.py <plate>`, where the plate is `janus`, `veil`, `measure` or `teacher`.
+The photographs came from the Met's public bucket (`gcs-public-data--met`), where every image of these objects is marked `isOasc: true` (checked 2027-01-01). To redraw: `python3 scripts/site-art/engrave.py <plate>`, where the plate is `janus`, `veil`, `dialogue`, `measure` or `teacher`.
 
 ## Treatment
 

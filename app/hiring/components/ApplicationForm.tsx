@@ -183,7 +183,6 @@ export default function ApplicationForm({ position, kind, privacyUrl }: Props) {
   }
 
   const errorEntries = Object.entries(errors).filter(([, value]) => Boolean(value));
-  const questionNumber = (index: number) => String(index + 1).padStart(2, '0');
 
   return (
     <form noValidate onSubmit={onSubmit} aria-busy={pending} className="space-y-8 p-5 sm:p-8">
@@ -205,7 +204,7 @@ export default function ApplicationForm({ position, kind, privacyUrl }: Props) {
       ) : null}
 
       <fieldset className="space-y-5">
-        <legend className="c-mono mb-5 text-[11px] uppercase tracking-[0.2em] text-c-violet">About you</legend>
+        <legend className="mb-5 text-xl font-medium tracking-tight text-c-ink">About you</legend>
         <div className="grid gap-5 sm:grid-cols-2">
           <Field id={id(FIELD.fullName)} label="Full name" required error={errors[FIELD.fullName]}>
             <input
@@ -304,7 +303,7 @@ export default function ApplicationForm({ position, kind, privacyUrl }: Props) {
       </fieldset>
 
       <fieldset className="space-y-6">
-        <legend className="c-mono mb-5 text-[11px] uppercase tracking-[0.2em] text-c-violet">Four questions</legend>
+        <legend className="mb-5 text-xl font-medium tracking-tight text-c-ink">Four questions</legend>
         {position.questions.map((question, index) => {
           const fieldId = id(question.id);
           const error = errors[question.id];
@@ -318,7 +317,7 @@ export default function ApplicationForm({ position, kind, privacyUrl }: Props) {
               error={error}
               label={
                 <span className="flex gap-3">
-                  <span className="c-mono pt-0.5 text-[12px] text-c-violet">{questionNumber(index)}</span>
+                  <span className="text-c-violet">{index + 1}.</span>
                   <span>
                     {question.prompt}
                     <span className="text-c-violet" aria-hidden>
@@ -340,7 +339,7 @@ export default function ApplicationForm({ position, kind, privacyUrl }: Props) {
                 aria-describedby={describedBy(fieldId, true, Boolean(error))}
                 className={cn(fieldClass, 'min-h-32 resize-y leading-relaxed')}
               />
-              <p className="c-mono mt-1 text-right text-[11px] text-c-muted" aria-hidden>
+              <p className="mt-1 text-right text-[13px] tabular-nums text-c-muted" aria-hidden>
                 {(counts[question.id] ?? 0).toLocaleString()} / {LIMITS.answerMax.toLocaleString()}
               </p>
             </Field>
