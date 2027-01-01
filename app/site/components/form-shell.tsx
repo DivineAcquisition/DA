@@ -19,7 +19,7 @@ export function FormIntro({ label, headline, center = false, children }: { label
   return (
     <div className={center ? 'text-center' : undefined}>
       {label ? <p className={`${labelText} mb-4`}>{label}</p> : null}
-      <h1 className="da-display da-gradient-text pb-1 text-[1.75rem] leading-[1.05] font-semibold text-balance sm:text-[2.5rem]">{headline}</h1>
+      <h1 className="da-display da-gradient-text pb-1 text-[2.2rem] leading-[1.05] font-semibold text-balance sm:text-5xl">{headline}</h1>
       {children ? <div className={`mt-5 max-w-2xl space-y-3 text-base leading-relaxed text-pretty text-[#b9b3d2] sm:text-lg ${center ? 'mx-auto' : ''}`}>{children}</div> : null}
     </div>
   );
@@ -30,9 +30,9 @@ export function FormSteps({ steps }: { steps: ReadonlyArray<{ title: string; bod
   return (
     <ol className="mt-8 max-w-xl" aria-label="What happens next">
       {steps.map((step, index) => (
-        <li key={step.title} className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-3 border-t border-[#9a88fc]/20 py-4">
+        <li key={step.title} className="grid grid-cols-[2rem_minmax(0,1fr)] gap-x-3 border-t border-[#9a88fc]/20 py-4">
           <span aria-hidden className="da-display text-xl leading-none text-[#9a88fc]">
-            {['I', 'II', 'III', 'IV'][index]}
+            {index + 1}
           </span>
           <span>
             <span className="block text-base font-medium text-white">{step.title}</span>

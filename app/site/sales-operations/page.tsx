@@ -45,7 +45,7 @@ export default function SalesOperationsPage() {
       <PageSection id={SALES_OPS.id} labelledBy="builds-title" className="pt-4 sm:pt-4">
         <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
           <div className="lg:sticky lg:top-28 lg:self-start">
-            <PageHeading id="builds-title" label="What we build" className="lg:text-[2.35rem]">
+            <PageHeading id="builds-title" label="What we build" className="lg:text-[2.8rem]">
               {SALES_OPS.headline}
             </PageHeading>
             <div className={`${bodyText} mt-6 space-y-4`}>

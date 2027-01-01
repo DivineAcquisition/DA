@@ -45,10 +45,10 @@ export function PageSection({
   );
 }
 
-/** The small line above a heading, in Geist Mono. Two or three words. */
+/** The small line above a heading. Two or three words. */
 export const labelText = 'da-mono text-[13px] leading-relaxed tracking-[0.12em] text-[#c3b6fe] uppercase';
 
-/** A headline with one phrase set in lavender. */
+/** A headline with one phrase set in lavender italic. */
 export function Accented({ text, phrase }: { text: string; phrase?: string }) {
   const at = phrase ? text.indexOf(phrase) : -1;
   if (!phrase || at < 0) return text;
@@ -63,7 +63,7 @@ export function Accented({ text, phrase }: { text: string; phrase?: string }) {
 
 export function PageHeading({ id, label, children, className }: { id?: string; label?: string; children: ReactNode; className?: string }) {
   const heading = (
-    <h2 id={id} className={cn('da-display da-gradient-text-soft max-w-3xl pb-1 text-[1.7rem] leading-[1.08] font-semibold text-balance sm:text-[2.5rem] lg:text-[2.7rem]', className)}>
+    <h2 id={id} className={cn('da-display da-gradient-text-soft max-w-3xl pb-1 text-[2rem] leading-[1.08] font-semibold text-balance sm:text-5xl lg:text-[3.2rem]', className)}>
       {children}
     </h2>
   );
@@ -87,7 +87,7 @@ export function PageIntro({ label, headline, accent, lead, placement, action, ab
       <div className={`${shell} relative text-center`}>
         {above}
         {label ? <p className={cn(labelText, 'mb-5')}>{label}</p> : null}
-        <h1 className="da-display da-gradient-text mx-auto max-w-4xl pb-1 text-[clamp(1.6rem,8vw,2.1rem)] leading-[1.05] font-semibold text-balance sm:text-[2.9rem] lg:text-[3.2rem]">
+        <h1 className="da-display da-gradient-text mx-auto max-w-4xl pb-1 text-[clamp(2rem,10vw,2.6rem)] leading-[1.05] font-semibold text-balance sm:text-6xl lg:text-[3.85rem]">
           <Accented text={headline} phrase={accent} />
         </h1>
         {lead ? <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-balance text-[#b9b3d2] sm:text-xl">{lead}</p> : null}
@@ -103,18 +103,17 @@ export function PageIntro({ label, headline, accent, lead, placement, action, ab
   );
 }
 
-const NUMERALS = ['I', 'II', 'III', 'IV', 'V', 'VI'];
 
 export type Row = { name: string; body: ReactNode; note?: ReactNode; id?: string };
 
-/** Steps or principles as ruled rows with a Roman numeral. */
+/** Steps or principles as ruled rows with a step number. */
 export function NumberedRows({ rows, heading: Heading = 'h3', className }: { rows: readonly Row[]; heading?: 'h2' | 'h3'; className?: string }) {
   return (
     <ol className={className}>
       {rows.map((row, index) => (
         <li key={row.name} id={row.id} className="grid scroll-mt-28 grid-cols-[2.75rem_minmax(0,1fr)] gap-x-4 border-t border-[#9a88fc]/20 py-6 last:border-b sm:py-7">
           <span aria-hidden className="da-display text-2xl leading-none text-[#9a88fc]">
-            {NUMERALS[index]}
+            {index + 1}
           </span>
           <div>
             <Heading className="da-display text-xl font-semibold tracking-tight text-white sm:text-2xl">{row.name}</Heading>
@@ -174,7 +173,7 @@ export function Invitation() {
         <div className="absolute inset-x-0 bottom-0 h-full bg-[radial-gradient(46%_70%_at_50%_100%,rgba(90,35,252,0.6)_0%,rgba(90,35,252,0.12)_50%,transparent_78%)]" />
       </div>
       <div className="relative flex flex-col items-center text-center">
-        <PageHeading id="engage-title" label="Start here" className="mx-auto sm:text-[2.5rem] lg:text-5xl">
+        <PageHeading id="engage-title" label="Start here" className="mx-auto sm:text-6xl lg:text-6xl">
           {INVITATION.headline}
         </PageHeading>
         <p className="mt-6 max-w-2xl text-base leading-relaxed text-pretty text-[#c9c3e0] sm:text-lg">{INVITATION.body}</p>

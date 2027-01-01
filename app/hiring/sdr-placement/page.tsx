@@ -135,7 +135,7 @@ export default function SdrPlacementPage() {
         <PageSection id="apply" labelledBy="apply-title" className="border-t border-[#9a88fc]/10">
           <div className="mx-auto max-w-3xl">
             <div className="text-center">
-              <PageHeading id="apply-title" label="Application" className="mx-auto lg:text-[2.35rem]">
+              <PageHeading id="apply-title" label="Application" className="mx-auto lg:text-[2.8rem]">
                 One job is yours: nobody gets ignored.
               </PageHeading>
               <p className={`${bodyText} mx-auto mt-5 max-w-2xl`}>If that sounds like the standard you want to be held to, start your application.</p>

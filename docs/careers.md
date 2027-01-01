@@ -20,7 +20,7 @@ The careers site (`hiring.divineacquisition.io`, and `/hiring` on the app host) 
 
 ## Design
 
-The careers site uses the company site's page kit (`app/site/components/page-parts.tsx`, `site-footer.tsx`, and the shared header), so the two sites share one look. `app/hiring/components/careers-ui.tsx` adds the page shell, the status badge and the outlined boxes. Unlike the company site, careers content sits in boxes: people scan these pages and compare roles. Use `GlowFrame` only for the one thing that matters most on a page (the open role, the video, the form), `CellGrid` for short statements, `StepCards` for a process and `surface` for anything else. Type: Geist Mono for everything (`app/fonts/brand.ts`, `.da-type` in `app/site/site.css`), and one lavender phrase in a page's main headline (`accent`). No figure numbers or long lines of small capitals. Recruitment status, pay and the pay notes always stay in view.
+The careers site uses the company site's page kit (`app/site/components/page-parts.tsx`, `site-footer.tsx`, and the shared header), so the two sites share one look. `app/hiring/components/careers-ui.tsx` adds the page shell, the status badge and the outlined boxes. Unlike the company site, careers content sits in boxes: people scan these pages and compare roles. Use `GlowFrame` only for the one thing that matters most on a page (the open role, the video, the form), `CellGrid` for short statements, `StepCards` for a process and `surface` for anything else. Type: Inter Display for everything (`.da-type` in `app/site/site.css`), and one lavender italic phrase in a page's main headline (`accent`). No figure numbers or long lines of small capitals. Recruitment status, pay and the pay notes always stay in view.
 
 ## Recruitment status
 

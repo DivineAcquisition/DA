@@ -57,21 +57,13 @@ body:has(.da-site) {
   font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-/* The company and careers sites set everything in Geist Mono. The campaign
-   pages (acq, go) share this stylesheet without .da-type and keep Inter
-   Display. Menus that open outside the wrapper inherit from body. */
-.da-type,
-.da-type .da-display,
-body:has(.da-type) {
-  font-family: 'Geist Mono', 'Geist Mono Fallback', ui-monospace, SFMono-Regular, Menlo, monospace;
-}
-
-.da-type {
-  letter-spacing: -0.02em;
-}
-
-.da-type .da-display {
-  letter-spacing: -0.055em;
+/* The company and careers sites set everything in Inter Display, labels
+   included. The campaign pages (acq, go) share this stylesheet without
+   .da-type and keep Geist Mono for theirs. Menus that open outside the
+   wrapper inherit from body. */
+body:has(.da-type),
+.da-type .da-mono {
+  font-family: 'interDisplay', 'interDisplay Fallback', ui-sans-serif, system-ui, sans-serif;
 }
 
 /* Headline fill: white that cools into lilac, as on the current site. */
@@ -89,7 +81,7 @@ body:has(.da-type) {
   color: transparent;
 }
 
-/* One key phrase in a main headline, in lavender. */
+/* One key phrase in a main headline: italic, in lavender. */
 .da-accent {
   background: linear-gradient(100deg, #e9e4ff 0%, #c3b6fe 45%, #9a88fc 100%);
   -webkit-background-clip: text;
@@ -97,7 +89,8 @@ body:has(.da-type) {
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
   color: transparent;
-  font-style: normal;
+  font-style: italic;
+  padding-right: 0.06em;
 }
 
 /* Faint grid that fades out toward the edges. */
@@ -332,7 +325,6 @@ body:has(.da-type) {
   animation: da-sheen 5.5s ease-in-out infinite;
   pointer-events: none;
 }
-
 
 /* Editorial artwork (docs/site-image-manifest.md): a soft vignette into the
    page and a faint film grain, so classical works sit inside the dark palette
