@@ -68,7 +68,7 @@ export function ProjectBookingCalendar({ calendarUrl }: { calendarUrl: string })
         <iframe
           id="da-project-calendar"
           src={src}
-          title="Choose a time to discuss your project"
+          title="Choose a time for your discovery call"
           className="h-[760px] w-full rounded-[1.25rem] border-0 bg-black"
         />
       ) : (

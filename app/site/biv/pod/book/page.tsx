@@ -7,7 +7,6 @@ import { CONTACT_EMAIL, PODCAST_PATH } from '@/lib/site/content';
 import { podcastCalendarUrl } from '@/lib/site/inquiry';
 
 import { FormShell } from '../../../components/form-shell';
-import { Eyebrow } from '../../../components/primitives';
 
 export const dynamic = 'force-dynamic';
 
@@ -31,7 +30,7 @@ export default async function BookPodcastPage({ searchParams }: Props) {
             <CheckCircle2 className="size-4" aria-hidden /> Your answers have been received.
           </p>
         ) : (
-          <Eyebrow className="justify-center">From the podcast</Eyebrow>
+          <p className="text-base text-[#c3b6fe]">From the podcast</p>
         )}
         <h1 className="da-display da-gradient-text mt-6 text-[2.2rem] leading-[1.05] text-balance sm:text-5xl">
           Choose a Time for Your <span className="whitespace-nowrap">1-on-1</span>

@@ -5,7 +5,7 @@ import { FileText, ScanText, Tag } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 import { DemoShell, finished, reached, useDemoEngine, useDemoVisibility, type DemoStep, type EngineState } from './demo-engine';
-import { ConfidenceMeter, MonoLabel, StateChip, type ChipState } from './parts';
+import { ConfidenceMeter, PanelLabel, StateChip, type ChipState } from './parts';
 
 /*
  * Demonstration A: intelligent document processing. A synthetic supplier
@@ -110,18 +110,18 @@ function SyntheticInvoice({ state }: { state: EngineState }) {
       ) : null}
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
-          <p className="text-[12px] font-semibold">Supplier account 0418</p>
-          <p className="text-[9.5px] text-[#1b1830]/55">Synthetic supplier · sample document</p>
+          <p className="text-[13px] font-semibold">Supplier account 0418</p>
+          <p className="text-xs text-[#1b1830]/55">Synthetic supplier · sample document</p>
         </div>
-        <p className="da-mono shrink-0 text-[10px] font-semibold tracking-[0.1em]">INVOICE</p>
+        <p className="shrink-0 text-xs font-semibold">INVOICE</p>
       </div>
-      <dl className="mt-3 grid grid-cols-2 gap-x-3 gap-y-1 text-[10px]">
+      <dl className="mt-3 grid grid-cols-2 gap-x-3 gap-y-1 text-xs">
         <dt className="text-[#1b1830]/55">Invoice no.</dt>
-        <dd className="da-mono text-right">INV-20418</dd>
+        <dd className="text-right">INV-20418</dd>
         <dt className="text-[#1b1830]/55">PO reference</dt>
-        <dd className={cn('da-mono text-right', state.statuses[4] === 'exception' && 'rounded bg-[#f0b45c]/40')}>PO-7731</dd>
+        <dd className={cn('text-right', state.statuses[4] === 'exception' && 'rounded bg-[#f0b45c]/40')}>PO-7731</dd>
         <dt className="text-[#1b1830]/55">Terms</dt>
-        <dd className="da-mono text-right">Net 30</dd>
+        <dd className="text-right">Net 30</dd>
       </dl>
       <div aria-hidden className="mt-3 space-y-1.5 border-t border-[#1b1830]/10 pt-2.5">
         {[0.82, 0.64, 0.74].map((w) => (
@@ -131,9 +131,9 @@ function SyntheticInvoice({ state }: { state: EngineState }) {
           </div>
         ))}
       </div>
-      <div className="mt-2.5 flex items-center justify-between border-t border-[#1b1830]/10 pt-2 text-[10.5px] font-semibold">
+      <div className="mt-2.5 flex items-center justify-between border-t border-[#1b1830]/10 pt-2 text-xs font-semibold">
         <span>Amount due</span>
-        <span className="da-mono">4,860.00</span>
+        <span>4,860.00</span>
       </div>
     </div>
   );
@@ -154,28 +154,28 @@ function DocumentVisual({ state }: { state: EngineState }) {
   return (
     <div className="grid min-w-0 gap-3 sm:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
       <div className="min-w-0 space-y-3">
-        <MonoLabel className="flex items-center gap-1.5">
+        <PanelLabel className="flex items-center gap-1.5">
           <FileText className="size-3" aria-hidden /> Source document
-        </MonoLabel>
+        </PanelLabel>
         <SyntheticInvoice state={state} />
         <div className="flex flex-wrap items-center gap-2">
-          <span className="da-mono inline-flex items-center gap-1 text-[10px] tracking-[0.1em] text-white/45 uppercase">
+          <span className="inline-flex items-center gap-1 text-xs text-white/60">
             <Tag className="size-3" aria-hidden /> Class
           </span>
           {finished(state, 3) ? (
-            <span className="da-enter rounded-md border border-[#9a88fc]/25 bg-[#1c1828] px-2 py-0.5 text-[11.5px] text-white/80">
+            <span className="da-enter rounded-md border border-[#9a88fc]/25 bg-[#1c1828] px-2 py-0.5 text-xs text-white/80">
               Supplier invoice · Accounts payable
             </span>
           ) : (
-            <span className="text-[11.5px] text-white/35">{state.statuses[3] === 'active' ? 'Classifying…' : 'Pending'}</span>
+            <span className="text-xs text-white/60">{state.statuses[3] === 'active' ? 'Classifying…' : 'Pending'}</span>
           )}
         </div>
       </div>
 
       <div className="min-w-0 space-y-3">
-        <MonoLabel className="flex items-center gap-1.5">
+        <PanelLabel className="flex items-center gap-1.5">
           <ScanText className="size-3" aria-hidden /> Extracted fields
-        </MonoLabel>
+        </PanelLabel>
         <ul className="divide-y divide-[#9a88fc]/10 rounded-xl border border-[#9a88fc]/12 bg-[#110f19]">
           {FIELDS.map((field, index) => {
             const shown = extracted || (extracting && index < 3);
@@ -183,12 +183,12 @@ function DocumentVisual({ state }: { state: EngineState }) {
             const flagged = isPo && (state.statuses[4] === 'exception' || returned);
             return (
               <li key={field.label} className={cn('flex min-w-0 items-center gap-2 px-3 py-2', flagged && 'bg-[#f0b45c]/[0.07]')}>
-                <span className="w-[74px] shrink-0 text-[11px] text-white/45">{field.label}</span>
-                <span className="da-mono min-w-0 flex-1 truncate text-[11.5px] text-white/90">
+                <span className="w-[74px] shrink-0 text-xs text-white/60">{field.label}</span>
+                <span className="min-w-0 flex-1 truncate text-xs text-white/90">
                   {shown ? (
                     isPo && corrected ? (
                       <>
-                        <s className="text-white/35">PO-7731</s> PO-7713
+                        <s className="text-white/60">PO-7731</s> PO-7713
                       </>
                     ) : (
                       field.value
@@ -204,22 +204,22 @@ function DocumentVisual({ state }: { state: EngineState }) {
           })}
         </ul>
         <div>
-          <MonoLabel className="mb-1.5">Validation</MonoLabel>
-          <ul className="grid gap-1.5 sm:grid-cols-2">
+          <PanelLabel className="mb-1.5">Validation</PanelLabel>
+          <ul className="grid gap-1.5 sm:grid-cols-2 lg:grid-cols-1">
             {CHECKS.map((check, index) => (
               <li key={check} className="flex min-w-0 items-center justify-between gap-2 rounded-lg bg-[#15131f] px-2.5 py-1.5">
-                <span className="min-w-0 truncate text-[11.5px] text-white/70">{check}</span>
+                <span className="min-w-0 text-xs text-white/70">{check}</span>
                 <StateChip state={checkState(state, index)} label={checkState(state, index) === 'resolved' ? 'Resolved' : undefined} />
               </li>
             ))}
           </ul>
         </div>
         {finished(state, 6) ? (
-          <p className="da-enter rounded-lg border border-[#52d6a4]/25 bg-[#52d6a4]/[0.06] px-3 py-2 text-[12px] text-[#d1fae5]">
+          <p className="da-enter rounded-lg border border-[#52d6a4]/25 bg-[#52d6a4]/[0.06] px-3 py-2 text-[13px] text-[#d1fae5]">
             Structured record ready · linked to PO-7713 and the reviewer’s decision
           </p>
         ) : returned ? (
-          <p className="da-enter rounded-lg border border-[#f87171]/25 bg-[#f87171]/[0.06] px-3 py-2 text-[12px] text-[#fecaca]">
+          <p className="da-enter rounded-lg border border-[#f87171]/25 bg-[#f87171]/[0.06] px-3 py-2 text-[13px] text-[#fecaca]">
             Not processed · returned to supplier with a request for the correct PO reference
           </p>
         ) : null}

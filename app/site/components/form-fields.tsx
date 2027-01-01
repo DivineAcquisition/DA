@@ -282,10 +282,12 @@ export function CheckboxField({
 export function FormSection({ step, title, children }: { step: string; title: string; children: ReactNode }) {
   return (
     <section className="space-y-6 border-t border-[#9a88fc]/15 pt-8 first:border-t-0 first:pt-0">
-      <p className="da-mono flex items-center gap-2 text-[11px] tracking-[0.18em] text-white/55 uppercase">
-        <span className="text-[#9a88fc]">{step}</span>
+      <h2 className="da-display flex items-baseline gap-3 text-xl font-semibold tracking-tight text-white">
+        <span aria-hidden className="text-base font-medium text-[#9a88fc]">
+          {step}
+        </span>
         {title}
-      </p>
+      </h2>
       {children}
     </section>
   );

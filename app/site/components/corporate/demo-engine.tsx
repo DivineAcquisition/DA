@@ -7,7 +7,7 @@ import { cn } from '@/lib/utils';
 
 import { track } from '../analytics';
 import { usePrefersReducedMotion } from '../motion';
-import { Frame, MonoLabel, StateChip, TraceList, controlButton, focusRing, useInView, type ChipState, type TraceTone } from './parts';
+import { Frame, PanelLabel, StateChip, TraceList, controlButton, focusRing, useInView, type ChipState, type TraceTone } from './parts';
 
 /*
  * A small, deterministic run engine for the demonstrations. Steps have a
@@ -337,7 +337,7 @@ export function DemoControls({ engine }: { engine: DemoEngine }) {
         </button>
       </div>
       <div className="flex items-center gap-2.5">
-        <span className="da-mono text-[10.5px] text-white/40 tabular-nums">
+        <span className="text-xs text-white/60 tabular-nums">
           {String(progress).padStart(2, '0')}/{String(steps.length).padStart(2, '0')}
         </span>
         <StateChip state={status.state} label={status.label} />
@@ -374,19 +374,19 @@ export function StepList({ engine, className }: { engine: DemoEngine; className?
               onClick={() => setOpen(expanded ? null : step.id)}
               className={cn('flex w-full min-w-0 items-center gap-2.5 rounded-lg px-2.5 py-2 text-left', focusRing)}
             >
-              <span className={cn('da-mono w-5 shrink-0 text-[10.5px]', status === 'queued' || status === 'skipped' ? 'text-white/30' : 'text-[#9a88fc]')}>
+              <span className={cn('w-5 shrink-0 text-xs', status === 'queued' || status === 'skipped' ? 'text-white/60' : 'text-[#9a88fc]')}>
                 {String(index + 1).padStart(2, '0')}
               </span>
-              <span className={cn('min-w-0 flex-1 truncate text-[13px]', status === 'queued' || status === 'skipped' ? 'text-white/50' : 'text-white/90')}>
+              <span className={cn('min-w-0 flex-1 truncate text-[13px]', status === 'queued' || status === 'skipped' ? 'text-white/60' : 'text-white/90')}>
                 {step.label}
               </span>
               <StateChip state={chip} className="hidden sm:inline-flex" />
               <span className="sr-only">, {chip}</span>
-              <ChevronDown aria-hidden className={cn('size-3.5 shrink-0 text-white/35 transition-transform', expanded && 'rotate-180')} />
+              <ChevronDown aria-hidden className={cn('size-3.5 shrink-0 text-white/60 transition-transform', expanded && 'rotate-180')} />
             </button>
             <div id={`${base}-${step.id}`} hidden={!expanded} className="px-2.5 pb-2.5 pl-[42px]">
               <StateChip state={chip} className="mb-1.5 sm:hidden" />
-              <p className="text-[12.5px] leading-relaxed text-white/55">{step.detail}</p>
+              <p className="text-[13px] leading-relaxed text-white/55">{step.detail}</p>
             </div>
           </li>
         );
@@ -405,8 +405,8 @@ export function TraceLog({ engine, className }: { engine: DemoEngine; className?
   return (
     <div className={cn('rounded-xl border border-[#9a88fc]/12 bg-[#0f0d16]', className)}>
       <div className="flex items-center justify-between border-b border-[#9a88fc]/10 px-3 py-2">
-        <MonoLabel>Execution trace</MonoLabel>
-        <span className="da-mono text-[10px] text-white/30">T = run start</span>
+        <PanelLabel>Execution trace</PanelLabel>
+        <span className="text-xs text-white/60">T = run start</span>
       </div>
       <div ref={listRef} className="max-h-44 overflow-y-auto px-3 py-2.5" tabIndex={0} role="region" aria-label="Execution trace">
         <TraceList
@@ -432,11 +432,11 @@ export function ApprovalPanel({ engine }: { engine: DemoEngine }) {
             <UserCheck className="size-3.5 text-[#f0b45c]" aria-hidden />
           </span>
           <div className="min-w-0">
-            <p className="da-mono text-[10px] tracking-[0.14em] text-[#fcd9a4] uppercase">
+            <p className="text-xs text-[#fcd9a4]">
               {exception ? 'Exception · human review' : 'Human approval'} · {approval.actor}
             </p>
-            <p className="mt-1 text-[14px] font-medium text-white">{approval.prompt}</p>
-            <p className="mt-0.5 text-[12.5px] leading-relaxed text-white/55">{approval.detail}</p>
+            <p className="mt-1 text-[15px] font-medium text-white">{approval.prompt}</p>
+            <p className="mt-0.5 text-[13px] leading-relaxed text-white/55">{approval.detail}</p>
           </div>
         </div>
         <div className="flex shrink-0 flex-wrap gap-2">
@@ -486,7 +486,7 @@ export function DemoShell({
         <div className="min-w-0">{children}</div>
         <div className="flex min-w-0 flex-col gap-3">
           <div>
-            <MonoLabel className="mb-1.5 px-2.5">Steps · select for detail</MonoLabel>
+            <PanelLabel className="mb-1.5 px-2.5">Steps · select for detail</PanelLabel>
             <StepList engine={engine} />
           </div>
           <TraceLog engine={engine} />

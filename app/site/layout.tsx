@@ -3,7 +3,8 @@ import { Geist_Mono } from 'next/font/google';
 
 import { interDisplay } from '@/app/fonts/inter-display';
 import { SITE } from '@/lib/site/content';
-import { CORPORATE, HOME_HERO } from '@/lib/site/corporate';
+import { SHARE_IMAGE } from '@/lib/site/chrome';
+import { HOME_META } from '@/lib/site/home';
 
 import { AttributionCapture } from '@/app/components/attribution-capture';
 
@@ -18,12 +19,11 @@ const geistMono = Geist_Mono({
   display: 'swap',
 });
 
-const title = CORPORATE.title;
-const ogImage = { url: '/site/og-engineering.png', width: 1200, height: 630, alt: `Divine Acquisition™: ${HOME_HERO.headline}` };
+const { title, description } = HOME_META;
 
 export const metadata: Metadata = {
   title: { absolute: title },
-  description: CORPORATE.description,
+  description,
   applicationName: SITE.legalName,
   metadataBase: new URL(SITE.origin),
   alternates: { canonical: `${SITE.origin}/` },
@@ -32,15 +32,15 @@ export const metadata: Metadata = {
     url: `${SITE.origin}/`,
     siteName: SITE.legalName,
     title,
-    description: CORPORATE.description,
-    images: [ogImage],
+    description,
+    images: [SHARE_IMAGE],
   },
   twitter: {
     card: 'summary_large_image',
     title,
-    description: CORPORATE.description,
+    description,
     creator: '@maliksannie',
-    images: [ogImage.url],
+    images: [SHARE_IMAGE.url],
   },
   robots: { index: true, follow: true },
   manifest: '/site/manifest.json',

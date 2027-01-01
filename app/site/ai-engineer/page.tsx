@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 
-import { FormShell } from '../components/form-shell';
-import { Eyebrow } from '../components/primitives';
+import { FormIntro, FormShell } from '../components/form-shell';
 import { AiDiscoveryForm } from '../components/ai-engineer/application-form';
 import { AI_ENGINEER_PATH } from '@/lib/site/ai-discovery';
 import { SITE } from '@/lib/site/content';
@@ -30,17 +29,15 @@ export default function AiEngineerPage() {
   return (
     <FormShell>
       <div className="mx-auto max-w-3xl">
-        <Eyebrow>AI Solution Discovery</Eyebrow>
-        <h1 className="da-display da-gradient-text mt-5 text-[2.1rem] leading-[1.05] font-semibold text-balance sm:text-5xl">
-          Tell us what you want AI to do for your business.
-        </h1>
-        <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-[#aaa4c4] sm:text-lg">
+        <FormIntro label="AI Solution Discovery" headline="Tell us what you want AI to do for your business.">
+          <p>
           Answer a few quick questions and book a 30-minute discovery call. We’ll talk through your goals, what you have
           today, and whether a custom AI build is a fit.
         </p>
-        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/50">
+        <p className="text-base">
           Custom AI apps, agentic systems and AI integrations. Projects are scoped after discovery.
         </p>
+        </FormIntro>
         <div className="mt-10">
           <AiDiscoveryForm />
         </div>

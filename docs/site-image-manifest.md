@@ -1,10 +1,10 @@
 # Company site image manifest
 
-Editorial imagery used on divineacquisition.io (`app/site`). The registry the pages read is `lib/site/imagery.ts`; the files live in `public/site/editorial/`.
+Artwork for divineacquisition.io (`app/site`). The pages show the original plates below. The editorial works that came before them are no longer on any page; their files (`public/site/editorial/`) and registry (`lib/site/imagery.ts`) are kept.
 
 ## Licence
 
-Every work below is in the **public domain**. The Metropolitan Museum of Art releases images of public-domain works in its collection under its Open Access policy as **Creative Commons Zero (CC0)**: they may be copied, modified and used commercially without permission or fee. Attribution is not required, but the site credits each work anyway, wherever the image appears, as the Met requests.
+Every work below is in the **public domain**. The Metropolitan Museum of Art releases images of public-domain works in its collection under its Open Access policy as **Creative Commons Zero (CC0)**: they may be copied, modified and used commercially without permission or fee. Attribution is not required, and the plates are new drawings; this file records what each was drawn after.
 
 - The Met Open Access policy: https://www.metmuseum.org/policies/image-resources
 - Each row's object page shows "Public Domain" and the Open Access badge. Each was checked through the collection API on 2026-12-11, and `isPublicDomain` was `true` for every work listed.
@@ -13,7 +13,7 @@ No image is hotlinked. Each file was downloaded from the Met's `primaryImage` UR
 
 ## Works
 
-| File | Work | Artist / maker | Date | Met object | Credit line (Met) | Used on |
+| File | Work | Artist / maker | Date | Met object | Credit line (Met) | Formerly on |
 |---|---|---|---|---|---|---|
 | `aristotle-homer.webp` | Aristotle with a Bust of Homer | Rembrandt van Rijn | 1653 | [437394](https://www.metmuseum.org/art/collection/search/437394), acc. 61.198 | Purchase, special contributions and funds given or bequeathed by friends of the Museum, 1961 | Home §02 Perspective |
 | `death-of-socrates.webp` | The Death of Socrates | Jacques-Louis David | 1787 | [436105](https://www.metmuseum.org/art/collection/search/436105), acc. 31.45 | Catharine Lorillard Wolfe Collection, Wolfe Fund, 1931 | Philosophy page, home §09 |
@@ -25,23 +25,25 @@ No image is hotlinked. Each file was downloaded from the Met's `primaryImage` UR
 | `carceri-giant-wheel.webp` | The Giant Wheel, from "Carceri d'invenzione" | Giovanni Battista Piranesi | ca. 1749–50 | [362675](https://www.metmuseum.org/art/collection/search/362675), acc. 37.45.3(26) | Harris Brisbane Dick Fund, 1937 | Principle III · Value, Approach |
 | `sangallo-temple.webp` | Temple Types: in Antis and Prostyle (Vitruvius, Book 3, ch. 2) | Sangallo family | 1530–45 | [383095](https://www.metmuseum.org/art/collection/search/383095), acc. 2008.105.2 | Purchase, Bequest of W. Gedney Beatty, by exchange, 2008 | Principle IV · Exclusivity |
 
-Already in the repository and reused:
+Already in the repository:
 
 | File | Work | Source | Licence | Used on |
 |---|---|---|---|---|
-| `public/site/marcus-aurelius.webp` | Bust of Marcus Aurelius, Glyptothek, Munich (line drawing derived from photograph) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Marcus_Aurelius_Glyptothek_Munich.jpg), photo by Bibi Saint-Pol | Public domain (re-checked 2026-12-11) | Principle I · Devotion |
+| `public/site/marcus-aurelius.webp` | Bust of Marcus Aurelius, Glyptothek, Munich (line drawing derived from photograph) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Marcus_Aurelius_Glyptothek_Munich.jpg), photo by Bibi Saint-Pol | Public domain (re-checked 2026-12-11) | Formerly Principle I · Devotion |
 | `public/site/malik-sannie.webp` | Founder portrait | Divine Acquisition | Company-owned, approved | Founder |
 
 ## Original plates
 
-Drawn for the homepage by `scripts/site-art/engrave.py` and saved in `public/site/art/`. They are new works: the script reads the light and form of a marble from a photograph, grows engraved lines along that form, and paints a violet band over it. Nothing of the photograph itself is shown.
+Drawn for the site by `scripts/site-art/engrave.py` and saved in `public/site/art/`. They are new works: the script reads the light and form of a marble from a photograph, grows engraved lines along that form, and paints a violet band over it. Nothing of the photograph itself is shown.
 
 | File | Plate | Drawn after (Met Open Access, CC0) | Used on |
 |---|---|---|---|
 | `two-faces.webp` | **Two Faces.** Janus, one face toward who is arriving (acquisition), one toward the work inside (operations), joined by one band | [Marble bust of a youth](https://www.metmuseum.org/art/collection/search/250675), Roman, ca. 140 CE, and [Marble head of Epikouros](https://www.metmuseum.org/art/collection/search/248475), acc. 11.90, Roman, 2nd century CE | Home, Solutions; share image `public/site/og-home.jpg` |
-| `the-veil.webp` | **The Veil.** A philosopher whose blindfold is slipping from one eye, beside "See what we would build before you commit." | Marble head of Epikouros, as above | Home, Our process |
+| `the-veil.webp` | **The Veil.** A philosopher whose blindfold is slipping from one eye, beside "See what we would build before you commit." | Marble head of Epikouros, as above | Home, Our process; About |
+| `the-measure.webp` | **The Measure.** A youth in profile inside one drawn arc | Marble bust of a youth, as above | Approach |
+| `the-teacher.webp` | **The Teacher.** Antoninus Pius, whom Marcus Aurelius thanks in Meditations, book 1 | [Marble portrait of the emperor Antoninus Pius](https://www.metmuseum.org/art/collection/search/253386), acc. 33.11.3, Roman, ca. 138–161 CE | Philosophy |
 
-The photographs came from the Met's public bucket (`gcs-public-data--met`), where every image of both objects is marked `isOasc: true` (checked 2027-01-01). To redraw: `python3 scripts/site-art/engrave.py janus` or `veil`.
+The photographs came from the Met's public bucket (`gcs-public-data--met`), where every image of these objects is marked `isOasc: true` (checked 2027-01-01). To redraw: `python3 scripts/site-art/engrave.py <plate>`, where the plate is `janus`, `veil`, `measure` or `teacher`.
 
 ## Treatment
 

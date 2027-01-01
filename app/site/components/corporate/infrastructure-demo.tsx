@@ -5,7 +5,7 @@ import { Database, FileSignature, FolderKanban, Lock, MessageSquare, Receipt, ty
 import { cn } from '@/lib/utils';
 
 import { DemoShell, finished, formatClock, reached, useDemoEngine, useDemoVisibility, type DemoStep, type EngineState } from './demo-engine';
-import { MonoLabel, StateChip, type ChipState } from './parts';
+import { PanelLabel, StateChip, type ChipState } from './parts';
 
 /*
  * Demonstration C: intelligent business infrastructure. One business event
@@ -135,31 +135,31 @@ function InfrastructureVisual({ state }: { state: EngineState }) {
         </span>
         <div className="min-w-0 flex-1">
           <p className="truncate text-[13px] font-medium text-white">Signed agreement received</p>
-          <p className="da-mono truncate text-[10.5px] text-white/45">Client account 3150 · services agreement</p>
+          <p className="truncate text-xs text-white/60">Client account 3150 · services agreement</p>
         </div>
         <StateChip state={reached(state, 0) ? (finished(state, 0) ? 'complete' : 'running') : 'queued'} label={reached(state, 0) ? undefined : 'Waiting'} />
       </div>
 
       {finished(state, 3) ? (
-        <p className="da-enter da-mono text-[10.5px] text-white/50">
+        <p className="da-enter text-xs text-white/60">
           Context: new engagement · standard terms · workflow <span className="text-[#c3b6fe]">client onboarding</span>
         </p>
       ) : null}
 
       <div className="rounded-xl border border-[#9a88fc]/12 bg-[#110f19] p-3">
-        <MonoLabel className="mb-2">Permission check · planned actions</MonoLabel>
+        <PanelLabel className="mb-2">Permission check · planned actions</PanelLabel>
         <ul className="space-y-1.5">
           {ACTIONS.map((action) => {
             const Icon = action.icon;
             return (
               <li key={action.system} className="flex min-w-0 items-center gap-2.5">
                 <Icon className="size-3.5 shrink-0 text-[#9a88fc]" aria-hidden />
-                <span className="min-w-0 flex-1 truncate text-[12px] text-white/75">
-                  <span className="text-white/45">{action.system} · </span>
+                <span className="min-w-0 flex-1 text-[13px] leading-snug text-white/75">
+                  <span className="text-white/60">{action.system} · </span>
                   {action.action}
                 </span>
                 {action.elevated ? (
-                  <span className="da-mono hidden items-center gap-1 text-[9.5px] tracking-[0.08em] text-[#fcd9a4] uppercase sm:inline-flex">
+                  <span className="hidden items-center gap-1 text-xs text-[#fcd9a4] sm:inline-flex">
                     <Lock className="size-2.5" aria-hidden /> Elevated
                   </span>
                 ) : null}
@@ -171,36 +171,36 @@ function InfrastructureVisual({ state }: { state: EngineState }) {
       </div>
 
       <div className="rounded-xl border border-[#9a88fc]/12 bg-[#110f19] p-3">
-        <MonoLabel className="mb-2">System synchronization</MonoLabel>
+        <PanelLabel className="mb-2">System synchronization</PanelLabel>
         <ul className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
           {['CRM', 'Billing', 'Project tool', 'Team channel'].map((system, index) => (
             <li key={system} className="flex min-w-0 flex-col gap-1.5 rounded-lg bg-[#15131f] px-2.5 py-2">
-              <span className="truncate text-[11.5px] text-white/75">{system}</span>
+              <span className="truncate text-xs text-white/75">{system}</span>
               <StateChip state={syncState(state, index)} label={syncState(state, index) === 'complete' ? 'Synced' : undefined} />
             </li>
           ))}
         </ul>
-        {declined ? <p className="mt-2 text-[11.5px] text-[#fecaca]">Declined at the permission boundary: no system was changed.</p> : null}
+        {declined ? <p className="mt-2 text-xs text-[#fecaca]">Declined at the permission boundary: no system was changed.</p> : null}
       </div>
 
       <div className="rounded-xl border border-[#9a88fc]/12 bg-[#0f0d16] p-3">
         <div className="mb-2 flex items-center justify-between gap-2">
-          <MonoLabel className="flex items-center gap-1.5">
+          <PanelLabel className="flex items-center gap-1.5">
             <Lock className="size-3" aria-hidden /> Audit history · append-only
-          </MonoLabel>
+          </PanelLabel>
           {finished(state, 7) ? <StateChip state="complete" label="Sealed" /> : null}
         </div>
         <ol className="space-y-1">
           {AUDIT.filter((entry) => (entry.step === 0 ? finished(state, 0) : entry.step === 4 ? state.decisions.permissions === 'approved' : finished(state, entry.step))).map(
             (entry) => (
-              <li key={entry.ref} className="da-enter flex min-w-0 items-baseline gap-2.5 text-[11.5px]">
-                <span className="da-mono shrink-0 text-[10px] text-white/35 tabular-nums">{formatClock(stepEnds[entry.step])}</span>
-                <span className="da-mono shrink-0 text-[10px] text-[#9a88fc]">{entry.ref}</span>
+              <li key={entry.ref} className="da-enter flex min-w-0 items-baseline gap-2.5 text-xs">
+                <span className="shrink-0 text-xs text-white/60 tabular-nums">{formatClock(stepEnds[entry.step])}</span>
+                <span className="shrink-0 text-xs text-[#9a88fc]">{entry.ref}</span>
                 <span className="min-w-0 truncate text-white/70">{entry.text}</span>
               </li>
             ),
           )}
-          {!finished(state, 0) ? <li className="text-[11.5px] text-white/35">No entries yet.</li> : null}
+          {!finished(state, 0) ? <li className="text-xs text-white/60">No entries yet.</li> : null}
         </ol>
       </div>
     </div>

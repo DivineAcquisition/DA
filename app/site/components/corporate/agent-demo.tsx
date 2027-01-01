@@ -6,7 +6,7 @@ import { FileSearch, GitBranch, PenLine, ShieldCheck, type LucideIcon } from 'lu
 import { cn } from '@/lib/utils';
 
 import { DemoShell, finished, reached, useDemoEngine, useDemoVisibility, type DemoStep, type EngineState } from './demo-engine';
-import { MonoLabel, StateChip, StateDot, type ChipState } from './parts';
+import { PanelLabel, StateChip, StateDot, type ChipState } from './parts';
 
 /*
  * Demonstration B: agentic coordination. A coordinator interprets a request,
@@ -119,9 +119,9 @@ function AgentVisual({ state, reduced }: { state: EngineState; reduced: boolean 
     <div className="min-w-0 space-y-3">
       <div className="rounded-xl border border-[#9a88fc]/25 bg-[#15131f] p-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <MonoLabel className="flex items-center gap-1.5">
+          <PanelLabel className="flex items-center gap-1.5">
             <GitBranch className="size-3" aria-hidden /> Coordinator
-          </MonoLabel>
+          </PanelLabel>
           <StateChip
             state={state.status === 'idle' ? 'queued' : state.status === 'complete' ? 'complete' : 'running'}
             label={state.status === 'idle' ? 'Idle' : undefined}
@@ -131,7 +131,7 @@ function AgentVisual({ state, reduced }: { state: EngineState; reduced: boolean 
           “Prepare a renewal brief for Account 2217 ahead of next week’s review.”
         </p>
         {reached(state, 1) ? (
-          <p className="da-mono da-enter mt-2 text-[10.5px] text-white/45">Context: account history · contract terms · open tickets</p>
+          <p className="da-enter mt-2 text-xs text-white/60">Context: account history · contract terms · open tickets</p>
         ) : null}
       </div>
 
@@ -152,9 +152,9 @@ function AgentVisual({ state, reduced }: { state: EngineState; reduced: boolean 
                 <span className="flex size-6 shrink-0 items-center justify-center rounded-md bg-[#1c1828] ring-1 ring-[#9a88fc]/25">
                   <Icon className="size-3.5 text-[#c3b6fe]" aria-hidden />
                 </span>
-                <span className="min-w-0 truncate text-[12.5px] font-medium text-white">{agent.name}</span>
+                <span className="min-w-0 truncate text-[13px] font-medium text-white">{agent.name}</span>
               </div>
-              <p className="da-mono mt-2 truncate text-[10px] text-white/40">Tool: {agent.tool}</p>
+              <p className="mt-2 truncate text-xs text-white/60">Tool: {agent.tool}</p>
               <div className="mt-2 h-1 overflow-hidden rounded-full bg-white/[0.07]" aria-hidden>
                 <motion.div
                   className="h-full rounded-full bg-gradient-to-r from-[#5a23fc] to-[#c3b6fe]"
@@ -164,7 +164,7 @@ function AgentVisual({ state, reduced }: { state: EngineState; reduced: boolean 
                 />
               </div>
               <div className="mt-2 flex items-center justify-between gap-2">
-                <span className="min-w-0 truncate text-[11px] text-white/55">{done ? agent.result : active ? agent.work : delegated ? 'Assigned' : 'Waiting'}</span>
+                <span className="min-w-0 truncate text-xs text-white/55">{done ? agent.result : active ? agent.work : delegated ? 'Assigned' : 'Waiting'}</span>
                 <StateChip state={delegated || active || done ? lane : 'queued'} />
               </div>
             </li>
@@ -174,28 +174,28 @@ function AgentVisual({ state, reduced }: { state: EngineState; reduced: boolean 
 
       <div className="grid gap-2 sm:grid-cols-2">
         <div className="min-w-0 rounded-xl border border-[#9a88fc]/12 bg-[#110f19] p-3">
-          <MonoLabel>Shared findings</MonoLabel>
+          <PanelLabel>Shared findings</PanelLabel>
           {shared || state.statuses[4] === 'active' ? (
             <ul className="mt-2 space-y-1.5">
               {MESSAGES.map((message) => (
-                <li key={message} className="da-enter text-[11.5px] leading-snug text-white/65">
+                <li key={message} className="da-enter text-xs leading-snug text-white/65">
                   {message}
                 </li>
               ))}
             </ul>
           ) : (
-            <p className="mt-2 text-[11.5px] text-white/35">Findings appear once agents report back.</p>
+            <p className="mt-2 text-xs text-white/60">Findings appear once agents report back.</p>
           )}
         </div>
         <div className="min-w-0 rounded-xl border border-[#9a88fc]/12 bg-[#110f19] p-3">
           <div className="flex items-center justify-between gap-2">
-            <MonoLabel>Approval gate</MonoLabel>
+            <PanelLabel>Approval gate</PanelLabel>
             <StateChip
               state={decision === 'approved' ? 'approved' : decision === 'rejected' ? 'rejected' : state.statuses[5] === 'active' ? 'awaiting' : 'queued'}
               label={!decision && state.statuses[5] !== 'active' ? 'Closed' : undefined}
             />
           </div>
-          <p className="mt-2 text-[11.5px] leading-snug text-white/55">
+          <p className="mt-2 text-xs leading-snug text-white/55">
             {decision === 'rejected'
               ? 'Changes requested. Nothing was filed; the draft returned to the drafting agent.'
               : decision === 'approved'
@@ -206,14 +206,14 @@ function AgentVisual({ state, reduced }: { state: EngineState; reduced: boolean 
       </div>
 
       <div className="rounded-xl border border-[#9a88fc]/12 bg-[#110f19] p-3">
-        <MonoLabel>Evaluation</MonoLabel>
+        <PanelLabel>Evaluation</PanelLabel>
         <ul className="mt-2 grid gap-1.5 sm:grid-cols-2">
           {EVALS.map((check) => {
             const chip: ChipState = state.statuses[7] === 'skipped' ? 'skipped' : evaluated ? (check.flag ? 'flagged' : 'passed') : state.statuses[7] === 'active' ? 'running' : 'queued';
             return (
               <li key={check.label} className="flex min-w-0 items-center gap-2">
                 <StateDot state={chip} />
-                <span className="min-w-0 flex-1 truncate text-[11.5px] text-white/65">{check.label}</span>
+                <span className="min-w-0 flex-1 truncate text-xs text-white/65">{check.label}</span>
                 <StateChip state={chip} />
               </li>
             );

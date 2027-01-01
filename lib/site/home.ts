@@ -1,38 +1,21 @@
 /**
  * Copy and data for the company homepage (divineacquisition.io). Only the
- * homepage reads this file, so a change here never alters another page.
+ * homepage reads this file (the layout borrows its title and description); the
+ * header, footer, call to action and closing invitation are in ./chrome.
  *
  * Rules: customer acquisition and business operations carry equal weight; no
  * prices, metrics, client stories or performance promises; every example is
  * fictional; medical examples stay administrative.
  */
 
-import { CAREERS_URL, FOUNDER_PATH, PHILOSOPHY_PATH } from './content';
-import { ABOUT_PATH, APPLICATIONS_PATH, APPROACH_PATH, CAPABILITIES_PATH, DISCUSS_PATH, INSIGHTS_PATH } from './corporate';
-
-/**
- * The one primary action. /discuss is a two-step application, and a calendar
- * is offered only after it, so the label asks to request a call, not to book one.
- */
-export const HOME_CTA = {
-  label: 'Request a Discovery Call',
-  href: DISCUSS_PATH,
-  note: 'Starts with a short application. We review it and follow up with the next step.',
-} as const;
+import { FOUNDER_PATH } from './content';
+import { APPROACH_PATH } from './corporate';
 
 export const HOME_META = {
   title: 'Divine Acquisition™ | Custom AI Systems for Customer Acquisition & Operations',
   description:
     'Divine Acquisition designs, builds and integrates custom AI systems that help established service businesses find new clients, follow up on open opportunities and manage the work that comes after the sale.',
-  ogImage: '/site/og-home.jpg',
 } as const;
-
-export const HOME_NAV = [
-  { label: 'Solutions', href: '#solutions', section: 'solutions' },
-  { label: 'Industries', href: '#industries', section: 'industries' },
-  { label: 'Our Process', href: '#process', section: 'process' },
-  { label: 'About', href: ABOUT_PATH },
-] as const;
 
 export const HOME_INTRO = {
   eyebrow: 'For established service businesses &\u00a0professional firms',
@@ -289,14 +272,8 @@ export const HOME_FAQ = {
   ],
 } as const;
 
-export const INVITATION = {
-  id: 'engage',
-  headline: 'What’s one process you’d like to improve?',
-  body: 'Bring a recent example to the call. We’ll walk through how your team handles it today and identify where AI could help, what it would take and how to measure the result.',
-} as const;
-
 /* ------------------------------------------------------------------------ */
-/* Artwork, footer, old links                                                */
+/* Artwork and old links                                                */
 /* ------------------------------------------------------------------------ */
 
 /** Original plates drawn for this page by scripts/site-art/engrave.py. Sources: docs/site-image-manifest.md. */
@@ -313,29 +290,7 @@ export const HOME_ART = {
     height: 1000,
     alt: 'Engraving of the philosopher Epikouros with a violet band slipping from his eyes, one eye already clear.',
   },
-  credit: 'Original engravings, drawn after Roman marbles in The Metropolitan Museum of Art, Open Access (CC0).',
 } as const;
-
-export const HOME_FOOTER = [
-  {
-    label: 'Company',
-    links: [
-      { label: 'About', href: ABOUT_PATH },
-      { label: 'Founder', href: FOUNDER_PATH },
-      { label: 'Philosophy', href: PHILOSOPHY_PATH },
-      { label: 'Insights', href: INSIGHTS_PATH },
-      { label: 'Careers', href: CAREERS_URL },
-    ],
-  },
-  {
-    label: 'Technical',
-    links: [
-      { label: 'Capabilities', href: CAPABILITIES_PATH },
-      { label: 'Applications', href: APPLICATIONS_PATH },
-      { label: 'Engineering framework', href: APPROACH_PATH },
-    ],
-  },
-] as const;
 
 /** Section ids the previous homepage used, and the section that answers them now. */
 export const OLD_ANCHORS = {

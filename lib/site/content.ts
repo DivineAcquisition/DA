@@ -42,114 +42,6 @@ export const SOCIALS = [
 /* Navigation                                                                */
 /* ------------------------------------------------------------------------ */
 
-export type NavIcon =
-  | 'apps'
-  | 'agents'
-  | 'infrastructure'
-  | 'intelligence'
-  | 'revenue'
-  | 'operations'
-  | 'workforce'
-  | 'customer'
-  | 'organization'
-  | 'discover'
-  | 'architect'
-  | 'validate'
-  | 'engineer'
-  | 'implement'
-  | 'evolve'
-  | 'philosophy'
-  | 'founder'
-  | 'about'
-  | 'systems'
-  | 'engineering'
-  | 'enterprise'
-  | 'reading';
-
-export type NavLink = {
-  label: string;
-  description: string;
-  href: string;
-  /** Opens another site. */
-  external?: boolean;
-  /** Shown but not clickable. */
-  muted?: boolean;
-  icon?: NavIcon;
-  badge?: string;
-};
-
-export type NavGroup = {
-  id: 'capabilities' | 'applications' | 'approach' | 'company' | 'insights';
-  label: string;
-  /** Overview page for the group, linked from the panel footer. */
-  overview: { label: string; href: string };
-  links: NavLink[];
-};
-
-export const NAV: NavGroup[] = [
-  {
-    id: 'capabilities',
-    label: 'Capabilities',
-    overview: { label: 'All capabilities', href: '/capabilities' },
-    links: [
-      { label: 'Custom AI Applications', description: 'Internal applications, intelligent workspaces and portals.', href: '/capabilities#custom-ai-applications', icon: 'apps' },
-      { label: 'Agentic Systems', description: 'Specialized agents with context, tools and controlled execution.', href: '/capabilities#agentic-systems', icon: 'agents' },
-      { label: 'Intelligent Infrastructure', description: 'Software, data and processes operating as one system.', href: '/capabilities#intelligent-infrastructure', icon: 'infrastructure' },
-      { label: 'Business Intelligence', description: 'Permission-aware knowledge and decision support.', href: '/capabilities#business-intelligence', icon: 'intelligence' },
-    ],
-  },
-  {
-    id: 'applications',
-    label: 'Applications',
-    overview: { label: 'Intelligence across the organization', href: '/applications' },
-    links: [
-      { label: 'Revenue Operations', description: 'Qualification, sales intelligence and proposals.', href: '/applications#revenue-operations', icon: 'revenue' },
-      { label: 'Business Operations', description: 'Documents, intake, approvals and exceptions.', href: '/applications#business-operations', icon: 'operations' },
-      { label: 'Workforce Intelligence', description: 'Recruitment, onboarding and institutional knowledge.', href: '/applications#workforce-intelligence', icon: 'workforce' },
-      { label: 'Customer Experience', description: 'Portals, communication and service coordination.', href: '/applications#customer-experience', icon: 'customer' },
-      { label: 'Organizational Intelligence', description: 'Executive reporting and decision support.', href: '/applications#organizational-intelligence', icon: 'organization' },
-    ],
-  },
-  {
-    id: 'approach',
-    label: 'Our Approach',
-    overview: { label: 'The Applied Intelligence Framework', href: '/approach' },
-    links: [
-      { label: 'Discovery', description: 'Understand the organization and its constraints.', href: '/approach#discover', icon: 'discover' },
-      { label: 'Architecture', description: 'Decompose requirements and design the solution.', href: '/approach#architect', icon: 'architect' },
-      { label: 'Validation', description: 'Test feasibility and critical assumptions.', href: '/approach#validate', icon: 'validate' },
-      { label: 'Engineering', description: 'Build the application, intelligence and integrations.', href: '/approach#engineer', icon: 'engineer' },
-      { label: 'Implementation', description: 'Deploy, document and introduce into operations.', href: '/approach#implement', icon: 'implement' },
-      { label: 'Evolution', description: 'Maintain, evaluate and improve over time.', href: '/approach#evolve', icon: 'evolve' },
-    ],
-  },
-  {
-    id: 'company',
-    label: 'Company',
-    overview: { label: 'About Divine Acquisition', href: '/about' },
-    links: [
-      { label: 'Philosophy', description: 'The pursuit of value through intelligence.', href: '/philosophy', icon: 'philosophy' },
-      { label: 'Founder', description: 'A note from Malik Sannie.', href: '/founder', icon: 'founder' },
-      { label: 'About Divine Acquisition', description: 'Who we are, and what we are not.', href: '/about', icon: 'about' },
-    ],
-  },
-  {
-    id: 'insights',
-    label: 'Insights',
-    overview: { label: 'All insights', href: '/insights' },
-    links: [
-      { label: 'Systems & Intelligence', description: 'How intelligent systems are designed.', href: '/insights?topic=systems-intelligence', icon: 'systems' },
-      { label: 'Engineering', description: 'Technical explanations and architecture.', href: '/insights?topic=engineering', icon: 'engineering' },
-      { label: 'Enterprise', description: 'What intelligence changes inside organizations.', href: '/insights?topic=enterprise', icon: 'enterprise' },
-      { label: 'Philosophy', description: 'Judgment, discipline and the purpose of building.', href: '/insights?topic=philosophy', icon: 'reading' },
-    ],
-  },
-];
-
-/* ------------------------------------------------------------------------ */
-/* Sections                                                                  */
-/* ------------------------------------------------------------------------ */
-
 export const HERO = {
   eyebrow: 'Full Sales Operations Partner',
   headline: 'Build the Systems Behind Better Sales and Lasting Client Relationships.',
@@ -273,23 +165,6 @@ export const SALES_OPS = {
   ],
 } as const;
 
-export const APPROACH = {
-  id: 'approach',
-  index: '04',
-  eyebrow: 'From understanding to implementation',
-  headline: 'We Diagnose Before We Build.',
-  lead: 'Technology should serve the business—not determine how the business operates.',
-  body: 'Our engagements begin with understanding your company, your customers, your existing processes, and the constraints you’re trying to overcome.',
-  steps: [
-    { index: '01', name: 'Diagnose', body: 'Understand the business and identify the constraints worth addressing.', artifact: 'Constraints identified' },
-    { index: '02', name: 'Architect', body: 'Design the processes, responsibilities, and technology required.', artifact: 'System blueprint' },
-    { index: '03', name: 'Implement', body: 'Build and connect the agreed systems within your operation.', artifact: 'Systems connected' },
-    { index: '04', name: 'Validate', body: 'Test the implementation, establish accountability, and train the people responsible.', artifact: 'Owners trained' },
-    { index: '05', name: 'Improve', body: 'Review performance and determine where further improvements are justified.', artifact: 'Next priorities' },
-  ],
-  cta: 'Discuss your operations',
-} as const;
-
 export type CaseStudy = {
   client: string;
   industry: string;
@@ -398,22 +273,6 @@ export const FOUNDER = {
   },
 } as const;
 
-
-export const WHO = {
-  id: 'who-we-serve',
-  index: '09',
-  eyebrow: 'Built for companies ready to improve',
-  headline: 'The Right Systems Begin With the Right Partnership.',
-  lead: 'We work best with established service businesses that:',
-  criteria: [
-    'Already have customers or an active sales pipeline.',
-    'Recognize operational constraints affecting performance.',
-    'Are willing to examine and improve existing processes.',
-    'Want systems their teams can understand and maintain.',
-    'Value thoughtful implementation over exaggerated promises.',
-  ],
-  close: 'We begin with a diagnostic to understand whether there’s a meaningful opportunity to work together.',
-} as const;
 
 export const FINAL = {
   id: 'diagnostic',

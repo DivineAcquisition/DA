@@ -2,12 +2,10 @@ import Image from 'next/image';
 import { Plus } from 'lucide-react';
 
 import { FOUNDER } from '@/lib/site/content';
-import { FOUNDER_NOTE, HOME_ART, HOME_CTA, HOME_FAQ, INVITATION, PROCESS } from '@/lib/site/home';
+import { FOUNDER_NOTE, HOME_ART, HOME_FAQ, PROCESS } from '@/lib/site/home';
 
-import { ButtonLink, shell } from '../primitives';
-import { HomeHeading, HomeSection } from './parts';
-
-const quiet = 'inline-flex min-h-11 items-center rounded text-[15px] text-[#c3b6fe]! underline! decoration-[#9a88fc]/60! underline-offset-4 outline-none transition-colors hover:text-white! focus-visible:ring-2 focus-visible:ring-[#9a88fc]';
+import { NumberedRows, PageHeading, quietLink } from '../page-parts';
+import { HomeSection } from './parts';
 
 export function ProcessSection() {
   const art = HOME_ART.veil;
@@ -19,21 +17,9 @@ export function ProcessSection() {
           <Image src={art.src} width={art.width} height={art.height} alt={art.alt} sizes="(min-width: 1024px) 620px, 420px" className="relative h-auto w-full max-w-none select-none lg:w-[116%]" />
         </div>
         <div>
-          <HomeHeading id="process-title">{PROCESS.headline}</HomeHeading>
-          <ol className="mt-9">
-            {PROCESS.steps.map((step, index) => (
-              <li key={step.name} className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-4 border-t border-[#9a88fc]/20 py-6">
-                <span aria-hidden className="da-serif text-3xl leading-none text-[#9a88fc] italic">
-                  {['I', 'II', 'III'][index]}
-                </span>
-                <div>
-                  <h3 className="da-display text-xl font-semibold tracking-tight text-white">{step.name}</h3>
-                  <p className="mt-2 max-w-xl text-base leading-relaxed text-pretty text-[#b9b3d2]">{step.body}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-          <a href={PROCESS.link.href} className={quiet}>
+          <PageHeading id="process-title">{PROCESS.headline}</PageHeading>
+          <NumberedRows rows={PROCESS.steps} className="mt-9 mb-3" />
+          <a href={PROCESS.link.href} className={quietLink}>
             {PROCESS.link.label}
           </a>
         </div>
@@ -55,7 +41,7 @@ export function FounderAndFaq() {
           <figcaption className="mt-5 text-base text-[#b9b3d2]">
             <span className="font-medium text-white">{FOUNDER.name}</span>, Founder
           </figcaption>
-          <a href={FOUNDER_NOTE.link.href} className={`${quiet} mt-2`}>
+          <a href={FOUNDER_NOTE.link.href} className={`${quietLink} mt-2`}>
             {FOUNDER_NOTE.link.label}
           </a>
         </figure>
@@ -73,27 +59,6 @@ export function FounderAndFaq() {
             ))}
           </div>
         </div>
-      </div>
-    </HomeSection>
-  );
-}
-
-export function Invitation() {
-  return (
-    <HomeSection id="engage" labelledBy="engage-title" className="overflow-hidden pt-24 pb-28 sm:pt-32 sm:pb-36">
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-0">
-        <div className="da-grid absolute inset-0" />
-        <div className="absolute inset-x-0 bottom-0 h-full bg-[radial-gradient(46%_70%_at_50%_100%,rgba(90,35,252,0.6)_0%,rgba(90,35,252,0.12)_50%,transparent_78%)]" />
-      </div>
-      <div className={`${shell} relative flex flex-col items-center px-0 text-center`}>
-        <HomeHeading id="engage-title" className="mx-auto sm:text-6xl lg:text-6xl">
-          {INVITATION.headline}
-        </HomeHeading>
-        <p className="mt-6 max-w-2xl text-base leading-relaxed text-pretty text-[#c9c3e0] sm:text-lg">{INVITATION.body}</p>
-        <ButtonLink href={HOME_CTA.href} cta="discuss" placement="closing" className="mt-9 w-full sm:w-auto">
-          {HOME_CTA.label}
-        </ButtonLink>
-        <p className="mt-4 text-sm text-pretty text-[#c9c3e0]">{HOME_CTA.note}</p>
       </div>
     </HomeSection>
   );

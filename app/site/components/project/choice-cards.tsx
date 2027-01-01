@@ -79,7 +79,7 @@ export function ChoiceCards({
                   {checked ? <span className="size-1.5 rounded-full bg-white" /> : null}
                 </span>
               )}
-              <span className={cn(columns === 'sizes' && 'da-mono text-[13px]')}>{option}</span>
+              <span className={cn(columns === 'sizes' && 'tabular-nums')}>{option}</span>
             </label>
           );
         })}

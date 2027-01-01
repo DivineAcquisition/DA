@@ -27,8 +27,6 @@ export const CAPABILITIES: Capability[] = [
     points: [
       'Internal applications built around existing workflows',
       'Intelligent workspaces for operational teams',
-      'Secure customer and partner portals',
-      'Assistive features embedded where the work happens',
       'Integrated with existing systems of record',
     ],
   },
@@ -41,9 +39,7 @@ export const CAPABILITIES: Capability[] = [
     points: [
       'Defined objectives and narrowly scoped responsibilities',
       'Access only to the tools and data they are granted',
-      'Engineered persistent state for multi-step work',
       'Human approval at defined decision points',
-      'Evaluated against measurable acceptance criteria',
     ],
   },
   {
@@ -53,8 +49,6 @@ export const CAPABILITIES: Capability[] = [
     summary: 'Connected software, business data, applications and processes operating through coordinated systems.',
     points: [
       'Integration across CRM, ERP, documents and communication tools',
-      'Event-driven workflows between systems',
-      'Shared data models and synchronization',
       'Permission and audit controls across every connection',
       'Monitoring, logging and recovery',
     ],
@@ -68,8 +62,6 @@ export const CAPABILITIES: Capability[] = [
       'Retrieval that respects existing access permissions',
       'Answers that cite their sources',
       'Operational reporting and executive briefs',
-      'Decision support grounded in organizational data',
-      'Conflicts and gaps surfaced, not hidden',
     ],
   },
 ];
@@ -311,18 +303,11 @@ export const LAYERS: Layer[] = [
 /* Approach: the Applied Intelligence Framework                              */
 /* ------------------------------------------------------------------------ */
 
-export type Principle = 'Disciplined scoping' | 'Human oversight' | 'Security' | 'Measurable acceptance criteria';
-
-export const PRINCIPLES: Principle[] = ['Disciplined scoping', 'Human oversight', 'Security', 'Measurable acceptance criteria'];
-
 export type ApproachStage = {
   index: string;
   name: string;
   body: string;
   artifact: string;
-  principle: Principle;
-  /** How the principle shows up in this stage. */
-  principleNote: string;
 };
 
 export const APPROACH_STAGES: ApproachStage[] = [
@@ -331,47 +316,35 @@ export const APPROACH_STAGES: ApproachStage[] = [
     name: 'Discover',
     body: 'Understand the organization, its operational environment, objectives and existing constraints.',
     artifact: 'Operating context',
-    principle: 'Disciplined scoping',
-    principleNote: 'Scope is bounded to the problems worth solving first.',
   },
   {
     index: '02',
     name: 'Architect',
     body: 'Decompose business requirements and design an appropriate solution.',
     artifact: 'Solution architecture',
-    principle: 'Human oversight',
-    principleNote: 'Approval boundaries and escalation paths are designed in, not added later.',
   },
   {
     index: '03',
     name: 'Validate',
     body: 'Evaluate technical feasibility and test critical assumptions.',
     artifact: 'Validated assumptions',
-    principle: 'Measurable acceptance criteria',
-    principleNote: 'Critical assumptions are tested against criteria agreed in advance.',
   },
   {
     index: '04',
     name: 'Engineer',
     body: 'Develop the application, intelligence layer and required integrations.',
     artifact: 'Working system',
-    principle: 'Security',
-    principleNote: 'Access controls, data handling and audit logging are built into every integration.',
   },
   {
     index: '05',
     name: 'Implement',
     body: 'Test, deploy, document and introduce the system into existing operations.',
     artifact: 'Deployed & documented',
-    principle: 'Measurable acceptance criteria',
-    principleNote: 'Release follows acceptance testing against the agreed criteria.',
   },
   {
     index: '06',
     name: 'Evolve',
     body: 'Evaluate performance, maintain infrastructure and improve capabilities as requirements change.',
     artifact: 'Improvement roadmap',
-    principle: 'Human oversight',
-    principleNote: 'Changes are reviewed and approved by accountable owners before release.',
   },
 ];

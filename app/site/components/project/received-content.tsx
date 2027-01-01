@@ -14,11 +14,11 @@ export async function ReceivedContent() {
       <h1 className="da-display mt-5 text-[1.9rem] leading-[1.1] font-semibold text-balance text-white sm:text-4xl">
         Application received
       </h1>
-      <p className="mx-auto mt-4 max-w-lg text-[15px] leading-relaxed text-white/65">
+      <p className="mx-auto mt-4 max-w-lg text-[15px] leading-relaxed text-[#b9b3d2]">
         Thank you for sharing your project. We review every application personally and will reply by email with the most
         appropriate next step.
       </p>
-      <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-white/50">
+      <p className="mx-auto mt-3 max-w-lg text-[15px] leading-relaxed text-[#b9b3d2]">
         If there is anything you would like to add, write to{' '}
         <a href={`mailto:${CONTACT_EMAIL}`} className="text-[#c3b6fe] underline underline-offset-4">
           {CONTACT_EMAIL}

@@ -1,8 +1,7 @@
 import type { Metadata } from 'next';
 
 import { DiscoveryForm } from '../components/discovery-form';
-import { FormShell } from '../components/form-shell';
-import { Eyebrow } from '../components/primitives';
+import { FormIntro, FormShell } from '../components/form-shell';
 
 export const metadata: Metadata = {
   title: { absolute: 'Help Us Understand Your Sales Operation | Divine Acquisition™' },
@@ -18,14 +17,10 @@ export default async function DiscoveryPage({ searchParams }: Props) {
   return (
     <FormShell>
       <div className="mx-auto max-w-3xl">
-        <Eyebrow>Pre-discovery questionnaire</Eyebrow>
-        <h1 className="da-display da-gradient-text mt-5 text-[2.2rem] leading-[1.05] font-semibold text-balance sm:text-5xl">
-          Help Us Understand Your Sales Operation
-        </h1>
-        <div className="mt-6 space-y-3 text-[15px] leading-relaxed text-[#aaa4c4] sm:text-base">
-          <p className="text-white/85">The more context we have about your current sales process, the more productive our conversation can be.</p>
+        <FormIntro label="Pre-discovery questionnaire" headline="Help Us Understand Your Sales Operation">
+          <p>The more context we have about your current sales process, the more productive our conversation can be.</p>
           <p>You don’t need perfect numbers. Share what you know, and indicate when a figure is an estimate.</p>
-        </div>
+        </FormIntro>
         <div className="mt-10">
           <DiscoveryForm inquiryId={ref} />
         </div>

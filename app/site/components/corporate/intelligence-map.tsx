@@ -5,7 +5,7 @@ import { BookOpen, BrainCircuit, CheckCircle2, Database, GitBranch, Server, User
 
 import { cn } from '@/lib/utils';
 
-import { Frame, MonoLabel, PlayPause, StateChip, StateDot, controlButton, useInView, useStepper, type ChipState } from './parts';
+import { Frame, PanelLabel, PlayPause, StateChip, StateDot, controlButton, useInView, useStepper, type ChipState } from './parts';
 
 /*
  * Hero visualization: information flows from business inputs, through
@@ -101,7 +101,9 @@ function useBeams(ref: RefObject<HTMLDivElement | null>) {
     const y1 = outcomes.bottom - box.top;
     const x2 = context.left + context.width / 2 - box.left;
     const y2 = context.bottom - box.top;
-    const floor = Math.max(y1, y2, hub.bottom - box.top) + 30;
+    // The curve's midpoint, and the label under it, has to clear the core panel.
+    const clear = hub.bottom - box.top + 18;
+    const floor = Math.max(y1 + 30, y2 + 30, (clear - 0.125 * (y1 + y2)) / 0.75);
     const feedback = {
       d: `M ${x1} ${y1} C ${x1} ${floor}, ${x2} ${floor}, ${x2} ${y2}`,
       x: (x1 + x2) / 2,
@@ -148,7 +150,7 @@ function Node({ node, active, align = 'start' }: { node: MapNode; active: boolea
       </span>
       <span className="min-w-0 flex-1">
         <span className="block truncate text-[13px] font-medium text-white">{node.label}</span>
-        <span className="block truncate text-[11px] text-white/45">{node.detail}</span>
+        <span className="block truncate text-xs text-white/60">{node.detail}</span>
       </span>
       {active ? <span className="sr-only">(active in the current step)</span> : null}
     </div>
@@ -160,7 +162,7 @@ function Rail({ lit, label }: { lit: boolean; label: string }) {
   return (
     <div aria-hidden className="flex flex-col items-center py-1 lg:hidden">
       <span className={cn('h-5 w-px transition-colors duration-500', lit ? 'bg-[#9a88fc]' : 'bg-[#9a88fc]/25')} />
-      <span className="da-mono rounded-full border border-[#9a88fc]/20 bg-[#13111b] px-2 py-0.5 text-[9.5px] tracking-[0.14em] text-white/45 uppercase">
+      <span className="rounded-full border border-[#9a88fc]/20 bg-[#13111b] px-2 py-0.5 text-xs text-white/60">
         {label}
       </span>
       <span className={cn('h-5 w-px transition-colors duration-500', lit ? 'bg-[#9a88fc]' : 'bg-[#9a88fc]/25')} />
@@ -250,15 +252,15 @@ export function IntelligenceMap({ className }: { className?: string }) {
                     strokeDasharray="4 5"
                     className="transition-[stroke] duration-500"
                   />
-                  <text x={feedback.x} y={feedback.y + 14} textAnchor="middle" className="da-mono" fill="rgba(255,255,255,0.45)" fontSize="10" letterSpacing="1.6">
-                    FEEDBACK → BUSINESS CONTEXT
+                  <text x={feedback.x} y={feedback.y + 14} textAnchor="middle" fill="rgba(255,255,255,0.6)" fontSize="12">
+                    Feedback returns to business context
                   </text>
                 </g>
               ) : null}
             </svg>
 
             <div className="relative min-w-0">
-              <MonoLabel className="mb-3 lg:text-right">Inputs</MonoLabel>
+              <PanelLabel className="mb-3 lg:text-right">Inputs</PanelLabel>
               <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-1">
                 {INPUTS.map((node) => (
                   <Node key={node.key} node={node} active={on(node.key)} align="end" />
@@ -272,7 +274,7 @@ export function IntelligenceMap({ className }: { className?: string }) {
               data-map="core"
               className="relative min-w-0 rounded-2xl border border-[#9a88fc]/30 bg-[#0d0c14] p-3 shadow-[0_0_80px_-24px_rgba(90,35,252,0.85)] sm:p-4"
             >
-              <MonoLabel className="mb-3 text-center">Core</MonoLabel>
+              <PanelLabel className="mb-3 text-center">Core</PanelLabel>
               <Node node={CORE[0]} active={on('reasoning')} />
               <div aria-hidden className="flex justify-center">
                 <span className={cn('h-4 w-px transition-colors duration-500', on('orchestration') ? 'bg-[#9a88fc]' : 'bg-[#9a88fc]/25')} />
@@ -281,8 +283,8 @@ export function IntelligenceMap({ className }: { className?: string }) {
 
               <div className="mt-3 rounded-xl border border-[#9a88fc]/15 bg-[#120f1b] p-3">
                 <div className="flex items-center justify-between gap-2">
-                  <MonoLabel>Execution trace</MonoLabel>
-                  <span className="da-mono text-[10px] text-white/35 tabular-nums">
+                  <PanelLabel>Execution trace</PanelLabel>
+                  <span className="text-xs text-white/60 tabular-nums">
                     {String(stepper.index + 1).padStart(2, '0')}/{String(EVENTS.length).padStart(2, '0')}
                   </span>
                 </div>
@@ -298,7 +300,7 @@ export function IntelligenceMap({ className }: { className?: string }) {
                           index === stepper.index && 'bg-[#5a23fc]/[0.12]',
                         )}
                       >
-                        <span className={cn('min-w-0 text-[11.5px] leading-snug', state === 'queued' ? 'text-white/35' : 'text-white/80')}>{item.text}</span>
+                        <span className={cn('min-w-0 text-xs leading-snug', state === 'queued' ? 'text-white/60' : 'text-white/80')}>{item.text}</span>
                         <StateChip state={state} className="hidden sm:inline-flex lg:hidden xl:inline-flex" />
                         <StateDot state={state} className="hidden lg:inline-block xl:hidden" />
                         <span className="sr-only">, {state}</span>
@@ -312,7 +314,7 @@ export function IntelligenceMap({ className }: { className?: string }) {
             <Rail lit={on('tools')} label="Into operations" />
 
             <div className="relative min-w-0">
-              <MonoLabel className="mb-3">Execution</MonoLabel>
+              <PanelLabel className="mb-3">Execution</PanelLabel>
               <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-1">
                 <Node node={OUTPUTS[0]} active={on('tools')} />
                 <div aria-hidden className="hidden justify-center lg:flex">
@@ -320,7 +322,7 @@ export function IntelligenceMap({ className }: { className?: string }) {
                 </div>
                 <Node node={OUTPUTS[1]} active={on('outcomes')} />
               </div>
-              <p className="da-mono mt-4 flex items-center gap-2 text-[10px] tracking-[0.14em] text-white/40 uppercase lg:hidden">
+              <p className="mt-4 flex items-center gap-2 text-xs text-white/60 lg:hidden">
                 <span aria-hidden className="h-px w-5 border-t border-dashed border-[#9a88fc]/50" /> Feedback returns to business context
               </p>
             </div>

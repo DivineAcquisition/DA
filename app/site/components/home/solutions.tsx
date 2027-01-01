@@ -3,8 +3,9 @@ import { CalendarClock, FileSearch, FileSignature, ListChecks, MessageSquareText
 
 import { HOME_ART, SOLUTIONS, type Solution } from '@/lib/site/home';
 
+import { PageHeading } from '../page-parts';
 import { shell } from '../primitives';
-import { HomeHeading, HomeSection } from './parts';
+import { HomeSection } from './parts';
 
 const ICONS: Record<Solution['id'], [LucideIcon, LucideIcon, LucideIcon]> = {
   acquisition: [MessageSquareText, FileSearch, CalendarClock],
@@ -62,9 +63,9 @@ export function SolutionsSection() {
         </figure>
       </div>
       <HomeSection id="solutions" labelledBy="solutions-title" className="pt-12 sm:pt-16">
-        <HomeHeading id="solutions-title" className="mx-auto text-center">
+        <PageHeading id="solutions-title" className="mx-auto text-center">
           {SOLUTIONS.headline}
-        </HomeHeading>
+        </PageHeading>
         <div className="mt-10 grid gap-5 sm:mt-14 lg:grid-cols-2 lg:grid-rows-[auto_auto_auto_auto] lg:gap-y-0">
           {SOLUTIONS.items.map((solution) => (
             <SolutionCard key={solution.id} solution={solution} />

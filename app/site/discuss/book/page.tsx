@@ -33,7 +33,7 @@ export default function DiscussBookPage() {
           Application received
         </p>
         <h1 className="da-display da-gradient-text mt-6 text-[2.1rem] leading-[1.05] font-semibold text-balance sm:text-5xl">
-          Choose a time to discuss your project
+          Choose a time for your discovery call
         </h1>
         <p className="mx-auto mt-5 max-w-2xl text-[15px] leading-relaxed text-[#aaa4c4] sm:text-base">
           A 30-minute conversation to understand your organization, the opportunity, and whether a custom implementation
@@ -47,7 +47,7 @@ export default function DiscussBookPage() {
         <Script src={ACQ_CALENDAR_EMBED_SCRIPT} strategy="afterInteractive" />
       </div>
 
-      <p className="mx-auto mt-8 max-w-2xl text-center text-sm leading-relaxed text-white/45">
+      <p className="mx-auto mt-8 max-w-2xl text-center text-sm leading-relaxed text-[#b9b3d2]">
         If the calendar doesn’t load, write to{' '}
         <a href={`mailto:${CONTACT_EMAIL}`} className="text-[#c3b6fe] underline underline-offset-4">
           {CONTACT_EMAIL}

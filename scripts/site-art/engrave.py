@@ -8,7 +8,7 @@ photo into the page: it reads the marble's light and form, grows evenly spaced
 lines that follow that form, and cuts each line wider where the stone is lit.
 
     pip install numpy opencv-python-headless pillow
-    python3 scripts/site-art/engrave.py janus|veil [out_dir]
+    python3 scripts/site-art/engrave.py janus|veil|measure|teacher [out_dir]
 """
 import os, sys, urllib.request
 import cv2
@@ -306,8 +306,52 @@ def veil(out):
     save(rgb[60:1640, 130:], a[60:1640, 130:], os.path.join(out, "the-veil.webp"), 1120)
 
 
+def on_ground(lines, tone, mask, fade):
+    rgb, a = compose(lines * fade, tone, mask)
+    return rgb, a * fade
+
+
+def lay(band, ba, rgb, a, drop=22, soft=14, depth=0.7):
+    """Lay a band over the plate with the shadow it throws."""
+    shade = 1 - depth * np.clip(blur(np.roll(ba, drop, 0), soft) - ba, 0, 1)
+    return over(band, ba, GROUND + (rgb - GROUND) * shade[..., None], a)
+
+
+def measure(out):
+    """The Measure: a profile with the arc that sets its proportion drawn first."""
+    W, H = 2000, 1800
+    lines, tone, mask = [paste(a, W, H, 150, 110) for a in plate("250675/3.jpg", 1660, (0, .13, .9, .95), (0, .02, .98, 1), seed=7)]
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    fade = 1 - smooth(yy + 0.10 * np.abs(xx - 900), 1240, 1660)
+    rgb, a = on_ground(lines, tone, mask, fade)
+    cx, cy, r = 830, 770, 760
+    t = np.radians(np.linspace(-172, 78, 15))
+    arc = np.stack([cx + r * np.cos(t), cy + r * np.sin(t)], 1)
+    band, ba, _ = ribbon((H, W), arc, [4, 40, 62, 78, 84, 84, 78, 70, 56], rag=0.2, seed=11, fray=300)
+    # The arc passes behind the head, so the face stays whole.
+    ba = ba * (1 - np.clip(blur(mask * fade, 2) * 1.5 - 0.25, 0, 1))
+    rgb, a = over(rgb, a, band, ba)
+    save(rgb[:1690, 30:1660], a[:1690, 30:1660], os.path.join(out, "the-measure.webp"), 1120)
+
+
+def teacher(out):
+    """The Teacher: Antoninus Pius, from whom Marcus Aurelius learned, wearing a violet fillet."""
+    W, H = 1700, 1900
+    lines, tone, mask = [paste(a, W, H, 60, 40) for a in plate("253386/4.jpg", 1900, (.1, .07, .96, .875), (.03, .02, .98, .99), .985, seed=8)]
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    fade = 1 - smooth(yy + 0.16 * np.abs(xx - 700), 1400, 1780)
+    rgb, a = on_ground(lines, tone, mask, fade)
+    pts = [(60, 690), (180, 520), (400, 412), (700, 385), (960, 430), (1160, 525), (1330, 680), (1440, 850)]
+    band, ba, _ = ribbon((H, W), pts, [90, 100, 108, 110, 108, 98, 88], relief=blur(tone, 2), rag=0.10, seed=12)
+    ba = ba * np.clip(blur(mask, 9) * 2 - 1, 0, 1)
+    rgb, a = lay(band, ba, rgb, a, 18, 11)
+    save(rgb[20:1760, 30:], a[20:1760, 30:], os.path.join(out, "the-teacher.webp"), 1040)
+
+
+PLATES = {"janus": janus, "veil": veil, "measure": measure, "teacher": teacher}
+
 if __name__ == "__main__":
     which = sys.argv[1]
     target = sys.argv[2] if len(sys.argv) > 2 else "public/site/art"
     os.makedirs(target, exist_ok=True)
-    {"janus": janus, "veil": veil}[which](target)
+    PLATES[which](target)

@@ -97,8 +97,8 @@ function StepIndicator({ step }: { step: 0 | 1 }) {
         <li key={item.index} className="flex items-center gap-3" aria-current={index === step ? 'step' : undefined}>
           <span
             className={cn(
-              'da-mono flex items-center gap-2 text-[11px] tracking-[0.18em] uppercase',
-              index === step ? 'text-white' : index < step ? 'text-[#c3b6fe]/70' : 'text-white/35',
+              'flex items-center gap-2 text-[15px] font-medium',
+              index === step ? 'text-white' : index < step ? 'text-[#c3b6fe]' : 'text-white/60',
             )}
           >
             <span className={cn(index === step ? 'text-[#9a88fc]' : '')}>{item.index}</span>
@@ -273,7 +273,7 @@ export function ProjectApplicationForm() {
     >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <StepIndicator step={step} />
-        <p className="text-xs text-white/40">Step {step + 1} of 2</p>
+        <p className="text-xs text-white/65">Step {step + 1} of 2</p>
       </div>
 
       {step === 0 ? (
@@ -417,7 +417,7 @@ export function ProjectApplicationForm() {
               Back
             </button>
           ) : (
-            <p className="text-xs leading-relaxed text-white/40">Two short steps. No phone number needed.</p>
+            <p className="text-xs leading-relaxed text-white/65">Two short steps. No phone number needed.</p>
           )}
           {step === 0 ? (
             <button
@@ -433,7 +433,7 @@ export function ProjectApplicationForm() {
             </SubmitButton>
           )}
         </div>
-        <p className="text-xs leading-relaxed text-white/40">
+        <p className="text-xs leading-relaxed text-white/65">
           We use what you share only to review and respond to your application. See our{' '}
           <a href={PRIVACY_URL} target="_blank" rel="noopener noreferrer" className="text-[#c3b6fe] underline underline-offset-4">
             Privacy Policy

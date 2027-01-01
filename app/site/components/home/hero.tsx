@@ -1,4 +1,5 @@
-import { HOME_CTA, HOME_INTRO, HOME_VIDEO } from '@/lib/site/home';
+import { SITE_CTA } from '@/lib/site/chrome';
+import { HOME_INTRO, HOME_VIDEO } from '@/lib/site/home';
 import { LANDING_VIDEO } from '@/lib/acq/landing-content';
 
 import { ButtonLink, shell } from '../primitives';
@@ -25,14 +26,14 @@ export function HomeIntro() {
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-pretty text-[#b9b3d2] sm:mt-6 sm:text-xl">{HOME_INTRO.lead}</p>
           <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:mt-8 sm:flex-row">
-            <ButtonLink href={HOME_CTA.href} cta="discuss" placement="hero" className="w-full sm:w-auto">
-              {HOME_CTA.label}
+            <ButtonLink href={SITE_CTA.href} cta="discuss" placement="hero" className="w-full sm:w-auto">
+              {SITE_CTA.label}
             </ButtonLink>
             <ButtonLink href={HOME_INTRO.secondary.href} variant="ghost" cta="how_it_works" placement="hero" className="w-full sm:w-auto">
               {HOME_INTRO.secondary.label}
             </ButtonLink>
           </div>
-          <p className="mt-4 text-sm text-pretty text-[#aaa4c4]">{HOME_CTA.note}</p>
+          <p className="mt-4 text-sm text-pretty text-[#aaa4c4]">{SITE_CTA.note}</p>
         </div>
         {HOME_VIDEO.enabled ? (
           <div className="mx-auto mt-14 max-w-4xl">

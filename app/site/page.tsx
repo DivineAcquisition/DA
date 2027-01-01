@@ -1,39 +1,20 @@
 import type { Metadata } from 'next';
 
+import { pageMetadata } from '@/lib/site/chrome';
 import { CONTACT_EMAIL, FOUNDER, SITE, SOCIALS } from '@/lib/site/content';
 import { HOME_INTRO, HOME_META, INDUSTRY_SECTION, KICKOFF } from '@/lib/site/home';
 
-import { FounderAndFaq, Invitation, ProcessSection } from './components/home/closing';
+import { FounderAndFaq, ProcessSection } from './components/home/closing';
 import { HomeIntro } from './components/home/hero';
-import { HomeFooter } from './components/home/home-footer';
-import { HomeNav } from './components/home/home-nav';
 import { IndustryPicker } from './components/home/industries';
 import { KickoffDemo, KickoffText } from './components/home/kickoff-demo';
-import { HomeHeading, HomeSection } from './components/home/parts';
+import { HomeSection } from './components/home/parts';
 import { SolutionsSection } from './components/home/solutions';
+import { Invitation, PageHeading } from './components/page-parts';
+import { SiteFooter } from './components/site-footer';
+import { SiteNav } from './components/site-nav';
 
-const ogImage = { url: HOME_META.ogImage, width: 1200, height: 630, alt: `Divine Acquisition™: ${HOME_INTRO.headline}` };
-
-/** The layout supplies the canonical address, icons and site name for every page; this replaces only what describes the homepage. */
-export const metadata: Metadata = {
-  title: { absolute: HOME_META.title },
-  description: HOME_META.description,
-  openGraph: {
-    type: 'website',
-    url: `${SITE.origin}/`,
-    siteName: SITE.legalName,
-    title: HOME_META.title,
-    description: HOME_META.description,
-    images: [ogImage],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: HOME_META.title,
-    description: HOME_META.description,
-    creator: '@maliksannie',
-    images: [ogImage.url],
-  },
-};
+export const metadata: Metadata = pageMetadata({ title: HOME_META.title, description: HOME_META.description, path: '/' });
 
 function StructuredData() {
   const data = {
@@ -83,19 +64,19 @@ export default function SiteHome() {
   return (
     <>
       <StructuredData />
-      <HomeNav />
+      <SiteNav home />
       <main id="top">
         <HomeIntro />
         <SolutionsSection />
         <HomeSection id="industries" labelledBy="industries-title" className="border-t border-[#9a88fc]/10">
-          <HomeHeading id="industries-title">{INDUSTRY_SECTION.headline}</HomeHeading>
+          <PageHeading id="industries-title">{INDUSTRY_SECTION.headline}</PageHeading>
           <div className="mt-10 sm:mt-12">
             <IndustryPicker />
           </div>
           <p className="mt-7 text-base text-[#b9b3d2] sm:text-lg">{INDUSTRY_SECTION.close}</p>
         </HomeSection>
         <HomeSection id="how-it-works" labelledBy="how-it-works-title" className="border-t border-[#9a88fc]/10">
-          <HomeHeading id="how-it-works-title">{KICKOFF.headline}</HomeHeading>
+          <PageHeading id="how-it-works-title">{KICKOFF.headline}</PageHeading>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-pretty text-[#b9b3d2] sm:text-lg">{KICKOFF.lead}</p>
           <div className="mt-10 sm:mt-12">
             <KickoffDemo />
@@ -106,7 +87,7 @@ export default function SiteHome() {
         <FounderAndFaq />
         <Invitation />
       </main>
-      <HomeFooter />
+      <SiteFooter id="insights" />
     </>
   );
 }

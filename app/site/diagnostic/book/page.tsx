@@ -7,7 +7,6 @@ import { CONTACT_EMAIL, DIAGNOSTIC_PATH, DISCOVERY_PATH } from '@/lib/site/conte
 import { diagnosticCalendarUrl } from '@/lib/site/inquiry';
 
 import { FormShell } from '../../components/form-shell';
-import { Eyebrow } from '../../components/primitives';
 
 export const dynamic = 'force-dynamic';
 
@@ -32,7 +31,7 @@ export default async function BookDiagnosticPage({ searchParams }: Props) {
             <CheckCircle2 className="size-4" aria-hidden /> Your request has been received.
           </p>
         ) : (
-          <Eyebrow className="justify-center">Sales Operations Diagnostic</Eyebrow>
+          <p className="text-base text-[#c3b6fe]">Sales Operations Diagnostic</p>
         )}
         <h1 className="da-display da-gradient-text mt-6 text-[2.2rem] leading-[1.05] font-semibold text-balance sm:text-5xl">
           Choose a Time for Your Diagnostic
@@ -76,7 +75,7 @@ export default async function BookDiagnosticPage({ searchParams }: Props) {
 
       <div className="da-panel mx-auto mt-10 flex max-w-4xl flex-col gap-4 rounded-2xl p-6 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="da-mono text-[10px] tracking-[0.18em] text-[#b59aff] uppercase">After you book</p>
+          <p className="text-base font-medium text-white">After you book</p>
           <p className="mt-2 text-[15px] leading-relaxed text-white/80">
             Help us prepare by sharing how your sales process works today. Estimates are fine.
           </p>

@@ -21,18 +21,24 @@ and business value creation.
 | `/ai-engineering` | 308 to `/capabilities` (the acq campaign keeps its own page) | — |
 | `/sales-operations`, `/diagnostic`, `/ai-engineer`, `/biv/*`, `/discovery` | earlier pages and funnels, kept for existing links | no |
 
-Homepage copy and data live in `lib/site/home.ts`, used by no other page; the
-homepage also has its own header and footer. Its one call to action is
-"Request a Discovery Call", because `/discuss` is an application and offers a
-calendar only afterwards. `HOME_VIDEO.enabled` turns the founder video in the
-hero on. Hash links from the previous homepage are mapped in `OLD_ANCHORS`.
-The Intelligence Lab simulations and the intelligence map are on
-`/capabilities#lab`. `ChallengeDemo` and its `CHALLENGE` copy are kept but no
-page renders them.
+Every page shares one header, footer, call to action and closing invitation:
+`lib/site/chrome.ts` holds their copy and links, `site-nav.tsx`,
+`site-footer.tsx` and `page-parts.tsx` in `app/site/components` draw them.
+`page-parts.tsx` is also the page kit (intro, section, heading, numbered rows,
+plate), so a new page starts from `SitePage`. Keep the header at four links:
+other pages are reached from the footer or from the page they belong to. The
+call to action is "Request a Discovery Call", because `/discuss` is an
+application and offers a calendar only afterwards. Form pages use `FormShell`,
+`FormIntro` and `FormSteps` instead.
 
-Copy for the other pages lives in `lib/site/corporate.ts`; visual and demonstration data in
-`app/site/components/corporate/data.ts`; artwork in `lib/site/imagery.ts`
-(sources and licences: `docs/site-image-manifest.md`).
+Homepage copy and data live in `lib/site/home.ts`. `HOME_VIDEO.enabled` turns
+the founder video in the hero on. Hash links from the previous homepage are
+mapped in `OLD_ANCHORS`. Copy for the other pages lives in
+`lib/site/corporate.ts` and, for the founder's letter, `lib/site/content.ts`;
+visual and demonstration data in `app/site/components/corporate/data.ts`. The
+Intelligence Lab is at `/capabilities#lab`, with the system layers and the
+intelligence map in the two rows under it. `/applications#<function>` opens on
+that function. Artwork: `docs/site-image-manifest.md`.
 
 Rules the copy follows: no prices, ranges, payment terms or financial
 qualification questions; no clients, testimonials, results or partnerships;
@@ -67,7 +73,7 @@ design. Without (2) the insights page shows its empty state.
 
 ## Publishing an insight
 
-Insights are read at request time, so no rebuild is needed. The homepage links
+Insights are read at request time, so no rebuild is needed. The site links
 to `/insights` from its footer and does not list pieces:
 
 ```sql

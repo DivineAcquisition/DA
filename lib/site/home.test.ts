@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
+import * as chrome from './chrome';
 import * as home from './home';
 
 /** Every visitor-facing string in the module, flattened. */
@@ -29,7 +30,7 @@ describe('homepage content', () => {
   });
 
   it('asks to request a call, because the destination is an application', () => {
-    expect(home.HOME_CTA.href).toBe('/discuss');
-    expect(strings(home).filter((text) => /schedule a discovery call/i.test(text))).toEqual([]);
+    expect(chrome.SITE_CTA.href).toBe('/discuss');
+    expect([...strings(home), ...strings(chrome)].filter((text) => /schedule a discovery call/i.test(text))).toEqual([]);
   });
 });

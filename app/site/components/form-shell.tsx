@@ -13,7 +13,37 @@ export async function homeHref(): Promise<string> {
   return surface === '/site' ? '/' : '/site';
 }
 
-/** Frame for the diagnostic and discovery pages: logo, way home, and the hero's glow. */
+/** The heading of a form page: an optional line of context, the h1 and a short introduction. */
+export function FormIntro({ label, headline, center = false, children }: { label?: string; headline: ReactNode; center?: boolean; children?: ReactNode }) {
+  return (
+    <div className={center ? 'text-center' : undefined}>
+      {label ? <p className="mb-3 text-base text-[#c3b6fe]">{label}</p> : null}
+      <h1 className="da-display da-gradient-text pb-1 text-[2.2rem] leading-[1.05] font-semibold text-balance sm:text-5xl">{headline}</h1>
+      {children ? <div className={`mt-5 max-w-2xl space-y-3 text-base leading-relaxed text-pretty text-[#b9b3d2] sm:text-lg ${center ? 'mx-auto' : ''}`}>{children}</div> : null}
+    </div>
+  );
+}
+
+/** What happens next, as ruled rows with the same numerals as the rest of the site. */
+export function FormSteps({ steps }: { steps: ReadonlyArray<{ title: string; body: string }> }) {
+  return (
+    <ol className="mt-8 max-w-xl" aria-label="What happens next">
+      {steps.map((step, index) => (
+        <li key={step.title} className="grid grid-cols-[2rem_minmax(0,1fr)] gap-x-3 border-t border-[#9a88fc]/20 py-4">
+          <span aria-hidden className="da-serif text-2xl leading-none text-[#9a88fc] italic">
+            {['I', 'II', 'III', 'IV'][index]}
+          </span>
+          <span>
+            <span className="block text-base font-medium text-white">{step.title}</span>
+            <span className="mt-1 block text-[15px] leading-snug text-[#b9b3d2]">{step.body}</span>
+          </span>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+/** Frame for every form page: logo, way home, and the hero's glow. */
 export async function FormShell({ children }: { children: ReactNode }) {
   const home = await homeHref();
   return (
@@ -28,7 +58,7 @@ export async function FormShell({ children }: { children: ReactNode }) {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/site/brand/da-wordmark.png" alt="Divine Acquisition" width={900} height={138} className="h-6 w-auto" />
           </a>
-          <a href={home} className="inline-flex items-center gap-1.5 text-sm text-white/60 transition-colors hover:text-white">
+          <a href={home} className="inline-flex items-center gap-1.5 min-h-11 rounded text-[15px] text-white/75! outline-none transition-colors hover:text-white! focus-visible:ring-2 focus-visible:ring-[#9a88fc]">
             <ArrowLeft className="size-4" aria-hidden />
             Back to site
           </a>

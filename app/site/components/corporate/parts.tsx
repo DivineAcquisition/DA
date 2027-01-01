@@ -27,17 +27,17 @@ import { usePrefersReducedMotion } from '../motion';
  * in this folder runs on synthetic data and says so.
  */
 
-export const SIM_LABEL = 'Illustrative simulation · synthetic data';
+export const SIM_LABEL = 'Sample data';
 
 export const focusRing =
   'outline-none focus-visible:ring-2 focus-visible:ring-[#9a88fc] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0e0c15]';
 
-/** Geist Mono badge that marks every demonstration as synthetic. */
+/** Badge that marks every demonstration as synthetic. */
 export function SimBadge({ className }: { className?: string }) {
   return (
     <span
       className={cn(
-        'da-mono inline-flex items-center gap-1.5 rounded-full border border-[#9a88fc]/25 bg-[#1c1828] px-2.5 py-1 text-[10px] leading-tight tracking-[0.06em] text-[#c3b6fe] uppercase sm:tracking-[0.12em]',
+        'inline-flex items-center gap-1.5 rounded-full border border-[#9a88fc]/25 bg-[#1c1828] px-2.5 py-1 text-xs leading-tight text-[#c3b6fe]',
         className,
       )}
     >
@@ -47,13 +47,13 @@ export function SimBadge({ className }: { className?: string }) {
   );
 }
 
-/** Mono label for small technical headings inside panels. */
-export function MonoLabel({ children, className }: { children: ReactNode; className?: string }) {
-  return <p className={cn('da-mono text-[10px] tracking-[0.16em] text-white/45 uppercase', className)}>{children}</p>;
+/** Label for small technical headings inside panels. */
+export function PanelLabel({ children, className }: { children: ReactNode; className?: string }) {
+  return <p className={cn('text-xs text-white/60', className)}>{children}</p>;
 }
 
 /**
- * The shared window frame: three dots, a title, the synthetic-data badge and
+ * The shared window frame: a title, the synthetic-data badge and
  * an optional control (a pause button, a replay button).
  */
 export function Frame({
@@ -77,11 +77,6 @@ export function Frame({
     <Tag aria-label={label} className={cn('da-panel relative flex min-w-0 flex-col overflow-hidden rounded-2xl', className)}>
       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-b border-[#9a88fc]/15 bg-[#120f1b] px-4 py-3">
         <div className="flex min-w-0 items-center gap-3">
-          <span aria-hidden className="flex shrink-0 gap-1.5">
-            <span className="size-2.5 rounded-full bg-white/12" />
-            <span className="size-2.5 rounded-full bg-white/12" />
-            <span className="size-2.5 rounded-full bg-[#9a88fc]/60" />
-          </span>
           <span className="truncate text-[13px] font-medium text-white/85">{title}</span>
         </div>
         <div className="flex min-w-0 flex-wrap items-center gap-2">
@@ -120,7 +115,7 @@ export type ChipState =
   | 'permitted';
 
 const CHIP: Record<ChipState, { label: string; className: string; icon: LucideIcon; spin?: boolean }> = {
-  queued: { label: 'Queued', className: 'border-white/12 bg-white/[0.04] text-white/50', icon: CircleDashed },
+  queued: { label: 'Queued', className: 'border-white/12 bg-white/[0.04] text-white/60', icon: CircleDashed },
   running: { label: 'Running', className: 'border-[#9a88fc]/35 bg-[#5a23fc]/15 text-[#d9d0ff]', icon: Loader2, spin: true },
   complete: { label: 'Complete', className: 'border-[#52d6a4]/30 bg-[#52d6a4]/10 text-[#a7f3d0]', icon: Check },
   passed: { label: 'Passed', className: 'border-[#52d6a4]/30 bg-[#52d6a4]/10 text-[#a7f3d0]', icon: Check },
@@ -132,7 +127,7 @@ const CHIP: Record<ChipState, { label: string; className: string; icon: LucideIc
   awaiting: { label: 'Awaiting approval', className: 'border-[#f0b45c]/35 bg-[#f0b45c]/10 text-[#fcd9a4]', icon: UserCheck },
   restricted: { label: 'Restricted', className: 'border-[#f87171]/35 bg-[#f87171]/10 text-[#fecaca]', icon: Lock },
   rejected: { label: 'Rejected', className: 'border-[#f87171]/35 bg-[#f87171]/10 text-[#fecaca]', icon: XCircle },
-  skipped: { label: 'Not run', className: 'border-white/10 bg-transparent text-white/35', icon: Ban },
+  skipped: { label: 'Not run', className: 'border-white/10 bg-transparent text-white/60', icon: Ban },
 };
 
 export function StateChip({
@@ -152,7 +147,7 @@ export function StateChip({
   return (
     <span
       className={cn(
-        'da-mono inline-flex max-w-full shrink-0 items-center gap-1 border px-2 py-0.5 text-[9.5px] leading-[1.4] tracking-[0.08em] uppercase',
+        'inline-flex max-w-full shrink-0 items-center gap-1 border px-2 py-0.5 text-xs leading-[1.4]',
         wrap ? 'items-start rounded-md' : 'rounded-full',
         chip.className,
         className,
@@ -205,13 +200,13 @@ const TONE_MARK: Record<TraceTone, string> = {
 
 export function TraceList({ items, className, empty }: { items: TraceItem[]; className?: string; empty?: string }) {
   if (items.length === 0) {
-    return <p className={cn('da-mono text-[11px] text-white/35', className)}>{empty ?? 'No events yet.'}</p>;
+    return <p className={cn('text-xs text-white/60', className)}>{empty ?? 'No events yet.'}</p>;
   }
   return (
     <ol className={cn('space-y-1.5', className)}>
       {items.map((item) => (
-        <li key={item.id} className="flex min-w-0 items-baseline gap-2.5 text-[12px] leading-snug">
-          {item.at ? <span className="da-mono shrink-0 text-[10.5px] text-white/35 tabular-nums">{item.at}</span> : null}
+        <li key={item.id} className="flex min-w-0 items-baseline gap-2.5 text-[13px] leading-snug">
+          {item.at ? <span className="shrink-0 text-xs text-white/60 tabular-nums">{item.at}</span> : null}
           <span aria-hidden className={cn('relative top-[-1px] size-1.5 shrink-0 rounded-full', TONE_MARK[item.tone])} />
           <span className={cn('min-w-0 break-words', TONE_TEXT[item.tone])}>{item.text}</span>
         </li>
@@ -225,7 +220,7 @@ export function TraceList({ items, className, empty }: { items: TraceItem[]; cla
 /* ------------------------------------------------------------------------ */
 
 export const controlButton = cn(
-  'da-mono inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-[#9a88fc]/25 bg-[#1c1828] px-2.5 text-[10.5px] tracking-[0.1em] text-white/80 uppercase transition-colors hover:border-[#9a88fc]/45 hover:text-white disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-[#9a88fc]/25',
+  'inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-[#9a88fc]/25 bg-[#1c1828] px-2.5 text-xs text-white/80 transition-colors hover:border-[#9a88fc]/45 hover:text-white disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-[#9a88fc]/25',
   focusRing,
 );
 
@@ -260,7 +255,7 @@ export function ConfidenceMeter({ level }: { level: 'high' | 'medium' | 'low' })
           <span key={i} className={cn('h-2.5 w-1 rounded-full', i < filled ? tone : 'bg-white/12')} />
         ))}
       </span>
-      <span className="da-mono text-[9.5px] tracking-[0.08em] text-white/45 uppercase">
+      <span className="text-xs text-white/60">
         <span className="sr-only">Confidence: </span>
         {level}
       </span>

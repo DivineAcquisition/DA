@@ -7,7 +7,7 @@ import { cn } from '@/lib/utils';
 
 import { track } from '../analytics';
 import { LAYERS, type LayerKey } from './data';
-import { MonoLabel, focusRing, onTabKeys } from './parts';
+import { PanelLabel, focusRing, onTabKeys } from './parts';
 
 /*
  * "A model is not a system." The ten layers of an engineered intelligence
@@ -22,7 +22,7 @@ function ModelChip({ bright }: { bright: boolean }) {
   return (
     <span
       className={cn(
-        'da-mono inline-flex shrink-0 items-center gap-1 rounded-md border px-1.5 py-0.5 text-[9.5px] tracking-[0.1em] uppercase transition-[border-color,background-color,box-shadow,color] duration-300',
+        'inline-flex shrink-0 items-center gap-1 rounded-md border px-1.5 py-0.5 text-xs transition-[border-color,background-color,box-shadow,color] duration-300',
         bright
           ? 'border-[#c3b6fe]/70 bg-[#5a23fc]/45 text-white shadow-[0_0_24px_-4px_rgba(90,35,252,0.95)]'
           : 'border-[#9a88fc]/35 bg-[#5a23fc]/15 text-[#d9d0ff]',
@@ -55,9 +55,9 @@ export function ArchitectureExplorer({ className }: { className?: string }) {
   return (
     <div className={cn('min-w-0', className)}>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <MonoLabel className="flex items-center gap-1.5">
-          <Layers className="size-3" aria-hidden /> Reference architecture · illustrative
-        </MonoLabel>
+        <PanelLabel className="flex items-center gap-1.5">
+          <Layers className="size-3" aria-hidden /> Illustrative reference architecture
+        </PanelLabel>
         <div role="group" aria-label="Architecture view" className="flex rounded-lg border border-[#9a88fc]/25 bg-[#0f0d16] p-0.5">
           {(
             [
@@ -71,9 +71,9 @@ export function ArchitectureExplorer({ className }: { className?: string }) {
               aria-pressed={view === option.key}
               onClick={() => setView(option.key)}
               className={cn(
-                'da-mono rounded-md px-2.5 py-1.5 text-[10.5px] tracking-[0.08em] uppercase transition-colors',
+                'rounded-md px-2.5 py-1.5 text-xs transition-colors',
                 focusRing,
-                view === option.key ? 'bg-[#5a23fc]/35 text-white' : 'text-white/50 hover:text-white',
+                view === option.key ? 'bg-[#5a23fc]/35 text-white' : 'text-white/60 hover:text-white',
               )}
             >
               {option.label}
@@ -124,9 +124,9 @@ export function ArchitectureExplorer({ className }: { className?: string }) {
                   >
                     {selected || linked ? <span className={cn('size-1.5 rounded-full', selected ? 'bg-white' : 'bg-[#9a88fc]')} /> : null}
                   </span>
-                  <span className="da-mono w-5 shrink-0 text-[10.5px] text-[#9a88fc]">{String(i + 1).padStart(2, '0')}</span>
-                  <span className={cn('min-w-0 flex-1 truncate text-[13.5px]', selected ? 'font-medium text-white' : modelOnly && !isReasoning ? 'text-white/50' : 'text-white/75')}>
-                    {modelOnly && isReasoning ? <span className="text-white/35">{item.name}</span> : item.name}
+                  <span className="w-5 shrink-0 text-xs text-[#9a88fc]">{String(i + 1).padStart(2, '0')}</span>
+                  <span className={cn('min-w-0 flex-1 truncate text-[15px]', selected ? 'font-medium text-white' : modelOnly && !isReasoning ? 'text-white/60' : 'text-white/75')}>
+                    {modelOnly && isReasoning ? <span className="text-white/60">{item.name}</span> : item.name}
                   </span>
                   {isReasoning ? (
                     <>
@@ -135,7 +135,7 @@ export function ArchitectureExplorer({ className }: { className?: string }) {
                     </>
                   ) : null}
                   {linked ? (
-                    <span className="da-mono hidden shrink-0 text-[9.5px] tracking-[0.1em] text-[#c3b6fe]/70 uppercase sm:inline">Connected</span>
+                    <span className="hidden shrink-0 text-xs text-[#c3b6fe]/70 sm:inline">Connected</span>
                   ) : null}
                 </button>
               );
@@ -155,16 +155,16 @@ export function ArchitectureExplorer({ className }: { className?: string }) {
             <div>
               <div className="flex items-center gap-2">
                 <ModelChip bright />
-                <MonoLabel>On its own</MonoLabel>
+                <PanelLabel>On its own</PanelLabel>
               </div>
               <p className="da-display mt-3 text-xl leading-snug font-semibold text-white sm:text-2xl">A model alone takes text in and returns text out.</p>
-              <p className="mt-2 text-[14px] leading-relaxed text-[#aaa4c4]">
+              <p className="mt-2 text-[15px] leading-relaxed text-[#aaa4c4]">
                 It has no intake, no business context, no persistent state, no permissions, no tools and no evaluation. Without the other
                 nine layers:
               </p>
               <ul className="mt-4 space-y-2">
                 {LAYERS.filter((item) => item.key !== 'reasoning').map((item) => (
-                  <li key={item.key} className="flex min-w-0 gap-2.5 text-[12.5px] leading-snug">
+                  <li key={item.key} className="flex min-w-0 gap-2.5 text-[13px] leading-snug">
                     <AlertTriangle className="mt-0.5 size-3.5 shrink-0 text-[#f0b45c]/80" aria-hidden />
                     <span className="min-w-0 text-white/65">
                       <span className="text-white/85">{item.name}:</span> {item.absent}
@@ -175,22 +175,22 @@ export function ArchitectureExplorer({ className }: { className?: string }) {
             </div>
           ) : (
             <div>
-              <p className="da-mono text-[10.5px] tracking-[0.16em] text-[#c3b6fe]/80 uppercase">
+              <p className="text-xs text-[#c3b6fe]/80">
                 Layer {String(index + 1).padStart(2, '0')} / {LAYERS.length}
               </p>
               <h3 className="da-display mt-1.5 text-2xl font-semibold tracking-tight text-white">{layer.name}</h3>
               <dl className="mt-5 space-y-4">
                 <div>
-                  <dt className="da-mono text-[10px] tracking-[0.16em] text-white/45 uppercase">What it does</dt>
-                  <dd className="mt-1 text-[14px] leading-relaxed text-white/85">{layer.does}</dd>
+                  <dt className="text-xs text-white/60">What it does</dt>
+                  <dd className="mt-1 text-[15px] leading-relaxed text-white/85">{layer.does}</dd>
                 </div>
                 <div>
-                  <dt className="da-mono text-[10px] tracking-[0.16em] text-white/45 uppercase">Why it matters</dt>
-                  <dd className="mt-1 text-[14px] leading-relaxed text-white/75">{layer.matters}</dd>
+                  <dt className="text-xs text-white/60">Why it matters</dt>
+                  <dd className="mt-1 text-[15px] leading-relaxed text-white/75">{layer.matters}</dd>
                 </div>
                 <div>
-                  <dt className="da-mono text-[10px] tracking-[0.16em] text-white/45 uppercase">How it interacts</dt>
-                  <dd className="mt-1 text-[14px] leading-relaxed text-white/75">
+                  <dt className="text-xs text-white/60">How it interacts</dt>
+                  <dd className="mt-1 text-[15px] leading-relaxed text-white/75">
                     {layer.interacts}
                     <span className="mt-2.5 flex flex-wrap gap-1.5">
                       {layer.connects.map((key) => {
@@ -201,7 +201,7 @@ export function ArchitectureExplorer({ className }: { className?: string }) {
                             type="button"
                             onClick={() => goTo(key)}
                             className={cn(
-                              'inline-flex items-center gap-1 rounded-md border border-[#9a88fc]/25 bg-[#1c1828] px-2 py-1 text-[12px] text-white/80 transition-colors hover:border-[#9a88fc]/50 hover:text-white',
+                              'inline-flex items-center gap-1 rounded-md border border-[#9a88fc]/25 bg-[#1c1828] px-2 py-1 text-[13px] text-white/80 transition-colors hover:border-[#9a88fc]/50 hover:text-white',
                               focusRing,
                             )}
                           >
@@ -215,10 +215,10 @@ export function ArchitectureExplorer({ className }: { className?: string }) {
                   </dd>
                 </div>
                 <div className="rounded-xl border border-[#f0b45c]/25 bg-[#f0b45c]/[0.05] p-3.5">
-                  <dt className="da-mono flex items-center gap-1.5 text-[10px] tracking-[0.16em] text-[#fcd9a4] uppercase">
+                  <dt className="flex items-center gap-1.5 text-xs text-[#fcd9a4]">
                     <AlertTriangle className="size-3" aria-hidden /> When it’s absent
                   </dt>
-                  <dd className="mt-1 text-[14px] leading-relaxed text-white/75">{layer.absent}</dd>
+                  <dd className="mt-1 text-[15px] leading-relaxed text-white/75">{layer.absent}</dd>
                 </div>
               </dl>
             </div>
