@@ -9,7 +9,7 @@ and business value creation.
 
 | Path | Source | Indexed |
 |---|---|---|
-| `/` | `app/site/page.tsx` (12 sections) | yes |
+| `/` | `app/site/page.tsx` (6 sections, in `app/site/components/home`) | yes |
 | `/capabilities` | `app/site/capabilities/page.tsx` | yes |
 | `/applications` | `app/site/applications/page.tsx` | yes |
 | `/approach` | `app/site/approach/page.tsx` | yes |
@@ -21,7 +21,16 @@ and business value creation.
 | `/ai-engineering` | 308 to `/capabilities` (the acq campaign keeps its own page) | — |
 | `/sales-operations`, `/diagnostic`, `/ai-engineer`, `/biv/*`, `/discovery` | earlier pages and funnels, kept for existing links | no |
 
-Copy lives in `lib/site/corporate.ts`; visual and demonstration data in
+Homepage copy and data live in `lib/site/home.ts`, used by no other page; the
+homepage also has its own header and footer. Its one call to action is
+"Request a Discovery Call", because `/discuss` is an application and offers a
+calendar only afterwards. `HOME_VIDEO.enabled` turns the founder video in the
+hero on. Hash links from the previous homepage are mapped in `OLD_ANCHORS`.
+The Intelligence Lab simulations and the intelligence map are on
+`/capabilities#lab`. `ChallengeDemo` and its `CHALLENGE` copy are kept but no
+page renders them.
+
+Copy for the other pages lives in `lib/site/corporate.ts`; visual and demonstration data in
 `app/site/components/corporate/data.ts`; artwork in `lib/site/imagery.ts`
 (sources and licences: `docs/site-image-manifest.md`).
 
@@ -58,8 +67,8 @@ design. Without (2) the insights page shows its empty state.
 
 ## Publishing an insight
 
-Insights are read at request time (homepage cached five minutes), so no
-rebuild is needed:
+Insights are read at request time, so no rebuild is needed. The homepage links
+to `/insights` from its footer and does not list pieces:
 
 ```sql
 insert into public.site_insight (slug, title, summary, topic, format, url, reading_minutes, published_at, is_published)

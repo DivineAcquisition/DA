@@ -32,6 +32,17 @@ Already in the repository and reused:
 | `public/site/marcus-aurelius.webp` | Bust of Marcus Aurelius, Glyptothek, Munich (line drawing derived from photograph) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Marcus_Aurelius_Glyptothek_Munich.jpg), photo by Bibi Saint-Pol | Public domain (re-checked 2026-12-11) | Principle I · Devotion |
 | `public/site/malik-sannie.webp` | Founder portrait | Divine Acquisition | Company-owned, approved | Founder |
 
+## Original plates
+
+Drawn for the homepage by `scripts/site-art/engrave.py` and saved in `public/site/art/`. They are new works: the script reads the light and form of a marble from a photograph, grows engraved lines along that form, and paints a violet band over it. Nothing of the photograph itself is shown.
+
+| File | Plate | Drawn after (Met Open Access, CC0) | Used on |
+|---|---|---|---|
+| `two-faces.webp` | **Two Faces.** Janus, one face toward who is arriving (acquisition), one toward the work inside (operations), joined by one band | [Marble bust of a youth](https://www.metmuseum.org/art/collection/search/250675), Roman, ca. 140 CE, and [Marble head of Epikouros](https://www.metmuseum.org/art/collection/search/248475), acc. 11.90, Roman, 2nd century CE | Home, Solutions; share image `public/site/og-home.jpg` |
+| `the-veil.webp` | **The Veil.** A philosopher whose blindfold is slipping from one eye, beside "See what we would build before you commit." | Marble head of Epikouros, as above | Home, Our process |
+
+The photographs came from the Met's public bucket (`gcs-public-data--met`), where every image of both objects is marked `isOasc: true` (checked 2027-01-01). To redraw: `python3 scripts/site-art/engrave.py janus` or `veil`.
+
 ## Treatment
 
 - **Paintings** (Rembrandt, David): colour kept. Slight contrast lift and 8% darkening. Shadows are toned toward deep violet (#28165a at ≤35%). A faint grain is baked in.

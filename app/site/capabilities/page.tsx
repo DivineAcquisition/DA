@@ -7,6 +7,7 @@ import { cn } from '@/lib/utils';
 
 import { ArchitectureExplorer, CapabilityVisual } from '../components/corporate';
 import { CAPABILITIES } from '../components/corporate/data';
+import { LabSection } from '../components/home-sections';
 import { anchorOf, PageIntro } from '../components/page-intro';
 import { ButtonLink, Section, SectionHeading } from '../components/primitives';
 import { SitePage } from '../components/sections';
@@ -66,6 +67,8 @@ export default function CapabilitiesPage() {
           <ArchitectureExplorer />
         </div>
       </Section>
+
+      <LabSection />
     </SitePage>
   );
 }
