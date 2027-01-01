@@ -1,6 +1,7 @@
 import type { ComponentType } from 'react';
 import {
   Activity,
+  BarChart3,
   Building2,
   ClipboardList,
   CreditCard,
@@ -140,6 +141,18 @@ function pipelineDesk(): NavSection {
   };
 }
 
+/** The full-funnel acquisition dashboard. The page itself is owner-only (ACQ_DASHBOARD_EMAILS). */
+function acquisitionDesk(): NavSection {
+  return {
+    id: 'acquisition',
+    heading: 'Acquisition',
+    tone: 'rose',
+    href: '/workspace/acquisition',
+    icon: BarChart3,
+    items: [{ href: '/workspace/acquisition', label: 'Acquisition', icon: BarChart3 }],
+  };
+}
+
 function billingDesk(): NavSection {
   return {
     id: 'billing',
@@ -185,7 +198,7 @@ export function buildNav({
 }): NavSection[] {
   const desks = [seatDesk(), reviewDesk(counts), accountDesk(role)];
   if (role === 'manager') return desks;
-  return [seatDesk(), pipelineDesk(), clientDesk(), reviewDesk(counts), billingDesk(), accountDesk('admin', counts)];
+  return [seatDesk(), acquisitionDesk(), pipelineDesk(), clientDesk(), reviewDesk(counts), billingDesk(), accountDesk('admin', counts)];
 }
 
 export { normalizePath } from './legacyRoutes';
