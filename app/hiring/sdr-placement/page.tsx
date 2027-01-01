@@ -1,11 +1,13 @@
 import type { ComponentType, CSSProperties } from 'react';
 import Link from 'next/link';
 import Script from 'next/script';
+import { BadgeCheck, CheckCircle2, GraduationCap, Mail, Send, Store, UserCheck } from 'lucide-react';
 import { ButtonLink } from '@/app/site/components/primitives';
-import { bodyText, NumberedRows, PageHeading, PageIntro, PageSection, Questions, quietLink } from '@/app/site/components/page-parts';
+import { bodyText, PageHeading, PageIntro, PageSection, quietLink } from '@/app/site/components/page-parts';
+import { cn } from '@/lib/utils';
 import { SDR_MONTHLY_BASE } from '@/lib/careers/legacy';
 import OperatorApplicationForm from '../components/OperatorApplicationForm';
-import { CareersFooter, CareersHeader, CareersShell, Split, StatusBadge } from '../components/careers-ui';
+import { Block, CareersFooter, CareersHeader, CareersShell, GlowFrame, QuestionPanel, StatusBadge, StepCards, surface } from '../components/careers-ui';
 
 /* The SDR Placement program: its own page, form and desk. Pay comes from SDR_MONTHLY_BASE. */
 
@@ -13,24 +15,26 @@ const WISTIA_MEDIA_ID = 'lrplfrikyd';
 
 const BASE = SDR_MONTHLY_BASE.replace('–', ' to ');
 
+const facts = ['Remote', 'Full-time', 'Training provided', 'Paid twice a month'];
+
 const steps = [
-  { name: 'We train you', body: 'You learn the craft before you ever touch a live conversation: how to respond, qualify, and move someone to a booked appointment.' },
-  { name: 'We certify you', body: "You don't get placed until you can prove the standard. Certification is how we know you are ready for a real pipeline." },
-  { name: 'We place you', body: 'You go inside a real business with one job that is yours: nobody who reaches out ever gets ignored.' },
+  { name: 'We train you', icon: <GraduationCap aria-hidden />, body: 'You learn the craft before you ever touch a live conversation: how to respond, qualify, and move someone to a booked appointment.' },
+  { name: 'We certify you', icon: <BadgeCheck aria-hidden />, body: "You don't get placed until you can prove the standard. Certification is how we know you are ready for a real pipeline." },
+  { name: 'We place you', icon: <Store aria-hidden />, body: 'You go inside a real business with one job that is yours: nobody who reaches out ever gets ignored.' },
 ];
 
 const pay = [
   { label: 'Monthly base', value: SDR_MONTHLY_BASE },
-  { label: 'Commission', value: 'On every appointment you book' },
-  { label: 'Payouts', value: 'Twice a month' },
+  { label: 'On every appointment you book', value: 'Commission' },
+  { label: 'Payout schedule', value: '2× / month' },
 ];
 
 const after = [
-  { name: 'Apply', body: 'Send the form on this page.' },
-  { name: 'Read by a person', body: 'Every application is read.' },
-  { name: 'Invite and account', body: 'Your login and your operator file.' },
-  { name: 'Onboarding and Academy', body: 'Training before any live work.' },
-  { name: 'Placed on a client', body: 'Your seat, your shift, your end-of-day report.' },
+  { name: 'Apply', icon: <Send aria-hidden />, body: 'Send the form on this page.' },
+  { name: 'Read by a person', icon: <UserCheck aria-hidden />, body: 'Every application is read.' },
+  { name: 'Invite and account', icon: <Mail aria-hidden />, body: 'Your login and your operator file.' },
+  { name: 'Onboarding and Academy', icon: <GraduationCap aria-hidden />, body: 'Training before any live work.' },
+  { name: 'Placed on a client', icon: <CheckCircle2 aria-hidden />, body: 'Your seat, your shift, your end-of-day report.' },
 ];
 
 const faqs = [
@@ -88,34 +92,42 @@ export default function SdrPlacementPage() {
             </div>
           }
         >
-          <p className="mt-4 text-sm text-[#aaa4c4]">Remote, full-time, training provided, paid twice a month</p>
-          <div className="mx-auto mt-12 max-w-4xl overflow-hidden rounded-2xl border border-[#9a88fc]/25 bg-black shadow-[0_40px_120px_-50px_rgba(90,35,252,0.9)]">
-            <WistiaPlayer media-id={WISTIA_MEDIA_ID} aspect="1.7777777777777777" />
-          </div>
+          <GlowFrame className="mx-auto mt-12 max-w-4xl p-2 sm:p-2.5">
+            <div className="overflow-hidden rounded-xl bg-black">
+              <WistiaPlayer media-id={WISTIA_MEDIA_ID} aspect="1.7777777777777777" />
+            </div>
+          </GlowFrame>
+          <ul className="mt-6 flex flex-wrap items-center justify-center gap-2.5">
+            {facts.map((fact) => (
+              <li key={fact} className="rounded-full border border-[#9a88fc]/25 bg-c-elevated px-4 py-1.5 text-[15px] text-white">
+                {fact}
+              </li>
+            ))}
+          </ul>
         </PageIntro>
 
-        <Split id="how" headline="Trained, certified, then placed. In that order.">
-          <NumberedRows rows={steps} />
-        </Split>
+        <Block id="how" headline="Trained, certified, then placed. In that order.">
+          <StepCards label="How placement works" steps={steps} columns="md:grid-cols-3" />
+        </Block>
 
-        <Split id="pay" headline="A base you can count on, plus upside you control.">
-          <dl>
-            {pay.map((item) => (
-              <div key={item.label} className="grid gap-x-6 gap-y-1 border-t border-[#9a88fc]/20 py-5 last:border-b sm:grid-cols-[9rem_minmax(0,1fr)] sm:items-baseline">
-                <dt className="text-base text-[#c3b6fe]">{item.label}</dt>
-                <dd className="da-display text-xl font-semibold text-white sm:text-2xl">{item.value}</dd>
+        <Block id="pay" headline="A base you can count on, plus upside you control.">
+          <dl className="grid gap-4 md:grid-cols-3">
+            {pay.map((item, index) => (
+              <div key={item.label} className={cn(surface, 'flex flex-col-reverse justify-end p-6', index === 0 && 'border-[#9a88fc]/50 shadow-[0_0_70px_-28px_rgba(126,92,252,0.9)]')}>
+                <dt className="mt-2 text-[15px] text-[#b9b3d2]">{item.label}</dt>
+                <dd className={cn('da-display text-3xl font-semibold', index === 0 ? 'text-[#c3b6fe]' : 'text-white')}>{item.value}</dd>
               </div>
             ))}
           </dl>
-        </Split>
+        </Block>
 
-        <Split id="after" headline="What happens next." lead="A person reads every application, and nothing reaches a client until you are trained and certified.">
-          <NumberedRows rows={after} />
-        </Split>
+        <Block id="after" headline="What happens next." lead="A person reads every application, and nothing reaches a client until you are trained and certified.">
+          <StepCards label="What happens after you apply" steps={after} columns="sm:grid-cols-2 lg:grid-cols-5" />
+        </Block>
 
-        <Split id="faq" headline="Questions about the role.">
-          <Questions items={faqs} />
-        </Split>
+        <Block id="faq" headline="Questions about the role.">
+          <QuestionPanel items={faqs} />
+        </Block>
 
         {/* The application. It lands in the admin's Applicants inbox, the same
             one every Sales Operator posting uses. */}
@@ -127,9 +139,12 @@ export default function SdrPlacementPage() {
               </PageHeading>
               <p className={`${bodyText} mx-auto mt-5 max-w-2xl`}>If that sounds like the standard you want to be held to, start your application.</p>
             </div>
-            <div className="mt-10 rounded-2xl border border-c-line bg-c-card">
+            <GlowFrame className="mt-10">
+              <div className="border-b border-[#9a88fc]/20 px-5 py-5 sm:px-7">
+                <h3 className="text-lg font-medium tracking-tight text-white">Apply for the SDR Placement Role</h3>
+              </div>
               <OperatorApplicationForm roleSlug="sdr-placement" jobTitle="SDR Placement Role" />
-            </div>
+            </GlowFrame>
             <p className="mt-6 text-center">
               <Link href="/hiring#opportunities" className={quietLink}>
                 See all roles

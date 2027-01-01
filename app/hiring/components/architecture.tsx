@@ -1,0 +1,242 @@
+'use client';
+
+import { useId, useRef, useState, type KeyboardEvent } from 'react';
+import { ArrowRight } from 'lucide-react';
+import { cn } from '@/lib/utils';
+import { ARCHITECTURE, type RoleSlug } from '@/lib/careers/architecture';
+
+type RoleChip = { slug: string; title: string };
+
+const ROLE_HUE: Record<RoleSlug, { dot: string; text: string; ring: string; fill: string }> = {
+  'ai-solutions-consultant': { dot: 'bg-[#ece7ff]', text: 'text-[#f3f0ff]', ring: 'border-[#ece7ff]/45', fill: 'bg-[#ece7ff]/10' },
+  'applied-ai-engineer': { dot: 'bg-[#9a88fc]', text: 'text-[#c3b6fe]', ring: 'border-[#9a88fc]/60', fill: 'bg-[#9a88fc]/12' },
+  'full-stack-engineer': { dot: 'bg-[#7446ff]', text: 'text-[#b59aff]', ring: 'border-[#7446ff]/70', fill: 'bg-[#5a23fc]/15' },
+};
+
+const isRoleSlug = (slug: string): slug is RoleSlug => slug in ROLE_HUE;
+
+/**
+ * The organisational architecture: six stages from commercial discovery to
+ * implementation, and which of the three positions leads or supports each.
+ * Choose a stage to read every role's part in it, or a role to see where it
+ * works.
+ */
+export function OrganizationArchitecture({ roles: chips }: { roles: RoleChip[] }) {
+  const roles = chips.filter((role): role is RoleChip & { slug: RoleSlug } => isRoleSlug(role.slug));
+  const [active, setActive] = useState(0);
+  const [focusRole, setFocusRole] = useState<RoleSlug | null>(null);
+  const tabs = useRef<Array<HTMLButtonElement | null>>([]);
+  const base = useId();
+  const stage = ARCHITECTURE[active];
+  const byRole = new Map(roles.map((role) => [role.slug, role]));
+
+  const choose = (index: number, focus = false) => {
+    setActive(index);
+    if (focus) tabs.current[index]?.focus();
+  };
+
+  const onKey = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
+    const last = ARCHITECTURE.length - 1;
+    const next =
+      event.key === 'ArrowRight' || event.key === 'ArrowDown'
+        ? (index + 1) % ARCHITECTURE.length
+        : event.key === 'ArrowLeft' || event.key === 'ArrowUp'
+          ? (index - 1 + ARCHITECTURE.length) % ARCHITECTURE.length
+          : event.key === 'Home'
+            ? 0
+            : event.key === 'End'
+              ? last
+              : null;
+    if (next === null) return;
+    event.preventDefault();
+    choose(next, true);
+  };
+
+  const involves = (index: number, role: RoleSlug | null) => !role || ARCHITECTURE[index].duties.some((duty) => duty.role === role);
+
+  return (
+    <div>
+      {/* Role lens */}
+      <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Show where a position works">
+        <span className="mr-1 text-[15px] text-c-muted">View by role</span>
+        <button
+          type="button"
+          aria-pressed={focusRole === null}
+          onClick={() => setFocusRole(null)}
+          className={cn(
+            'rounded-full border px-3.5 py-2 text-sm font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-[#c3b6fe]',
+            focusRole === null ? 'border-c-tint-line bg-c-tint text-c-ink' : 'border-[#9a88fc]/25 bg-c-card text-c-muted hover:text-c-ink',
+          )}
+        >
+          All three
+        </button>
+        {roles.map((role) => {
+          const on = focusRole === role.slug;
+          const hue = ROLE_HUE[role.slug];
+          return (
+            <button
+              key={role.slug}
+              type="button"
+              aria-pressed={on}
+              onClick={() => {
+                setFocusRole(on ? null : role.slug);
+                if (!on && !involves(active, role.slug)) {
+                  const first = ARCHITECTURE.findIndex((_, index) => involves(index, role.slug));
+                  if (first >= 0) setActive(first);
+                }
+              }}
+              className={cn(
+                'inline-flex items-center gap-2 rounded-full border px-3.5 py-2 text-sm font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-[#c3b6fe]',
+                on ? cn(hue.ring, hue.fill, 'text-c-ink') : 'border-[#9a88fc]/25 bg-c-card text-c-muted hover:text-c-ink',
+              )}
+            >
+              <span aria-hidden className={cn('size-2 rounded-full', hue.dot)} />
+              {role.title}
+            </button>
+          );
+        })}
+      </div>
+
+      {/* The six stages */}
+      <div className="relative mt-8">
+        <svg aria-hidden className="pointer-events-none absolute inset-x-[8%] top-[34px] hidden h-px w-[84%] overflow-visible lg:block" preserveAspectRatio="none" viewBox="0 0 100 1">
+          <line x1="0" y1="0.5" x2="100" y2="0.5" stroke="rgba(154,136,252,0.22)" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+          <line
+            x1="0"
+            y1="0.5"
+            x2={(active / (ARCHITECTURE.length - 1)) * 100}
+            y2="0.5"
+            stroke="#9a88fc"
+            strokeWidth="1.5"
+            vectorEffect="non-scaling-stroke"
+            className="transition-all duration-700 motion-reduce:transition-none"
+          />
+        </svg>
+
+        <div role="tablist" aria-label="Stages of an engagement" aria-orientation="horizontal" className="relative grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6 lg:gap-4">
+          {ARCHITECTURE.map((item, index) => {
+            const selected = index === active;
+            const dim = !involves(index, focusRole);
+            return (
+              <button
+                key={item.key}
+                ref={(element) => {
+                  tabs.current[index] = element;
+                }}
+                type="button"
+                role="tab"
+                id={`${base}-tab-${item.key}`}
+                aria-selected={selected}
+                aria-controls={`${base}-panel`}
+                tabIndex={selected ? 0 : -1}
+                onClick={() => choose(index)}
+                onKeyDown={(event) => onKey(event, index)}
+                className={cn(
+                  'group relative flex flex-col items-start gap-3 rounded-xl border p-4 text-left transition-[border-color,background-color,box-shadow,opacity] duration-300 outline-none focus-visible:ring-2 focus-visible:ring-[#c3b6fe] lg:items-center lg:text-center',
+                  selected
+                    ? 'border-[#9a88fc]/60 bg-c-elevated shadow-[0_0_48px_-18px_rgba(90,35,252,0.9)]'
+                    : 'border-[#9a88fc]/25 bg-c-card hover:border-c-tint-line',
+                  dim && !selected && 'opacity-60',
+                )}
+              >
+                <span
+                  className={cn(
+                    'flex size-9 items-center justify-center rounded-full border text-sm font-medium transition-colors',
+                    selected ? 'border-[#9a88fc] bg-[#5a23fc] text-white' : 'border-c-tint-line bg-c-page text-c-violet',
+                  )}
+                >
+                  {index + 1}
+                </span>
+                <span className="text-[14px] font-medium leading-snug tracking-tight text-c-ink">{item.label}</span>
+                <span className="flex items-center gap-1.5" aria-hidden>
+                  {item.duties.map((duty) => (
+                    <span
+                      key={duty.role}
+                      className={cn('size-2 rounded-full', duty.lead ? ROLE_HUE[duty.role].dot : cn('border bg-transparent', ROLE_HUE[duty.role].ring))}
+                    />
+                  ))}
+                </span>
+                <span className="sr-only">
+                  {item.duties.map((duty) => `${byRole.get(duty.role)?.title ?? duty.role} ${duty.lead ? 'leads' : 'supports'}`).join('; ')}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* The selected stage */}
+        <div
+          role="tabpanel"
+          id={`${base}-panel`}
+          aria-labelledby={`${base}-tab-${stage.key}`}
+          aria-live="polite"
+          className="relative mt-4 grid gap-4 rounded-2xl border border-[#9a88fc]/25 bg-c-card p-5 sm:p-7 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-8"
+        >
+          <div className="min-w-0">
+            <p className="text-sm text-c-violet">
+              Stage {active + 1} of {ARCHITECTURE.length}
+            </p>
+            <h3 className="mt-2 text-2xl font-medium tracking-tight text-c-ink">{stage.label}</h3>
+            <p className="mt-2 text-[15px] leading-relaxed text-c-muted">{stage.question}</p>
+            <ul className="mt-6 grid gap-3">
+              {stage.duties.map((duty) => {
+                const role = byRole.get(duty.role);
+                const hue = ROLE_HUE[duty.role];
+                const faded = focusRole !== null && focusRole !== duty.role;
+                return (
+                  <li
+                    key={duty.role}
+                    className={cn('rounded-xl border bg-c-soft p-4 transition-opacity', faded ? 'border-[#9a88fc]/25 opacity-60' : cn(hue.ring))}
+                  >
+                    <p className="flex flex-wrap items-center gap-2 text-[15px]">
+                      <span aria-hidden className={cn('size-2 rounded-full', hue.dot)} />
+                      <span className={cn('font-medium', hue.text)}>{role?.title ?? duty.role}</span>
+                      <span className="rounded-full border border-[#9a88fc]/25 px-2 py-0.5 text-[15px] text-c-muted">
+                        {duty.lead ? 'Leads' : 'Supports'}
+                      </span>
+                    </p>
+                    <p className="mt-2 text-[15px] leading-relaxed text-c-ink/90">{duty.duty}</p>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+          <div className="flex flex-col justify-between gap-4 rounded-xl border border-c-tint-line bg-[radial-gradient(120%_80%_at_50%_0%,rgba(90,35,252,0.16),transparent_70%)] p-5">
+            <div>
+              <p className="text-sm text-c-violet">Hands forward</p>
+              <p className="mt-3 text-[15px] leading-relaxed text-c-ink">{stage.output}</p>
+            </div>
+            {active < ARCHITECTURE.length - 1 ? (
+              <button
+                type="button"
+                onClick={() => choose(active + 1)}
+                className="inline-flex items-center gap-2 self-start rounded-md text-sm font-medium text-c-violet outline-none hover:text-c-ink focus-visible:ring-2 focus-visible:ring-[#c3b6fe]"
+              >
+                Next: {ARCHITECTURE[active + 1].label}
+                <ArrowRight className="size-4" aria-hidden />
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => choose(0)}
+                className="inline-flex items-center gap-2 self-start rounded-md text-sm font-medium text-c-violet outline-none hover:text-c-ink focus-visible:ring-2 focus-visible:ring-[#c3b6fe]"
+              >
+                Back to the beginning
+              </button>
+            )}
+          </div>
+        </div>
+      </div>
+
+      <p className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-c-muted">
+        <span className="inline-flex items-center gap-1.5">
+          <span aria-hidden className="size-2 rounded-full bg-c-violet" /> Leads
+        </span>
+        <span className="inline-flex items-center gap-1.5">
+          <span aria-hidden className="size-2 rounded-full border border-c-violet" /> Supports
+        </span>
+        <span>An illustration of how the three positions work together, not live client activity.</span>
+      </p>
+    </div>
+  );
+}

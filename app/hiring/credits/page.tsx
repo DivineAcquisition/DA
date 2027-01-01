@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import { PageIntro, PageSection } from '@/app/site/components/page-parts';
 import { CAREER_IMAGES, type CareerImage } from '@/lib/careers/imagery';
-import { CareersFooter, CareersHeader, CareersShell } from '../components/careers-ui';
+import { CareersFooter, CareersHeader, CareersShell, surface } from '../components/careers-ui';
 
 export const metadata: Metadata = {
   title: 'Image credits',
@@ -21,7 +21,7 @@ export default function CreditsPage() {
           lead="Every artwork on the careers site begins with a work in the public domain. The museums ask for no credit, and we give it anyway."
         />
         <PageSection className="pt-4 sm:pt-6">
-          <ul className="mx-auto max-w-4xl">
+          <ul className="mx-auto grid max-w-4xl gap-4">
             {images.map((image) => {
               const facts = [
                 ['Creator', image.creator],
@@ -33,7 +33,7 @@ export default function CreditsPage() {
                 ['Used for', image.use],
               ];
               return (
-                <li key={image.key} className="grid gap-8 border-t border-[#9a88fc]/20 py-10 last:border-b sm:grid-cols-[220px_minmax(0,1fr)]">
+                <li key={image.key} className={`${surface} grid gap-8 p-6 sm:p-8 sm:grid-cols-[220px_minmax(0,1fr)]`}>
                   <Image src={image.src} alt={image.alt} width={image.width} height={image.height} sizes="220px" className="mx-auto h-auto max-h-60 w-auto" />
                   <div>
                     <h2 className="text-xl font-medium tracking-tight text-white">{image.title}</h2>

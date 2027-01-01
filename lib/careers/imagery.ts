@@ -55,7 +55,7 @@ export const CAREER_IMAGES = {
   measure: {
     key: 'measure',
     ...PAGE_ART.measure,
-    use: 'Beside the selection process on the careers homepage.',
+    use: 'Beside the questions on the careers homepage.',
     title: 'The Measure, after a Marble bust of a youth',
     creator: 'Unknown Roman sculptor; drawing by Divine Acquisition',
     date: 'Roman, ca. 140 CE',

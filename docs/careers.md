@@ -8,7 +8,7 @@ The careers site (`hiring.divineacquisition.io`, and `/hiring` on the app host) 
 | --- | --- |
 | Positions: mission, responsibilities, competencies, questions, status, compensation, engagement | `lib/careers/positions.ts` |
 | Homepage copy, header and footer links, FAQ, standards | `lib/careers/content.ts` |
-| How the roles work together (the list behind a click on the homepage) | `lib/careers/architecture.ts` |
+| Organizational architecture (the interactive diagram's data) | `lib/careers/architecture.ts` |
 | Images and their licences | `lib/careers/imagery.ts`, shown at `/hiring/credits` |
 | Retired roles (old slugs that still resolve) | `lib/careers/legacy.ts` |
 | Form validation (shared by browser and server) | `lib/careers/submission.ts` |
@@ -20,7 +20,7 @@ The careers site (`hiring.divineacquisition.io`, and `/hiring` on the app host) 
 
 ## Design
 
-The careers site uses the company site's page kit (`app/site/components/page-parts.tsx`, `site-footer.tsx`, and the shared header), so the two sites share one look. `app/hiring/components/careers-ui.tsx` adds only the page shell, the two-column section and the status badge. Keep one idea per section, plain ruled rows instead of cards, and secondary detail behind a click (`Disclosure`). Recruitment status, pay and the pay notes always stay in view.
+The careers site uses the company site's page kit (`app/site/components/page-parts.tsx`, `site-footer.tsx`, and the shared header), so the two sites share one look. `app/hiring/components/careers-ui.tsx` adds the page shell, the status badge and the outlined boxes. Unlike the company site, careers content sits in boxes: people scan these pages and compare roles. Use `GlowFrame` only for the one thing that matters most on a page (the open role, the video, the form), `CellGrid` for short statements, `StepCards` for a process and `surface` for anything else. No small technical labels or figure numbers. Recruitment status, pay and the pay notes always stay in view.
 
 ## Recruitment status
 

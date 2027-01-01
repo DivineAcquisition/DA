@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ButtonLink } from '@/app/site/components/primitives';
-import { bodyText, Disclosure, PageHeading, PageIntro, PageSection, quietLink } from '@/app/site/components/page-parts';
+import { bodyText, PageHeading, PageIntro, PageSection, quietLink } from '@/app/site/components/page-parts';
 import { CAREERS_ORIGIN } from '@/lib/careers/content';
 import { jobPostingJsonLd, serializeJsonLd } from '@/lib/careers/jobposting';
 import { roleListings } from '@/lib/careers/listings';
@@ -16,10 +16,11 @@ import {
   resolvePositions,
   type Position,
 } from '@/lib/careers/positions';
+import { cn } from '@/lib/utils';
 import { PRIVACY_URL } from '@/lib/site/content';
 import ApplicationForm from '../components/ApplicationForm';
-import { CareersFooter, CareersHeader, CareersShell, PlainList, Split, StatusBadge } from '../components/careers-ui';
-import { RoleList, SelectionSteps, submitLabel } from '../components/sections';
+import { Block, CareersFooter, CareersHeader, CareersShell, GlowFrame, MarkedList, StatusBadge, outline, surface } from '../components/careers-ui';
+import { RoleCards, SelectionSteps, submitLabel } from '../components/sections';
 
 /*
  * A position's page. The three current positions render in full from
@@ -94,12 +95,15 @@ function positionRows(except?: string) {
   return roleListings(listedPositions(resolvePositions(process.env))).filter((role) => !role.featured && role.key !== except);
 }
 
-function Fact({ label, children }: { label: string; children: React.ReactNode }) {
+/** One outlined part of the role. */
+function Panel({ id, title, className, children }: { id: string; title: string; className?: string; children: React.ReactNode }) {
   return (
-    <div className="grid gap-x-6 gap-y-1 border-t border-[#9a88fc]/20 py-5 last:border-b sm:grid-cols-[9rem_minmax(0,1fr)]">
-      <dt className="text-base text-[#c3b6fe]">{label}</dt>
-      <dd className="text-base leading-relaxed text-white">{children}</dd>
-    </div>
+    <section id={id} aria-labelledby={`${id}-title`} className={cn(surface, 'scroll-mt-28 p-6 sm:p-7', className)}>
+      <h2 id={`${id}-title`} className="da-display text-2xl font-semibold text-white">
+        {title}
+      </h2>
+      <div className="mt-5">{children}</div>
+    </section>
   );
 }
 
@@ -109,6 +113,14 @@ function PositionPage({ position }: { position: Position }) {
   const jsonLd = jobPostingJsonLd(position);
   const others = positionRows(position.slug);
   const compensation = position.compensation;
+  const facts = [
+    { label: 'Department', value: position.department },
+    { label: 'Specialization', value: position.specialization },
+    { label: 'Seniority', value: position.seniority },
+    { label: 'Location', value: position.engagement.location },
+    { label: 'Arrangement', value: position.engagement.arrangement },
+    { label: 'Compensation', value: formatCompensation(compensation) },
+  ];
 
   return (
     <CareersShell>
@@ -142,65 +154,93 @@ function PositionPage({ position }: { position: Position }) {
           <p className="mx-auto mt-6 max-w-xl text-[15px] leading-relaxed text-balance text-[#c9c3e0]">{meta.description}</p>
         </PageIntro>
 
-        <Split id="responsibilities" headline="The work.">
-          <PlainList items={position.responsibilities} />
-        </Split>
+        <PageSection className="border-t border-[#9a88fc]/10 py-12 sm:py-16">
+          <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_330px] lg:gap-6">
+            <aside aria-label="Role summary" className="lg:order-last">
+              <div className="overflow-hidden rounded-2xl border border-[#9a88fc]/40 bg-c-card shadow-[0_0_70px_-30px_rgba(126,92,252,0.8)] lg:sticky lg:top-24">
+                <div className="bg-gradient-to-b from-[#9a88fc]/15 to-transparent p-6">
+                  <p className="text-lg font-medium tracking-tight text-white">{position.title}</p>
+                  <StatusBadge status={position.status} className="mt-3" />
+                  <dl className="mt-5 grid gap-3.5 border-t border-[#9a88fc]/20 pt-5 max-lg:sm:grid-cols-2">
+                    {facts.map((fact) => (
+                      <div key={fact.label}>
+                        <dt className="text-sm text-[#c3b6fe]">{fact.label}</dt>
+                        <dd className="mt-0.5 text-[15px] leading-snug text-white">{fact.value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                  {action ? (
+                    <ButtonLink href="#apply" className="mt-6 w-full">
+                      {action}
+                    </ButtonLink>
+                  ) : null}
+                </div>
+              </div>
+            </aside>
 
-        <Split id="competencies" headline="What you bring.">
-          <PlainList items={position.competencies} />
-          {position.competencyNote ? <p className={`${note} mt-5`}>{position.competencyNote}</p> : null}
-          <div className="mt-8">
-            <Disclosure id="preferred" label="Also valuable">
-              <PlainList items={position.preferred} plain />
-            </Disclosure>
-            <Disclosure id="performance" label="What good work looks like">
-              <PlainList items={position.performance} plain />
-            </Disclosure>
-            {position.authority?.length ? (
-              <Disclosure id="authority" label="Scope of authority">
-                <PlainList items={position.authority} plain />
-              </Disclosure>
-            ) : null}
+            <div className="grid gap-4">
+              <Panel id="responsibilities" title="Responsibilities">
+                <ol className={cn(outline, 'grid gap-px overflow-hidden bg-[#9a88fc]/20')}>
+                  {position.responsibilities.map((item, index) => (
+                    <li key={item} className="grid grid-cols-[1.75rem_minmax(0,1fr)] gap-2 bg-c-card px-4 py-3.5 text-base leading-relaxed text-white sm:px-5">
+                      <span aria-hidden className="text-[#9a88fc] tabular-nums">
+                        {index + 1}
+                      </span>
+                      {item}
+                    </li>
+                  ))}
+                </ol>
+              </Panel>
+
+              <Panel id="competencies" title="Required competencies">
+                <MarkedList items={position.competencies} className="sm:grid-cols-2 sm:gap-x-8" />
+                {position.competencyNote ? <p className={`${note} mt-5 rounded-xl border border-[#9a88fc]/25 bg-c-page/60 px-4 py-3`}>{position.competencyNote}</p> : null}
+              </Panel>
+
+              <div className="grid gap-4 md:grid-cols-2">
+                <Panel id="preferred" title="Also valuable">
+                  <MarkedList items={position.preferred} />
+                </Panel>
+                <Panel id="performance" title="What good work looks like">
+                  <MarkedList items={position.performance} />
+                </Panel>
+              </div>
+
+              {position.authority?.length ? (
+                <Panel id="authority" title="Scope of authority">
+                  <MarkedList items={position.authority} />
+                </Panel>
+              ) : null}
+
+              <Panel id="engagement" title="Engagement and compensation">
+                <div className="rounded-xl border border-[#9a88fc]/35 bg-[radial-gradient(120%_90%_at_50%_0%,rgba(90,35,252,0.2),transparent_70%)] p-5">
+                  <p className="text-sm text-[#c3b6fe]">Compensation</p>
+                  {compensation.kind === 'range' ? (
+                    <>
+                      <p className="mt-1 text-xl font-medium tracking-tight text-white">
+                        {formatCompensation(compensation)}, {compensation.basis}
+                      </p>
+                      <p className={`${note} mt-2`}>
+                        This is the good-faith range we expect to pay for this position. The figure offered depends on experience and the agreed arrangement.
+                        {compensation.note ? ` ${compensation.note}` : ''}
+                      </p>
+                    </>
+                  ) : (
+                    <>
+                      <p className="mt-1 text-xl font-medium tracking-tight text-white">{formatCompensation(compensation)}</p>
+                      <p className={`${note} mt-2`}>{compensation.note}</p>
+                    </>
+                  )}
+                </div>
+                <MarkedList items={position.engagement.details} className="mt-6" />
+              </Panel>
+            </div>
           </div>
-        </Split>
+        </PageSection>
 
-        <Split id="engagement" headline="Engagement and compensation.">
-          <dl>
-            <Fact label="Team">
-              {position.department}, {position.specialization}
-            </Fact>
-            <Fact label="Seniority">{position.seniority}</Fact>
-            <Fact label="Location">{position.engagement.location}</Fact>
-            <Fact label="Arrangement">{position.engagement.arrangement}</Fact>
-            <Fact label="Compensation">
-              {compensation.kind === 'range' ? (
-                <>
-                  {formatCompensation(compensation)}, {compensation.basis}
-                  <span className={`${note} mt-2 block`}>
-                    This is the good-faith range we expect to pay for this position. The figure offered depends on experience and the agreed arrangement.
-                    {compensation.note ? ` ${compensation.note}` : ''}
-                  </span>
-                </>
-              ) : (
-                <>
-                  {formatCompensation(compensation)}
-                  <span className={`${note} mt-2 block`}>{compensation.note}</span>
-                </>
-              )}
-            </Fact>
-          </dl>
-          <ul className="mt-6 space-y-3">
-            {position.engagement.details.map((detail) => (
-              <li key={detail} className={note}>
-                {detail}
-              </li>
-            ))}
-          </ul>
-        </Split>
-
-        <Split id="process" headline="How we hire." lead="The same six steps for every position, with an evaluation designed for this one. We do not promise a fixed timeline; we tell you where you stand.">
-          <SelectionSteps position={position} />
-        </Split>
+        <Block id="process" headline="How we hire." lead="The same six steps for every position, with an evaluation designed for this one. We do not promise a fixed timeline; we tell you where you stand.">
+          <SelectionSteps position={position} columns="sm:grid-cols-2 lg:grid-cols-3" />
+        </Block>
 
         <PageSection id="apply" labelledBy="apply-title" className="border-t border-[#9a88fc]/10">
           <div className="mx-auto max-w-3xl">
@@ -221,13 +261,13 @@ function PositionPage({ position }: { position: Position }) {
               </p>
             </div>
             {meta.accepts ? (
-              <div className="mt-10 rounded-2xl border border-c-line bg-c-card">
+              <GlowFrame className="mt-10">
                 <ApplicationForm
                   position={{ slug: position.slug, title: position.title, fields: position.fields, questions: position.questions, status: position.status }}
                   kind={meta.accepts}
                   privacyUrl={PRIVACY_URL}
                 />
-              </div>
+              </GlowFrame>
             ) : (
               <p className="mt-6 text-center">
                 <Link href="/hiring#opportunities" className={quietLink}>
@@ -239,9 +279,9 @@ function PositionPage({ position }: { position: Position }) {
         </PageSection>
 
         {others.length > 0 ? (
-          <Split id="others" headline="Other positions.">
-            <RoleList roles={others} />
-          </Split>
+          <Block id="others" headline="Other positions.">
+            <RoleCards roles={others} className="md:grid-cols-2" />
+          </Block>
         ) : null}
       </main>
       <CareersFooter />
@@ -264,13 +304,13 @@ function ClosedRolePage({ role }: { role: LegacyRole }) {
           headline={role.title}
           lead="This position is closed and is no longer accepting applications. If you applied for it, your application remains on record with our team."
         />
-        <Split
+        <Block
           id="others"
           headline="What we recruit for now."
           lead={`Divine Acquisition now recruits for ${positions.length === 3 ? 'three' : positions.length} positions in AI engineering and consultative commercial development. You are welcome to read them and submit for the one that fits.`}
         >
-          <RoleList roles={positions} />
-        </Split>
+          <RoleCards roles={positions} className="lg:grid-cols-3" />
+        </Block>
       </main>
       <CareersFooter />
     </CareersShell>

@@ -1,7 +1,7 @@
 /**
  * Copy for the careers homepage, its header and its footer. Position copy lives
- * in positions.ts. The page is drawn with the company site's kit, so the same
- * rule holds here: one idea per section, and detail behind a click.
+ * in positions.ts. The page is drawn with the company site's kit, in
+ * outlined cards: a hiring page is scanned and compared more than it is read.
  */
 
 export const CAREERS_ORIGIN = 'https://hiring.divineacquisition.io';
@@ -64,16 +64,20 @@ export const PHILOSOPHY = {
   link: { label: 'Read our philosophy', href: 'https://divineacquisition.io/philosophy' },
 } as const;
 
-export const ARCHITECTURE_COPY = { label: 'How the roles work together' } as const;
+export const ARCHITECTURE_COPY = {
+  headline: 'Three disciplines. One system.',
+  lead: 'Every engagement moves from understanding to implementation. Each position owns part of that path. Choose a stage, or a role, to see who does what.',
+} as const;
 
 export const OPPORTUNITIES_COPY = {
   headline: 'A small number of positions, deliberately.',
   lead: 'Each one shows its real status. “Hiring” is an active vacancy. “Talent Network” means you can register interest in a role we are not hiring for today.',
-  payNote: 'Where pay is not yet published, it is agreed with each candidate and confirmed in writing before any offer. When a role opens as a vacancy, its pay range is published with it.',
+  payNote: 'Where pay is not yet published, it is agreed with each candidate and confirmed in writing before any offer. When a role opens as a vacancy, its good-faith pay range is published with it.',
 } as const;
 
 export const STANDARDS = {
-  label: 'The standards we work to',
+  headline: 'How we expect the work to be done.',
+  lead: 'These standards apply to every position, commercial and technical.',
   items: [
     { name: 'Understand before building.', body: 'Learn the business, the people and the constraint before proposing a system.' },
     { name: 'Think from first principles.', body: 'Reason from what is true about the problem, not from what is fashionable.' },

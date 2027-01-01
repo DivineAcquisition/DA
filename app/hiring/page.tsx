@@ -1,12 +1,13 @@
 import { ButtonLink } from '@/app/site/components/primitives';
-import { bodyText, Disclosure, NumberedRows, PageHeading, PageIntro, PageSection, Plate, Questions, quietLink } from '@/app/site/components/page-parts';
-import { ARCHITECTURE } from '@/lib/careers/architecture';
+import { bodyText, PageHeading, PageIntro, PageSection, Plate, quietLink } from '@/app/site/components/page-parts';
 import { ARCHITECTURE_COPY, CAREERS_ART, CLOSING, FAQS, HERO, OPPORTUNITIES_COPY, PHILOSOPHY, PROCESS_COPY, STANDARDS } from '@/lib/careers/content';
+import { SDR_PROGRAM } from '@/lib/careers/legacy';
 import { roleListings } from '@/lib/careers/listings';
-import { POSITIONS, listedPositions, resolvePositions } from '@/lib/careers/positions';
+import { POSITIONS, listedPositions, resolvePositions, type RecruitmentStatus } from '@/lib/careers/positions';
 import { PAGE_ART } from '@/lib/site/corporate';
-import { CareersFooter, CareersHeader, CareersShell, Split } from './components/careers-ui';
-import { RoleList, SelectionSteps, statusLine } from './components/sections';
+import { OrganizationArchitecture } from './components/architecture';
+import { Block, CareersFooter, CareersHeader, CareersShell, CellGrid, QuestionPanel, outline } from './components/careers-ui';
+import { FeaturedRoleCard, RoleCards, SelectionSteps } from './components/sections';
 
 /*
  * The careers homepage, served at hiring.divineacquisition.io/ and /hiring.
@@ -14,10 +15,15 @@ import { RoleList, SelectionSteps, statusLine } from './components/sections';
  * CAREERS_POSITION_STATUS override, so a status change ships with a deploy.
  */
 
-const titleOf = (slug: string) => POSITIONS.find((position) => position.slug === slug)?.title ?? slug;
-
 export default function HiringPage() {
   const roles = roleListings(listedPositions(resolvePositions(process.env)));
+  const count = (status: RecruitmentStatus) => roles.filter((role) => role.status === status).length;
+  const facts = [
+    { label: roles.length === 1 ? 'Role' : 'Roles', value: roles.length },
+    { label: 'Hiring now', value: count('open') },
+    { label: 'In the Talent Network', value: count('talent_network') },
+    { label: 'Location', value: 'Remote' },
+  ];
 
   return (
     <CareersShell>
@@ -37,74 +43,73 @@ export default function HiringPage() {
             </div>
           }
         >
-          <p className="mt-4 text-sm text-[#aaa4c4]">{statusLine(roles)}</p>
           <Plate art={CAREERS_ART.dialogue} caption={CAREERS_ART.dialogue.caption} sizes="(min-width: 1024px) 760px, 92vw" eager className="mt-10 max-w-[760px] lg:max-w-[760px]" />
+          <dl className={`${outline} relative mx-auto mt-10 grid max-w-3xl grid-cols-2 gap-px overflow-hidden bg-[#9a88fc]/20 sm:grid-cols-4`}>
+            {facts.map((fact) => (
+              <div key={fact.label} className="flex flex-col-reverse bg-c-card px-4 py-5">
+                <dt className="mt-1 text-sm text-[#b9b3d2]">{fact.label}</dt>
+                <dd className="da-display text-2xl font-semibold text-white">{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
         </PageIntro>
 
-        <PageSection id="opportunities" anchors={['positions']} labelledBy="opportunities-title" className="pt-8 sm:pt-10">
-          <PageHeading id="opportunities-title">{OPPORTUNITIES_COPY.headline}</PageHeading>
-          <p className={`${bodyText} mt-5 max-w-2xl`}>{OPPORTUNITIES_COPY.lead}</p>
-          <div className="mt-10">
-            <RoleList roles={roles} />
+        <Block id="opportunities" anchors={['positions']} headline={OPPORTUNITIES_COPY.headline} lead={OPPORTUNITIES_COPY.lead}>
+          <div className="grid gap-4">
+            {roles.filter((role) => role.featured).map((role) => (
+              <FeaturedRoleCard key={role.key} role={role} />
+            ))}
+            <RoleCards roles={roles.filter((role) => !role.featured)} className="lg:grid-cols-3" />
+            <CellGrid
+              columns="md:grid-cols-2"
+              items={[
+                { name: 'Pay for SDR Placement', body: SDR_PROGRAM.payNote },
+                { name: 'Pay for engineering and consulting', body: OPPORTUNITIES_COPY.payNote },
+              ]}
+            />
           </div>
-          <p className="mt-6 max-w-2xl text-[15px] leading-relaxed text-[#aaa4c4]">{OPPORTUNITIES_COPY.payNote}</p>
-        </PageSection>
+        </Block>
 
-        <Split id="philosophy" headline={PHILOSOPHY.headline} lead={PHILOSOPHY.lead}>
-          <NumberedRows rows={PHILOSOPHY.theses} />
-          <a href={PHILOSOPHY.link.href} className={`${quietLink} mt-3`}>
-            {PHILOSOPHY.link.label}
-          </a>
-          <div className="mt-8">
-            <Disclosure id="architecture" label={ARCHITECTURE_COPY.label}>
-              <ol>
-                {ARCHITECTURE.map((stage) => (
-                  <li key={stage.key} className="border-t border-[#9a88fc]/15 py-5 first:border-t-0 first:pt-1">
-                    <h3 className="text-lg font-medium text-white">{stage.label}</h3>
-                    <p className="da-serif mt-1 text-lg text-[#dcd3ff] italic">{stage.question}</p>
-                    <ul className="mt-3 space-y-2 text-base leading-relaxed text-[#b9b3d2]">
-                      {stage.duties.map((duty) => (
-                        <li key={duty.role}>
-                          <span className="text-white">
-                            {titleOf(duty.role)}
-                            {duty.lead ? ' (leads)' : ''}:
-                          </span>{' '}
-                          {duty.duty}
-                        </li>
-                      ))}
-                    </ul>
-                  </li>
-                ))}
-              </ol>
-            </Disclosure>
-            <Disclosure id="standards" label={STANDARDS.label}>
-              <ul>
-                {STANDARDS.items.map((item) => (
-                  <li key={item.name} className="border-t border-[#9a88fc]/15 py-4 text-base leading-relaxed text-[#b9b3d2] first:border-t-0 first:pt-1">
-                    <span className="text-white">{item.name}</span> {item.body}
-                  </li>
-                ))}
-              </ul>
-            </Disclosure>
-          </div>
-        </Split>
-
-        <PageSection id="process" labelledBy="process-title" className="border-t border-[#9a88fc]/10">
-          <div className="grid items-start gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+        <PageSection id="philosophy" labelledBy="philosophy-title" className="border-t border-[#9a88fc]/10 py-16 sm:py-24">
+          <div className="grid items-center gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
             <div>
-              <PageHeading id="process-title">{PROCESS_COPY.headline}</PageHeading>
-              <p className={`${bodyText} mt-5 max-w-xl`}>{PROCESS_COPY.lead}</p>
-              <SelectionSteps className="mt-9" />
+              <PageHeading id="philosophy-title" className="sm:text-4xl lg:text-[2.8rem]">
+                {PHILOSOPHY.headline}
+              </PageHeading>
+              <p className={`${bodyText} mt-5 max-w-xl`}>{PHILOSOPHY.lead}</p>
+              <a href={PHILOSOPHY.link.href} className={`${quietLink} mt-4`}>
+                {PHILOSOPHY.link.label}
+              </a>
             </div>
-            <Plate art={PAGE_ART.measure} className="hidden lg:sticky lg:top-28 lg:block" />
+            <CellGrid columns="sm:grid-cols-2" items={PHILOSOPHY.theses} />
           </div>
         </PageSection>
 
-        <Split id="faq" headline="What candidates ask us.">
-          <Questions items={FAQS} />
-        </Split>
+        <Block id="architecture" headline={ARCHITECTURE_COPY.headline} lead={ARCHITECTURE_COPY.lead}>
+          <OrganizationArchitecture roles={POSITIONS.map(({ slug, title }) => ({ slug, title }))} />
+        </Block>
 
-        <PageSection labelledBy="closing-title" className="overflow-hidden pt-24 pb-28 sm:pt-32 sm:pb-36">
+        <Block id="standards" headline={STANDARDS.headline} lead={STANDARDS.lead}>
+          <CellGrid columns="sm:grid-cols-2 lg:grid-cols-3 sm:max-lg:[&>li:last-child]:col-span-2" items={STANDARDS.items} />
+        </Block>
+
+        <Block id="process" headline={PROCESS_COPY.headline} lead={PROCESS_COPY.lead}>
+          <SelectionSteps columns="sm:grid-cols-2 lg:grid-cols-3" />
+        </Block>
+
+        <PageSection id="faq" labelledBy="faq-title" className="border-t border-[#9a88fc]/10 py-16 sm:py-24">
+          <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+            <div>
+              <PageHeading id="faq-title" className="sm:text-4xl lg:text-[2.8rem]">
+                What candidates ask us.
+              </PageHeading>
+              <Plate art={PAGE_ART.measure} className="mt-10 hidden max-w-[340px] lg:block lg:max-w-[340px]" />
+            </div>
+            <QuestionPanel items={FAQS} />
+          </div>
+        </PageSection>
+
+        <PageSection labelledBy="closing-title" className="overflow-hidden border-t border-[#9a88fc]/10 pt-24 pb-28 sm:pt-32 sm:pb-36">
           <div aria-hidden className="pointer-events-none absolute inset-0 -z-0">
             <div className="da-grid absolute inset-0" />
             <div className="absolute inset-x-0 bottom-0 h-full bg-[radial-gradient(46%_70%_at_50%_100%,rgba(90,35,252,0.6)_0%,rgba(90,35,252,0.12)_50%,transparent_78%)]" />

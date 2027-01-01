@@ -16,7 +16,7 @@ export default function OperatorApplicationForm({ roleSlug, jobTitle }: { roleSl
 
   // Vistrial's marketing field: a hairline, a white fill, a lavender focus ring.
   const field =
-    'block w-full min-h-11 rounded-lg border border-c-line bg-c-card px-4 py-2.5 text-sm font-medium tracking-tight text-c-ink transition-[border-color,box-shadow] placeholder:font-normal placeholder:text-c-muted/70 focus:border-[#9a88fc]/60 focus:shadow-[0_0_0_3px_rgba(154,136,252,0.18)] focus:outline-none';
+    'block w-full min-h-11 rounded-lg border border-[#9a88fc]/30 bg-c-page px-4 py-2.5 text-sm font-medium tracking-tight text-c-ink transition-[border-color,box-shadow] placeholder:font-normal placeholder:text-c-muted/70 focus:border-[#9a88fc]/60 focus:shadow-[0_0_0_3px_rgba(154,136,252,0.18)] focus:outline-none';
   const label = 'mb-2 block text-sm font-medium text-c-ink';
 
   // Only shown once the application is actually on record. It used to be shown
