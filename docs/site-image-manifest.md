@@ -77,3 +77,7 @@ Nothing was fabricated or hotlinked in their place.
 ## Captions and quotations
 
 Captions say what each work shows. No quotation is attributed to Socrates, Plato, Aristotle or Marcus Aurelius anywhere on the site.
+
+## Logo art for Instagram and YouTube
+
+`scripts/site-art/logo.py` engraves the company's own logo and `logo-layouts.mjs` lays out the posts, profile picture and channel banners. The shapes in `scripts/site-art/brand/` were taken unchanged from the brand files supplied on 2027-01-02. The banner with sculptures uses the `value` and `innovation` plates above (Athena is mirrored).
