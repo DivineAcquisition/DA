@@ -46,6 +46,8 @@ Drawn for the site by `scripts/site-art/engrave.py` and saved in `public/site/ar
 
 The photographs came from the Met's public bucket (`gcs-public-data--met`), where every image of these objects is marked `isOasc: true` (checked 2027-01-01). To redraw: `python3 scripts/site-art/engrave.py <plate>`, where the plate is `janus`, `veil`, `dialogue`, `measure` or `teacher`.
 
+Instagram posts and stories are laid out from the same plates by `scripts/site-art/instagram.mjs`; its header has the commands.
+
 ## Treatment
 
 - **Paintings** (Rembrandt, David): colour kept. Slight contrast lift and 8% darkening. Shadows are toned toward deep violet (#28165a at ≤35%). A faint grain is baked in.

@@ -9,6 +9,8 @@ lines that follow that form, and cuts each line wider where the stone is lit.
 
     pip install numpy opencv-python-headless pillow
     python3 scripts/site-art/engrave.py janus|veil|dialogue|measure|teacher [out_dir]
+
+ART_NATIVE=1 writes full-size PNGs instead, for scripts/site-art/instagram.mjs.
 """
 import os, sys, urllib.request
 import cv2
@@ -19,6 +21,7 @@ MET = "https://storage.googleapis.com/gcs-public-data--met/"
 CACHE = os.environ.get("ART_CACHE", "/tmp/da-site-art")
 INK = np.array([0xE9, 0xE4, 0xFF], float) / 255      # lit line
 INK_LOW = np.array([0x8E, 0x80, 0xD8], float) / 255  # line in half shadow
+NATIVE = os.environ.get("ART_NATIVE") == "1"
 GROUND = np.array([0x0B, 0x0A, 0x11], float) / 255
 
 
@@ -237,6 +240,11 @@ def ribbon(shape, points, widths, seed=3, relief=None, rag=0.16, fray=0):
 def save(rgb, a, path, width, quality=62):
     im = np.dstack([np.clip(rgb, 0, 1), np.clip(a, 0, 1)])
     im = Image.fromarray((im * 255 + 0.5).astype(np.uint8), "RGBA")
+    if NATIVE:
+        path = path.replace(".webp", ".png")
+        im.save(path)
+        print(path, im.size)
+        return
     im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
     im.save(path, quality=quality, method=6, alpha_quality=80)
     print(path, im.size, os.path.getsize(path) // 1024, "KB")
@@ -338,19 +346,20 @@ def dialogue(out):
 
 def measure(out):
     """The Measure: a profile with the arc that sets its proportion drawn first."""
-    W, H = 2000, 1800
-    lines, tone, mask = [paste(a, W, H, 150, 110) for a in plate("250675/3.jpg", 1660, (0, .13, .9, .95), (0, .02, .98, 1), seed=7)]
+    up = 70 if NATIVE else 0  # room for the whole arc at full size
+    W, H = 2000, 1800 + up
+    lines, tone, mask = [paste(a, W, H, 150, 110 + up) for a in plate("250675/3.jpg", 1660, (0, .13, .9, .95), (0, .02, .98, 1), seed=7)]
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
-    fade = 1 - smooth(yy + 0.10 * np.abs(xx - 900), 1240, 1660)
+    fade = 1 - smooth(yy + 0.10 * np.abs(xx - 900), 1240 + up, 1660 + up)
     rgb, a = on_ground(lines, tone, mask, fade)
-    cx, cy, r = 830, 770, 760
+    cx, cy, r = 830, 770 + up, 760
     t = np.radians(np.linspace(-172, 78, 15))
     arc = np.stack([cx + r * np.cos(t), cy + r * np.sin(t)], 1)
     band, ba, _ = ribbon((H, W), arc, [4, 40, 62, 78, 84, 84, 78, 70, 56], rag=0.2, seed=11, fray=300)
     # The arc passes behind the head, so the face stays whole.
     ba = ba * (1 - np.clip(blur(mask * fade, 2) * 1.5 - 0.25, 0, 1))
     rgb, a = over(rgb, a, band, ba)
-    save(rgb[:1690, 30:1660], a[:1690, 30:1660], os.path.join(out, "the-measure.webp"), 1120)
+    save(rgb[:1690 + up, 30:1660], a[:1690 + up, 30:1660], os.path.join(out, "the-measure.webp"), 1120)
 
 
 def teacher(out):
