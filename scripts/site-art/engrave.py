@@ -9,6 +9,7 @@ lines that follow that form, and cuts each line wider where the stone is lit.
 
     pip install numpy opencv-python-headless pillow
     python3 scripts/site-art/engrave.py janus|veil|dialogue|measure|teacher [out_dir]
+    python3 scripts/site-art/engrave.py devotion|innovation|value|exclusivity|philosopher|judgment|discipline <out_dir>
 
 ART_NATIVE=1 writes full-size PNGs instead, for scripts/site-art/instagram.mjs.
 """
@@ -376,7 +377,55 @@ def teacher(out):
     save(rgb[20:1760, 30:], a[20:1760, 30:], os.path.join(out, "the-teacher.webp"), 1040)
 
 
-PLATES = {"dialogue": dialogue, "janus": janus, "veil": veil, "measure": measure, "teacher": teacher}
+# Single marbles for social posts. Each: photo, crop, cut-out box, bottom drop, then the violet band
+# (its points and widths in plate pixels), and where the plate fades out at the foot.
+SINGLES = {
+    "devotion": dict(  # Faustina the Younger, wife of Marcus Aurelius; the veil
+        photo="255868/0.jpg", crop=(.06, .14, .90, .87), rect=(.03, .03, .98, .98), drop=.97, fade=(1330, 1620),
+        band=[(100, 1690), (190, 1130), (300, 790), (420, 440), (590, 220), (830, 135), (1060, 200), (1230, 400), (1300, 720), (1300, 1120), (1310, 1690)],
+        widths=[120, 125, 120, 110, 105, 100, 105, 110, 110, 105, 100]),
+    "innovation": dict(  # Athena, goddess of craft and wisdom; the crown
+        photo="248642/4.jpg", crop=(.1, .05, .9, .89), rect=(.05, .05, .96, .97), drop=.965, fade=(1330, 1620),
+        band=[(90, 660), (230, 505), (420, 395), (640, 335), (860, 325), (1110, 420)], widths=[110, 125, 130, 130, 125, 110]),
+    "value": dict(  # Hermes, god of commerce and exchange; the headband
+        photo="254925/4.jpg", crop=(0, .05, 1, 1), rect=(.01, .04, .995, 1), drop=None, fade=(1250, 1640),
+        band=[(240, 520), (420, 455), (680, 400), (920, 400), (1150, 470)], widths=[100, 108, 110, 106, 96]),
+    "exclusivity": dict(  # Zeus Ammon; the horn that belongs to no other god
+        photo="257864/1.jpg", crop=(.2, .04, .86, .82), rect=(.05, .02, .97, .99), drop=.985, fade=(1320, 1620),
+        band=[(800, 165), (600, 170), (420, 215), (290, 340), (225, 510), (245, 670), (340, 745)], widths=[8, 90, 140, 150, 140, 110, 12]),
+    "philosopher": dict(  # An unnamed philosopher inside a halo of one stroke
+        photo="252887/0.jpg", crop=(.1, .12, .92, .90), rect=(.05, .05, .95, .98), drop=.98, fade=(1420, 1680), pad=300, top=160, behind=True,
+        band=[(970 + 760 * np.cos(t), 890 + 760 * np.sin(t)) for t in np.radians(np.linspace(-215, 50, 15))], widths=[4, 50, 78, 92, 96, 92, 84, 74, 56]),
+    "judgment": dict(  # Demosthenes, blindfolded
+        photo="257882/0.jpg", crop=(.1, .14, .9, .85), rect=(.04, .05, .97, .97), drop=.97, fade=(1420, 1680),
+        band=[(120, 900), (400, 925), (720, 915), (1020, 925), (1310, 880)], widths=[150, 185, 195, 185, 150]),
+    "discipline": dict(  # Hercules; the knot that holds the lion skin
+        photo="247001/0.jpg", crop=(.34, .03, .82, .44), rect=(.1, .02, .9, 1), drop=.99, fade=(1240, 1620),
+        band=[(240, 800), (400, 880), (560, 935), (660, 955), (790, 925), (960, 850), (1190, 740)], widths=[120, 115, 100, 120, 100, 115, 125]),
+}
+
+
+def single(name):
+    def draw(out):
+        o = SINGLES[name]
+        lines, tone, mask = plate(o["photo"], 1700, o["crop"], o["rect"], o["drop"], seed=8)
+        pad, top = o.get("pad", 0), o.get("top", 0)
+        H, W = lines.shape[0] + top, lines.shape[1] + 2 * pad
+        lines, tone, mask = [paste(a, W, H, pad, top) for a in (lines, tone, mask)]
+        yy = np.mgrid[0:H, 0:W][0].astype(np.float32)
+        fade = 1 - smooth(yy - top, *o["fade"])
+        rgb, a = on_ground(lines, tone, mask, fade)
+        behind = o.get("behind")
+        band, ba, _ = ribbon((H, W), o["band"], o["widths"], relief=None if behind else blur(tone, 2), rag=0.2 if behind else 0.10, seed=12, fray=300 if behind else 0)
+        if behind:
+            rgb, a = over(rgb, a, band, ba * (1 - np.clip(mask * fade * 1.5 - 0.25, 0, 1)))
+        else:
+            rgb, a = lay(band, ba * fade * np.clip(blur(mask, 3) * 2 - 1, 0, 1), rgb, a, 16, 11)
+        save(rgb, a, os.path.join(out, name + ".webp"), 1100)
+    return draw
+
+
+PLATES = {"dialogue": dialogue, "janus": janus, "veil": veil, "measure": measure, "teacher": teacher, **{name: single(name) for name in SINGLES}}
 
 if __name__ == "__main__":
     which = sys.argv[1]

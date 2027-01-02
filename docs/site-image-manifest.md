@@ -48,6 +48,18 @@ The photographs came from the Met's public bucket (`gcs-public-data--met`), wher
 
 Instagram posts and stories are laid out from the same plates by `scripts/site-art/instagram.mjs`; its header has the commands.
 
+Plates drawn only for social posts (not stored in the repository; `engrave.py <plate> <out dir>` redraws them). Each work is marked public domain in the Met's Open Access catalogue (checked 2027-01-02).
+
+| Plate | Subject | Drawn after (Met Open Access, CC0) |
+|---|---|---|
+| `devotion` | Faustina the Younger, wife of Marcus Aurelius; the veil is violet | [Marble portrait of the Empress Faustina the Younger](https://www.metmuseum.org/art/collection/search/255868), acc. 1986.40, ca. 161–180 CE |
+| `innovation` | Athena, goddess of craft and wisdom; the crown | [Marble head of Athena](https://www.metmuseum.org/art/collection/search/248642), acc. 12.157, ca. 27 BCE–68 CE |
+| `value` | Hermes, god of commerce; the headband | [Marble statue of Hermes](https://www.metmuseum.org/art/collection/search/254925), acc. 56.234.15, 1st or 2nd century CE |
+| `exclusivity` | Zeus Ammon; the horn | [Marble head of Zeus Ammon](https://www.metmuseum.org/art/collection/search/257864), acc. 2012.22, ca. 120–160 CE |
+| `philosopher` | A philosopher inside a halo | [Marble head of a philosopher](https://www.metmuseum.org/art/collection/search/252887), acc. 26.269, 1st or 2nd century CE |
+| `judgment` | Demosthenes, blindfolded | [Marble head of Demosthenes](https://www.metmuseum.org/art/collection/search/257882), acc. 2012.479.9, 2nd century CE |
+| `discipline` | Hercules; the knot of the lion skin | [Marble statue of a bearded Hercules](https://www.metmuseum.org/art/collection/search/247001), acc. 03.12.14, 68–98 CE |
+
 ## Treatment
 
 - **Paintings** (Rembrandt, David): colour kept. Slight contrast lift and 8% darkening. Shadows are toned toward deep violet (#28165a at ≤35%). A faint grain is baked in.
