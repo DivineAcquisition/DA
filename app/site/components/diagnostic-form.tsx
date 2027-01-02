@@ -289,7 +289,7 @@ export function DiagnosticForm() {
       ) : null}
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-xs leading-relaxed text-white/40">Next, you’ll choose a time for your diagnostic.</p>
+        <p className="text-xs leading-relaxed text-white/60">Next, you’ll choose a time for your diagnostic.</p>
         <SubmitButton pending={pending} pendingLabel="Submitting…">
           Continue to booking
         </SubmitButton>

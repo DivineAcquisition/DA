@@ -33,8 +33,10 @@ function message(file: string, contentKey: string, subjectKey: string, content: 
   return { file, subject: content.subject, contentKey, subjectKey, html: renderEmailHtml(content) };
 }
 
+// Supabase stores these as static files, so a year here would go stale every January.
 const security = (reason: string) => ({
   reason,
+  undated: true,
 });
 
 export function authEmailTemplates(): AuthEmailTemplate[] {

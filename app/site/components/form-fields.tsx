@@ -9,7 +9,7 @@ import { cn } from '@/lib/utils';
 export type Errors = Record<string, string | undefined>;
 
 const control =
-  'w-full rounded-xl border bg-[#0f0d17] px-4 text-[15px] text-white placeholder:text-[#aaa4c4]/50 outline-none transition-colors hover:border-[#9a88fc]/45 focus:border-[#c3b6fe]/80 focus:bg-[#120f1c] focus:ring-2 focus:ring-[#9a88fc]/30';
+  'w-full rounded-xl border bg-[#0f0d17] px-4 text-[15px] text-white placeholder:text-[#aaa4c4]/80 outline-none transition-colors hover:border-[#9a88fc]/45 focus:border-[#c3b6fe]/80 focus:bg-[#120f1c] focus:ring-2 focus:ring-[#9a88fc]/30';
 
 function FieldShell({
   id,
@@ -30,7 +30,7 @@ function FieldShell({
     <div data-field={id}>
       <label htmlFor={id} className="flex items-baseline justify-between gap-3 text-sm font-medium text-white/90">
         <span>{label}</span>
-        {optional ? <span className="text-xs font-normal text-white/40">Optional</span> : null}
+        {optional ? <span className="text-xs font-normal text-white/60">Optional</span> : null}
       </label>
       {hint ? <p className="mt-1 text-[13px] leading-snug text-white/45">{hint}</p> : null}
       <div className="mt-2">{children}</div>
@@ -182,7 +182,7 @@ export function Dropdown(props: DropdownProps) {
             error ? 'border-[#f87171]/60' : 'border-[#9a88fc]/25',
           )}
         >
-          <Select.Value className={cn('min-w-0 truncate', empty && 'text-[#aaa4c4]/60')} placeholder={placeholder}>
+          <Select.Value className={cn('min-w-0 truncate', empty && 'text-[#aaa4c4]/80')} placeholder={placeholder}>
             {(value: unknown) => (empty ? placeholder : summary(value))}
           </Select.Value>
           <Select.Icon className="shrink-0 text-[#c3b6fe] transition-transform duration-200 [[data-popup-open]_&]:rotate-180">

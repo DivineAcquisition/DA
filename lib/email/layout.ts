@@ -82,6 +82,8 @@ export type EmailFooter = {
   disclaimer?: string;
   /** Shown on client mail so the person knows which inbox receives a reply. */
   replyTo?: string | null;
+  /** Leaves the year out of the copyright line, for mail that is rendered once and stored. */
+  undated?: boolean;
 };
 
 export type EmailContent = {
@@ -177,7 +179,7 @@ ${logoHtml(LOGO.footer, 'DivineAcquisition')}
 ${small(escapeHtml(footer.reason).replace(/\n/g, '<br />'), 16)}
 ${reply}
 ${footer.disclaimer ? small(escapeHtml(footer.disclaimer)) : ''}
-${small(`&copy; ${new Date().getFullYear()} ${escapeHtml(EMAIL_BRAND.name)}. All rights reserved.`)}
+${small(`&copy; ${footer.undated ? '' : `${new Date().getFullYear()} `}${escapeHtml(EMAIL_BRAND.name)}. All rights reserved.`)}
 </td></tr></table>
 </td></tr>`;
 }

@@ -392,7 +392,7 @@ export function PodcastForm() {
       ) : null}
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-xs leading-relaxed text-white/40">Next, you’ll choose a time for your 1-on-1.</p>
+        <p className="text-xs leading-relaxed text-white/60">Next, you’ll choose a time for your 1-on-1.</p>
         <SubmitButton pending={pending} pendingLabel="Submitting…">
           Continue to booking
         </SubmitButton>

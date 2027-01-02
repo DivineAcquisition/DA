@@ -23,7 +23,7 @@ type Props = {
 };
 
 const fieldClass =
-  'block w-full min-h-11 rounded-lg border border-[#9a88fc]/30 bg-c-page px-3.5 py-2.5 text-[15px] text-c-ink transition-[border-color,box-shadow] placeholder:text-c-muted/60 focus:border-[#9a88fc]/70 focus:shadow-[0_0_0_3px_rgba(154,136,252,0.2)] focus:outline-none aria-[invalid=true]:border-rose-400/70';
+  'block w-full min-h-11 rounded-lg border border-[#9a88fc]/30 bg-c-page px-3.5 py-2.5 text-[15px] text-c-ink transition-[border-color,box-shadow] placeholder:text-c-muted/80 focus:border-[#9a88fc]/70 focus:shadow-[0_0_0_3px_rgba(154,136,252,0.2)] focus:outline-none aria-[invalid=true]:border-rose-400/70';
 
 function Field({
   id,

@@ -18,6 +18,7 @@ describe('supabase auth emails', () => {
       expect(html, template.file).toContain('Plus Jakarta Sans');
       expect(html, template.file).toContain(EMAIL_BRAND.motto);
       expect(html, template.file).not.toMatch(/Georgia|Times New Roman/);
+      expect(html, template.file).not.toMatch(/&copy; \d{4}/);
     }
   });
 

@@ -250,7 +250,7 @@ export function AiDiscoveryForm() {
             Submit and pick a time
           </SubmitButton>
         </div>
-        <p className="text-xs leading-relaxed text-white/40">{AI_SMALL_PRINT}</p>
+        <p className="text-xs leading-relaxed text-white/60">{AI_SMALL_PRINT}</p>
       </div>
     </form>
   );
